@@ -1,0 +1,62 @@
+table 'KPI Parameter'
+	lineageTag: 031babdb-fa5f-4519-b458-2e9c537ffd93
+
+	column 'Current and Prior Parameter'
+		lineageTag: 35023136-f46a-4d8e-a71c-ddd8ca8f942f
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Current and Prior Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Current and Prior Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Current and Prior Parameter Fields'
+		isHidden
+		lineageTag: 487f2cd6-a7c8-4241-b657-b55ee8ddd859
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Current and Prior Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Current and Prior Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 270dd954-f420-4897-af59-fce6684c1332
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		lineageTag: 99985c41-8da9-4b04-a923-18a62e6e4e4b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'KPI Parameter' = calculated
+		mode: import
+		source =
+				{
+				    ("Appointments", NAMEOF('Comparison Calculations'[Current Period Appts]), 0,"Inbound Not Turned On Time"),
+				    ("Inbound Appts", NAMEOF('Comparison Calculations'[Current Inbound Appts]), 1,"Inbound Not Turned On Time"),
+				    ("Inbound Not TOT", NAMEOF('Comparison Calculations'[Current Inbound Not ToT]), 2,"Inbound Not Turned On Time"),
+				    ("Prior Inbound Not TOT", NAMEOF('Comparison Calculations'[Previous Inbound Not ToT]), 3,"Inbound Not Turned On Time"),
+				    ("Appointments", NAMEOF('Comparison Calculations'[Current Period Appts]), 0,"Outbound Not Turned On Time"),
+				    ("Outbound Appts", NAMEOF('Comparison Calculations'[Current Outbound Appts]), 1,"Outbound Not Turned On Time"),
+				    ("Outbound Not TOT", NAMEOF('Comparison Calculations'[Current Outbound Not ToT]), 2,"Outbound Not Turned On Time"),
+				    ("Prior Outbound Not TOT", NAMEOF('Comparison Calculations'[Previous Outbound Not ToT]), 3,"Outbound Not Turned On Time")
+				}
+
+	annotation PBI_Id = fff1a6082f3e43448d605ecef91a91ce
+

@@ -1,0 +1,2423 @@
+table 'Comparison Calculations'
+	lineageTag: 326e004d-5797-47e7-a41c-9f98b005e1c6
+
+	measure 'Days Difference' = DATEDIFF(Min(DimDateCal[APPT_DATE]),Max(DimDateCal[APPT_DATE]),DAY)+1
+		formatString: 0
+		lineageTag: 5a2574e2-5ff3-4e15-88d1-db2952a09087
+
+	measure 'Previous End Date' =
+			Var selOpt = SELECTEDVALUE('Date Periods'[Type])
+			var GivenDate= Max(DimDateCal[APPT_DATE])
+			Var retDate = SWITCH(selOpt ,
+			   "Custom",MIN(DimDateCal[APPT_DATE])-1,
+			    "MTD" ,EOMONTH(GivenDate, -1) ,
+			   "QTD" ,EOMONTH(GivenDate, -3),
+			   "YTD" ,DATE(YEAR(GivenDate) - 1, MONTH(GivenDate), DAY(GivenDate)),
+			   "WTD",MIN(DimDateCal[APPT_DATE])-1,
+			   "Today",MIN(DimDateCal[APPT_DATE])-1)
+			RETURN retDate
+		formatString: General Date
+		lineageTag: b779aa58-103a-41b6-899f-f4aa0cdfdc69
+
+	measure 'Previous Start Date' =
+			Var selOpt = SELECTEDVALUE('Date Periods'[Type])
+			Var retDate = SWITCH(selOpt ,
+			   "Custom",MIN(DimDateCal[APPT_DATE])-[Days Difference],
+			   "MTD" ,EOMONTH(MAX(DimDateCal[APPT_DATE]), -2) + 1,
+			   "QTD" ,EDATE(MIN(DimDateCal[APPT_DATE]),-3),
+			   "YTD" ,DATE(YEAR(MAX(DimDateCal[APPT_DATE])) - 1, 1, 1),
+			   "Today",MAX(DimDateCal[APPT_DATE])-1,
+			   "WTD",MIN(DimDateCal[APPT_DATE])- 7)
+			RETURN retDate
+		formatString: Short Date
+		lineageTag: 6b2cf3dc-c4ca-41ce-97d1-166aeae4a9f8
+
+	measure 'Prior TotalTOT' = ```
+			
+			VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			    SWITCH('Turn Time Hours'[Turn Time Hours Value], 
+			2, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turned_on_time] = 1, FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			3, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 180, FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			4, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 240, FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			5, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]),FactConsolidatedAppts[turn_time] <= 300, FactConsolidatedAppts[dispatched_date] <> BLANK())+0) ,
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate,REMOVEFILTERS('Date Periods'))
+			RETURN result
+			```
+		formatString: 0
+		displayFolder: TotalTOT
+		lineageTag: 7f9ab36d-b1bd-4716-a8ed-00ff8bb329e6
+
+	measure 'TotalTOT Change' =
+			
+			IF(
+			   [Prior TotalTOT]=0,"NA",
+			   DIVIDE([TotalTOT]-[Prior TotalTOT],
+			   [Prior TotalTOT],0)
+			)
+		formatString: 0%;-0%;0%
+		displayFolder: TotalTOT
+		lineageTag: c5d95456-3fb8-4bbb-933c-e3e443fdc710
+
+	measure 'TotalTOT CP Vs PP Visual' =
+			
+			VAR a = ABS([TotalTOT Change])
+			
+			VAR b = "(" & FORMAT(ROUND([Prior TotalTOT],0),"#,##0")  & ")"
+			
+			RETURN IF(a = 0, "NA", FORMAT(a,"0%") & " " & b )
+		displayFolder: TotalTOT
+		lineageTag: b60438c3-9ec4-4719-b1aa-47cecc50ed8f
+
+	measure 'TotalTOT Arrow' = ```
+			
+			VAR a = [TotalTOT Change]
+			
+			RETURN IF
+			(
+			    a = 0, "NA", 
+			    IF
+			    (
+			        a > 0,
+			        UNICHAR(9650),
+			        UNICHAR(9660)   
+			    )
+			)
+			```
+		displayFolder: TotalTOT
+		lineageTag: 95a27161-2a2a-48f3-9805-6cc1e791be61
+
+	measure 'TotalTOT Arrow Colour' = ```
+			
+			VAR a = [TotalTOT Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        "#7CC400",
+			        "#9D1C1D"
+			    ))
+			```
+		displayFolder: TotalTOT
+		lineageTag: fb0d3f32-8f97-46d5-83db-ef39e6a37d7b
+
+	measure 'Prior InboundTOT' = ```
+			
+			VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			    SWITCH('Turn Time Hours'[Turn Time Hours Value], 
+			2, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turned_on_time] = 1, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			3, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 180, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			4, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 240, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			5, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 300, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK())+0),
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate,REMOVEFILTERS('Date Periods'))
+			RETURN result
+			```
+		formatString: 0
+		displayFolder: Inbound TOT
+		lineageTag: 81a05e55-e044-40f2-a8f3-3276ed8c33c8
+
+	measure 'InboundTOT Change' =
+			
+			IF(
+			   [Prior InboundTOT]=0,"NA",
+			   DIVIDE([InboundTOT]-[Prior InboundTOT],
+			   [Prior InboundTOT],0)
+			)
+		formatString: 0%;-0%;0%
+		displayFolder: Inbound TOT
+		lineageTag: 3998899d-d8b6-4129-8046-5b0eb6e0ddf7
+
+	measure 'InboundTOT CP Vs PP Visual' =
+			
+			VAR a = ABS([InboundTOT Change])
+			
+			VAR b = "(" & FORMAT(ROUND([Prior InboundTOT],0),"#,##0")  & ")"
+			
+			RETURN IF(a = 0, "NA", FORMAT(a,"0%") & " " & b)
+		displayFolder: Inbound TOT
+		lineageTag: 233ecbca-eac7-4b7b-9625-6ea1b8de22d6
+
+	measure 'InboundTOT Arrow' = ```
+			
+			VAR a = [InboundTOT Change]
+			
+			RETURN IF
+			(
+			    a = 0, "NA", 
+			    IF
+			    (
+			        a > 0,
+			        UNICHAR(9650),
+			        UNICHAR(9660)   
+			    )
+			)
+			```
+		displayFolder: Inbound TOT
+		lineageTag: cac92925-80dc-49a0-9cf7-8312f9d3aa36
+
+	measure 'InboundTOT Arrow Colour' = ```
+			
+			VAR a = [InboundTOT Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        "#7CC400",
+			        "#9D1C1D"
+			    ))
+			```
+		displayFolder: Inbound TOT
+		lineageTag: 8a224762-d76c-4342-8e67-c3b5d3d1fdca
+
+	measure 'Prior OutboundTOT' = ```
+			
+			VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			   SWITCH('Turn Time Hours'[Turn Time Hours Value], 
+			2, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turned_on_time] = 1, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			3, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 180, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			4, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 240, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			5, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 300, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK())+0),
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate,REMOVEFILTERS('Date Periods'))
+			RETURN result
+			```
+		formatString: 0
+		displayFolder: Outbound TOT
+		lineageTag: b1761295-ee65-4575-9fb6-5410ce2f7f36
+
+	measure 'OutboundTOT Change' =
+			
+			IF(
+			   [Prior OutboundTOT]=0,"NA",
+			   DIVIDE([OutboundTOT]-[Prior OutboundTOT],
+			   [Prior OutboundTOT],0)
+			)
+		formatString: 0%;-0%;0%
+		displayFolder: Outbound TOT
+		lineageTag: fc261587-32d1-4eaf-a532-95c0006da6df
+
+	measure 'OutboundTOT CP Vs PP Visual' =
+			
+			VAR a = ABS([OutboundTOT Change])
+			
+			VAR b = "(" & FORMAT(ROUND([Prior OutboundTOT],0),"#,##0")  & ")"
+			
+			RETURN IF(a = 0, "NA", FORMAT(a,"0%") & " " & b )
+		displayFolder: Outbound TOT
+		lineageTag: 54ca53c8-d4ac-4486-95b7-38463083944b
+
+	measure 'OutboundTOT Arrow' = ```
+			
+			VAR a = [OutboundTOT Change]
+			
+			RETURN IF
+			(
+			    a = 0, "NA", 
+			    IF
+			    (
+			        a > 0,
+			        UNICHAR(9650),
+			        UNICHAR(9660)   
+			    )
+			)
+			```
+		displayFolder: Outbound TOT
+		lineageTag: 2a4d329e-c9ae-4869-8e4e-40c72a2c471c
+
+	measure 'OutboundTOT Arrow Colour' = ```
+			
+			VAR a = [OutboundTOT Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        "#7CC400",
+			        "#9D1C1D"
+			    ))
+			```
+		displayFolder: Outbound TOT
+		lineageTag: 6e05615d-60fe-4c4d-a214-2da4d8bd3bb3
+
+	measure 'Prior TotalNotTOT' = ```
+			
+			VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			   SWITCH('Turn Time Hours'[Turn Time Hours Value], 
+			2, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0),FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			3, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] > 180, KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0),FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			4, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] > 240, KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0),FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			5, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] > 300, KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0),FactConsolidatedAppts[dispatched_date] <> BLANK())+0),
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate,REMOVEFILTERS('Date Periods'))
+			RETURN result
+			```
+		formatString: 0
+		displayFolder: Total NTOT
+		lineageTag: a4818933-0ead-42ba-b65b-e3183d3faf78
+
+	measure 'TotalNotTOT Change' =
+			
+			IF(
+			   [Prior TotalNotTOT]=0,"NA",
+			   DIVIDE([TotalNotTOT]-[Prior TotalNotTOT],
+			   [Prior TotalNotTOT],0)
+			)
+		formatString: 0%;-0%;0%
+		displayFolder: Total NTOT
+		lineageTag: 6301bda3-2e7c-437e-967a-5970b2418216
+
+	measure 'TotalNotTOT CP Vs PP Visual' =
+			
+			VAR a = ABS([TotalNotTOT Change])
+			
+			VAR b = "(" & FORMAT(ROUND([Prior TotalNotTOT],0),"#,##0")  & ")"
+			
+			RETURN IF(a = 0, "NA", FORMAT(a,"0%") & " " & b)
+		displayFolder: Total NTOT
+		lineageTag: ccd6023c-e65f-4451-bae8-e4517deccef1
+
+	measure 'TotalNotTOT Arrow' = ```
+			
+			VAR a = [TotalNotTOT Change]
+			
+			RETURN IF
+			(
+			    a = 0, "NA", 
+			    IF
+			    (
+			        a > 0,
+			        UNICHAR(9650),
+			        UNICHAR(9660)   
+			    )
+			)
+			```
+		displayFolder: Total NTOT
+		lineageTag: a8821ad3-a65c-447d-a860-72814f7e2866
+
+	measure 'TotalNotTOT Arrow Colour' = ```
+			
+			VAR a = [TotalNotTOT Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        "#9D1C1D",
+			        "#7CC400"
+			    ))
+			```
+		displayFolder: Total NTOT
+		lineageTag: 4260f13b-348b-4150-a740-6e522b8e361c
+
+	measure 'Prior InboundNotTOT' = ```
+			
+			VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			   SWITCH('Turn Time Hours'[Turn Time Hours Value], 
+			2, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			3, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), FactConsolidatedAppts[turn_time] > 180, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			4, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), FactConsolidatedAppts[turn_time] > 240, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			5, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), FactConsolidatedAppts[turn_time] > 300, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK())+0),
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate,REMOVEFILTERS('Date Periods'))
+			RETURN result
+			```
+		formatString: 0
+		displayFolder: Inbound NTOT
+		lineageTag: 013f8b2c-8585-4861-8ec9-56c734413c47
+
+	measure 'InboundNotTOT Change' =
+			
+			IF(
+			   [Prior InboundNotTOT]=0,"NA",
+			   DIVIDE([InboundNotTOT]-[Prior InboundNotTOT],
+			   [Prior InboundNotTOT],0)
+			)
+		formatString: 0%;-0%;0%
+		displayFolder: Inbound NTOT
+		lineageTag: e91ec28b-955f-4ecb-a898-73e253db6e06
+
+	measure 'InboundNotTOT CP Vs PP Visual' =
+			
+			VAR a = ABS([InboundNotTOT Change])
+			
+			VAR b = "(" & FORMAT(ROUND([Prior InboundNotTOT],0),"#,##0")  & ")"
+			
+			RETURN IF(a = 0, "NA", FORMAT(a,"0%") & " " & b)
+		displayFolder: Inbound NTOT
+		lineageTag: 4c3ea7c0-2bd1-4026-8bb8-7ca0f9b6ed29
+
+	measure 'InboundNotTOT Arrow' = ```
+			
+			VAR a = [InboundNotTOT Change]
+			
+			RETURN IF
+			(
+			    a = 0, "NA", 
+			    IF
+			    (
+			        a > 0,
+			        UNICHAR(9650),
+			        UNICHAR(9660)   
+			    )
+			)
+			```
+		displayFolder: Inbound NTOT
+		lineageTag: d207f607-f365-4113-ab2a-188da789698b
+
+	measure 'InboundNotTOT Arrow Colour' = ```
+			
+			VAR a = [InboundNotTOT Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        "#9D1C1D",
+			        "#7CC400"
+			    ))
+			```
+		displayFolder: Inbound NTOT
+		lineageTag: 9b9723d7-34a0-4caf-aa1e-a9d957e2ff1e
+
+	measure 'Prior OutboundNotTOT' = ```
+			
+			VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			   SWITCH('Turn Time Hours'[Turn Time Hours Value], 
+			2, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), KEEPFILTERS (FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			3, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), FactConsolidatedAppts[turn_time] > 180, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), KEEPFILTERS (FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			4, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), FactConsolidatedAppts[turn_time] > 240, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), KEEPFILTERS (FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK())+0, 
+			5, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), FactConsolidatedAppts[turn_time] > 300, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), KEEPFILTERS (FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK())+0),
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate,REMOVEFILTERS('Date Periods'))
+			RETURN result
+			```
+		formatString: 0
+		displayFolder: Outbound NTOT
+		lineageTag: 39b7f124-c150-45ea-8ad6-962b1ab8b516
+
+	measure 'OutboundNotTOT Change' =
+			
+			IF(
+			   [Prior OutboundNotTOT]=0,"NA",
+			   DIVIDE([OutboundNotTOT]-[Prior OutboundNotTOT],
+			   [Prior OutboundNotTOT],0)
+			)
+		formatString: 0%;-0%;0%
+		displayFolder: Outbound NTOT
+		lineageTag: ae1d2bac-3a92-4255-a6c1-f85852b022ab
+
+	measure 'OutboundNotTOT CP Vs PP Visual' =
+			
+			VAR a = ABS([OutboundNotTOT Change])
+			
+			VAR b = "(" & FORMAT(ROUND([Prior OutboundNotTOT],0),"#,##0")  & ")"
+			
+			RETURN IF(a = 0, "NA", FORMAT(a,"0%") & " " & b)
+		displayFolder: Outbound NTOT
+		lineageTag: 497d1307-70ec-44b4-aab8-a60a718cbd5c
+
+	measure 'OutboundNotTOT Arrow' = ```
+			
+			VAR a = [OutboundNotTOT Change]
+			
+			RETURN IF
+			(
+			    a = 0, "NA", 
+			    IF
+			    (
+			        a > 0,
+			        UNICHAR(9650),
+			        UNICHAR(9660)   
+			    )
+			)
+			```
+		displayFolder: Outbound NTOT
+		lineageTag: 55a6354f-d94e-4ea1-b89e-bb253c380052
+
+	measure 'OutboundNotTOT Arrow Colour' = ```
+			
+			VAR a = [OutboundNotTOT Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        "#9D1C1D",
+			        "#7CC400"
+			    ))
+			```
+		displayFolder: Outbound NTOT
+		lineageTag: 645d884f-dd09-40b2-82c8-58df413b0d59
+
+	measure 'Prior Period Text' = ```
+			"   <html>
+			<head>
+			    <title>Prior date Range </title>
+			
+			</head>
+			<body>
+			    
+			    <ul>
+			        <li>Duration: "& [Days Difference] &" Days</li>
+			        <li>Prior Start Date: "& [Previous Start Date]  &"</li>
+			        <li>Prior End Date: "& [Previous End Date] &"</li>
+			    </ul>
+			</body>
+			</html>"
+			```
+		lineageTag: adf41b00-7a6f-48b7-b259-3c1fa1b54bd4
+
+	measure 'Days Difference_Date' = DATEDIFF(Min(DimDateCal[APPT_DATE]),Max(DimDateCal[APPT_DATE]),DAY)+1
+		formatString: 0
+		displayFolder: DimDate Conditions
+		lineageTag: 909f7b94-5832-4317-9c61-9004344157da
+
+	measure 'Previous Start Date_Date' = Min(DimDateCal[APPT_DATE]) -[Days Difference_Date]
+		formatString: General Date
+		displayFolder: DimDate Conditions
+		lineageTag: 433128e2-0bce-4e1d-a29f-06670e73b4f7
+
+	measure 'Previous End Date_Date' = MIN(DimDateCal[APPT_DATE]) -1
+		formatString: General Date
+		displayFolder: DimDate Conditions
+		lineageTag: 7da87889-12ab-46ef-bb41-d24a949f139f
+
+	measure 'Reporting Year' = ```
+			
+			VAR CurrentDate = MAX(DimDateCal[APPT_DATE])
+			VAR CurrentYear = YEAR(CurrentDate)
+			RETURN
+			CurrentYear
+			
+			```
+		formatString: 0
+		displayFolder: DimDate Conditions
+		lineageTag: e7c5e2a5-9270-471f-a2b7-c77eb2ab69c6
+
+	measure 'Prior Period Text_Date' =
+			FORMAT([Previous Start Date_Date],"DD-MM-YYYY"&"     "&UNICHAR(10231)
+			 &"     "&FORMAT([Previous End Date_Date],"DD-MM-YYYY"))
+		displayFolder: DimDate Conditions
+		lineageTag: ca454838-4f23-492b-93be-f1f81d6dc3c5
+
+	measure 'Prior Total Receipts' =
+			
+			VAR Previous_StartDate=[Previous Start Date_Date]
+			VAR Previous_EndDate=[Previous End Date_Date]
+			VAR result = CALCULATE(
+			    [Total Receipts],
+			    'DimDateCal'[APPT_DATE]>=Previous_StartDate,
+			    'DimDateCal'[APPT_DATE]<=Previous_EndDate,REMOVEFILTERS('Date Periods'))
+			RETURN result
+		formatString: 0
+		displayFolder: Total Receipts
+		lineageTag: 0f9d35c1-a551-4013-a96e-092d81b2c050
+
+	measure 'Total Receipts Change' =
+			
+			IF(
+			   [Prior Total Receipts]=0,"NA",
+			   DIVIDE([Total Receipts]-[Prior Total Receipts],
+			   [Prior Total Receipts],0)
+			)
+		displayFolder: Total Receipts
+		lineageTag: 5d178e4d-6470-49da-8936-659e4f59c7d9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Receipts CP Vs PP Visual' =
+			
+			VAR a = ABS([Total Receipts Change])
+			
+			VAR b = "(" & FORMAT(ROUND([Prior Total Receipts],0),"#,##0")  & ")"
+			
+			RETURN IF(a = 0, BLANK(), "Prior: " & FORMAT(a,"0%") & " " & b)
+		displayFolder: Total Receipts
+		lineageTag: e2869bf7-4418-4568-942e-76621e13cc73
+
+	measure 'Total Receipts Arrow' = ```
+			
+			VAR a = [Total Receipts Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        UNICHAR(9650),
+			        UNICHAR(9660)   
+			    )
+			)
+			```
+		displayFolder: Total Receipts
+		lineageTag: a7044524-2659-4c3e-8e00-d3f327f2d9aa
+
+	measure 'Total Receipts Arrow Colour' = ```
+			
+			VAR a = [Total Receipts Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        "#7CC400",
+			        "#9D1C1D"
+			    ))
+			```
+		displayFolder: Total Receipts
+		lineageTag: 5778a687-04af-4ee7-a733-c4119f093b1b
+
+	measure 'Prior PastDueReceipts_NoAppts' =
+			
+			VAR Previous_StartDate=[Previous Start Date_Date]
+			VAR Previous_EndDate=[Previous End Date_Date]
+			VAR result = CALCULATE(
+			    [PastDueRCPTNoAppt],
+			    'DimDateCal'[APPT_DATE]>=Previous_StartDate,
+			    'DimDateCal'[APPT_DATE]<=Previous_EndDate)
+			RETURN result
+		formatString: 0
+		displayFolder: PastDueReceipts_NoAppts
+		lineageTag: 7fbcad81-637a-4cf8-b2fa-d0f8c729008a
+
+	measure 'PastDueReceipts_NoAppts Change' =
+			
+			IF(
+			   [Prior PastDueReceipts_NoAppts]=0,BLANK(),
+			   DIVIDE([PastDueRCPTNoAppt]-[Prior PastDueReceipts_NoAppts],
+			   [Prior PastDueReceipts_NoAppts],0)
+			)
+		displayFolder: PastDueReceipts_NoAppts
+		lineageTag: 94f222f4-db8e-46ae-b7a6-76a4f2ba86cf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PastDueReceipts_NoAppts CP Vs PP Visual' =
+			
+			VAR a = ABS([PastDueReceipts_NoAppts Change])
+			
+			VAR b = "(" & FORMAT(ROUND([Prior PastDueReceipts_NoAppts],0),"#,##0")  & ")"
+			
+			RETURN IF(a = 0, BLANK(), "Prior: " & FORMAT(a,"0%") & " " & b)
+		displayFolder: PastDueReceipts_NoAppts
+		lineageTag: 7911c88a-097b-4a9f-9f84-684d1d2b33c2
+
+	measure 'PastDueReceipts_NoAppts Arrow' = ```
+			
+			VAR a = [PastDueReceipts_NoAppts Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        UNICHAR(9650),
+			        UNICHAR(9660)   
+			    )
+			)
+			```
+		displayFolder: PastDueReceipts_NoAppts
+		lineageTag: 0ad8b613-aab6-4b16-874a-eaad33df4a0d
+
+	measure 'PastDueReceipts_NoAppts Arrow Colour' = ```
+			
+			VAR a = [PastDueReceipts_NoAppts Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        "#7CC400",
+			        "#9D1C1D"
+			    ))
+			```
+		displayFolder: PastDueReceipts_NoAppts
+		lineageTag: c1789f89-7d96-474b-aeef-505175f870cb
+
+	measure 'Prior PastDueReceipts_Appts' =
+			
+			VAR Previous_StartDate=[Previous Start Date_Date]
+			VAR Previous_EndDate=[Previous End Date_Date]
+			VAR result = CALCULATE(
+			    [PastDueRCPTAppt],
+			    'DimDateCal'[APPT_DATE]>=Previous_StartDate,
+			    'DimDateCal'[APPT_DATE]<=Previous_EndDate)
+			RETURN result
+		formatString: 0
+		displayFolder: PastDueReceipts_Appts
+		lineageTag: 5e092468-c82e-49f6-b1ef-ef46fe33dce2
+
+	measure 'PastDueReceipts_Appts Change' =
+			
+			IF(
+			   [Prior PastDueReceipts_Appts]=0,BLANK(),
+			   DIVIDE([PastDueRCPTAppt]-[Prior PastDueReceipts_Appts],
+			   [Prior PastDueReceipts_Appts],0)
+			)
+		displayFolder: PastDueReceipts_Appts
+		lineageTag: 62da35b3-5882-421d-95ae-2bf571061b39
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PastDueReceipts_Appts CP Vs PP Visual' =
+			
+			VAR a = ABS([PastDueReceipts_Appts Change])
+			
+			VAR b = "(" & FORMAT(ROUND([Prior PastDueReceipts_Appts],0),"#,##0")  & ")"
+			
+			RETURN IF(a = 0, BLANK(), "Prior: " & FORMAT(a,"0%") & " " & b)
+		displayFolder: PastDueReceipts_Appts
+		lineageTag: 805e54d9-70d1-4435-b287-edb94358cb56
+
+	measure 'PastDueReceipts_Appts Arrow' = ```
+			
+			VAR a = [PastDueReceipts_Appts Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        UNICHAR(9650),
+			        UNICHAR(9660)   
+			    )
+			)
+			```
+		displayFolder: PastDueReceipts_Appts
+		lineageTag: d55df786-aae1-43d5-bcfe-bd548b6eae89
+
+	measure 'PastDueReceipts_Appts Arrow Colour' = ```
+			
+			VAR a = [PastDueReceipts_Appts Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        "#7CC400",
+			        "#9D1C1D"
+			    ))
+			```
+		displayFolder: PastDueReceipts_Appts
+		lineageTag: 4f80dcfa-70f9-42b7-960e-68774f90fd15
+
+	measure 'Prior FutureReceipts_NoAppts' =
+			
+			VAR Previous_StartDate=[Previous Start Date_Date]
+			VAR Previous_EndDate=[Previous End Date_Date]
+			VAR result = CALCULATE(
+			    [FutureRCPTNoAppts],
+			    'DimDateCal'[APPT_DATE]>=Previous_StartDate,
+			    'DimDateCal'[APPT_DATE]<=Previous_EndDate)
+			RETURN result
+		formatString: 0
+		displayFolder: FutureReceipts_NoAppts
+		lineageTag: f545c57b-dfce-4ab1-9e0c-d589a2d0d07c
+
+	measure 'FutureReceipts_NoAppts Change' =
+			
+			IF(
+			   [Prior FutureReceipts_NoAppts]=0,BLANK(),
+			   DIVIDE([FutureRCPTNoAppts]-[Prior FutureReceipts_NoAppts],
+			   [Prior FutureReceipts_NoAppts],0)
+			)
+		displayFolder: FutureReceipts_NoAppts
+		lineageTag: fa2208ea-99d6-468f-9502-d660f3fe0ae8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'FutureReceipts_NoAppts CP Vs PP Visual' =
+			
+			VAR a = ABS([FutureReceipts_NoAppts Change])
+			
+			VAR b = "(" & FORMAT(ROUND([Prior FutureReceipts_NoAppts],0),"#,##0")  & ")"
+			
+			RETURN IF(a = 0, BLANK(), "Prior: " & FORMAT(a,"0%") & " " & b)
+		displayFolder: FutureReceipts_NoAppts
+		lineageTag: 5ded03c5-37f3-45ef-bbc8-ce7ac33c72d0
+
+	measure 'FutureReceipts_NoAppts Arrow' = ```
+			
+			VAR a = [FutureReceipts_NoAppts Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        UNICHAR(9650),
+			        UNICHAR(9660)   
+			    )
+			)
+			```
+		displayFolder: FutureReceipts_NoAppts
+		lineageTag: 6bacbf0f-096e-44c3-ab4a-701178a6761d
+
+	measure 'FutureReceipts_NoAppts Arrow Colour' = ```
+			
+			VAR a = [FutureReceipts_NoAppts Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        "#7CC400",
+			        "#9D1C1D"
+			    ))
+			```
+		displayFolder: FutureReceipts_NoAppts
+		lineageTag: b2b2be97-8dc5-4ca2-adfb-ead043604dba
+
+	measure 'Prior FutureAppts_NoReceipts' =
+			
+			VAR Previous_StartDate=[Previous Start Date_Date]
+			VAR Previous_EndDate=[Previous End Date_Date]
+			VAR result = CALCULATE(
+			    [Total Appointments No Receipts],
+			    'DimDateCalendar'[Date]>=Previous_StartDate,
+			    'DimDateCalendar'[Date]<=Previous_EndDate)
+			RETURN result
+		formatString: 0
+		displayFolder: FutureAppts_NoReceipts
+		lineageTag: bf284978-40af-4e44-bc9b-eb82804a2e28
+
+	measure 'FutureAppts_NoReceipts Change' =
+			
+			IF(
+			   [Prior FutureAppts_NoReceipts]=0,BLANK(),
+			   DIVIDE([Total Appointments No Receipts]-[Prior FutureAppts_NoReceipts],
+			   [Prior FutureAppts_NoReceipts],0)
+			)
+		displayFolder: FutureAppts_NoReceipts
+		lineageTag: a51403d4-4cd0-45c6-957c-812d9d5ce71a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'FutureAppts_NoReceipts CP Vs PP Visual' =
+			
+			VAR a = ABS([FutureAppts_NoReceipts Change])
+			
+			VAR b = "(" & FORMAT(ROUND([Prior FutureAppts_NoReceipts],0),"#,##0")  & ")"
+			
+			RETURN IF(a = 0, BLANK(), "Prior: " & FORMAT(a,"0%") & " " & b)
+		displayFolder: FutureAppts_NoReceipts
+		lineageTag: 82d9a6ec-3e51-4955-92a7-34923fed3810
+
+	measure 'FutureAppts_NoReceipts Arrow' = ```
+			
+			VAR a = [FutureAppts_NoReceipts Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        UNICHAR(9650),
+			        UNICHAR(9660)   
+			    )
+			)
+			```
+		displayFolder: FutureAppts_NoReceipts
+		lineageTag: 197d3ece-85e0-4c0b-976f-7d6d09c79c6a
+
+	measure 'FutureAppts_NoReceipts Arrow Colour' = ```
+			
+			VAR a = [FutureAppts_NoReceipts Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        "#7CC400",
+			        "#9D1C1D"
+			    ))
+			```
+		displayFolder: FutureAppts_NoReceipts
+		lineageTag: 52d135c2-d0c8-4937-bd10-b2d48772eedb
+
+	measure 'Prior Total Orders' =
+			
+			VAR Previous_StartDate=[Previous Start Date_Date]
+			VAR Previous_EndDate=[Previous End Date_Date]
+			VAR result = CALCULATE(
+			    [Total Orders],
+			    'DimDateCal'[APPT_DATE]>=Previous_StartDate,
+			    'DimDateCal'[APPT_DATE]<=Previous_EndDate)
+			RETURN result
+		formatString: 0
+		displayFolder: Total Orders
+		lineageTag: add96127-7bd3-4954-9a43-4e12f33c7a53
+
+	measure 'Total Orders Change' =
+			
+			IF(
+			   [Prior Total Orders]=0,"NA",
+			   DIVIDE([Total Orders]-[Prior Total Orders],
+			   [Prior Total Orders],0)
+			)
+		formatString: 0%;-0%;0%
+		displayFolder: Total Orders
+		lineageTag: 7051587a-e129-4542-a180-caf002f88eaa
+
+	measure 'Total Orders CP Vs PP Visual' =
+			
+			VAR a = ABS([Total Orders Change])
+			
+			VAR b = "(" & FORMAT(ROUND([Prior Total Orders],0),"#,##0")  & ")"
+			
+			RETURN IF(a = 0, BLANK(), "Prior: " & FORMAT(a,"0%") & " " & b)
+		displayFolder: Total Orders
+		lineageTag: 34da6264-6f87-438d-95c3-6c7ee4683a7f
+
+	measure 'Total Orders Arrow' = ```
+			
+			VAR a = [Total Orders Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        UNICHAR(9650),
+			        UNICHAR(9660)   
+			    )
+			)
+			```
+		displayFolder: Total Orders
+		lineageTag: fcc6b3ce-bcbb-4614-a4f5-bd54ac22c71e
+
+	measure 'Total Orders Arrow Colour' = ```
+			
+			VAR a = [Total Orders Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        "#7CC400",
+			        "#9D1C1D"
+			    ))
+			```
+		displayFolder: Total Orders
+		lineageTag: 312ea3d3-ab0b-45a4-a0d3-c8a8ce05e4f1
+
+	measure 'Prior PastDueOrders_NoAppts' =
+			
+			VAR Previous_StartDate=[Previous Start Date_Date]
+			VAR Previous_EndDate=[Previous End Date_Date]
+			VAR result = CALCULATE(
+			    [PastDueORDNoAppts],
+			    'DimDateCal'[APPT_DATE]>=Previous_StartDate,
+			    'DimDateCal'[APPT_DATE]<=Previous_EndDate)
+			RETURN result
+		formatString: 0
+		displayFolder: PastDueOrders_NoAppts
+		lineageTag: b3716869-04d4-4f25-8867-b77b2e67acb2
+
+	measure 'PastDueOrders_NoAppts Change' =
+			
+			IF(
+			   [Prior PastDueOrders_NoAppts]=0,BLANK(),
+			   DIVIDE([PastDueORDNoAppts]-[Prior PastDueOrders_NoAppts],
+			   [Prior PastDueOrders_NoAppts],0)
+			)
+		displayFolder: PastDueOrders_NoAppts
+		lineageTag: 389c0be2-b173-4428-84ef-626f907c05f3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PastDueOrders_NoAppts CP Vs PP Visual' =
+			
+			VAR a = ABS([PastDueOrders_NoAppts Change])
+			
+			VAR b = "(" & FORMAT(ROUND([Prior PastDueOrders_NoAppts],0),"#,##0")  & ")"
+			
+			RETURN IF(a = 0, BLANK(), "Prior: " & FORMAT(a,"0%") & " " & b)
+		displayFolder: PastDueOrders_NoAppts
+		lineageTag: a266a0ed-efa9-4f17-acdf-fed215efe66d
+
+	measure 'PastDueOrders_NoAppts Arrow' = ```
+			
+			VAR a = [PastDueOrders_NoAppts Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        UNICHAR(9650),
+			        UNICHAR(9660)   
+			    )
+			)
+			```
+		displayFolder: PastDueOrders_NoAppts
+		lineageTag: 7b7c7ddc-71ca-473a-823f-6aee7bdfd48f
+
+	measure 'PastDueOrders_NoAppts Arrow Colour' = ```
+			
+			VAR a = [PastDueOrders_NoAppts Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        "#7CC400",
+			        "#9D1C1D"
+			    ))
+			```
+		displayFolder: PastDueOrders_NoAppts
+		lineageTag: ff96014a-9560-45a5-8c92-96bcaecde313
+
+	measure 'Prior PastDueOrders_Appts' =
+			
+			VAR Previous_StartDate=[Previous Start Date_Date]
+			VAR Previous_EndDate=[Previous End Date_Date]
+			VAR result = CALCULATE(
+			    [PastDueORDAppts],
+			    'DimDateCal'[APPT_DATE]>=Previous_StartDate,
+			    'DimDateCal'[APPT_DATE]<=Previous_EndDate)
+			RETURN result
+		formatString: 0
+		displayFolder: PastDueOrders_Appts
+		lineageTag: a3822e26-fb4f-4dfb-bf63-a206c1ea3f3a
+
+	measure 'PastDueOrders_Appts Change' =
+			
+			IF(
+			   [Prior PastDueOrders_Appts]=0,BLANK(),
+			   DIVIDE([PastDueORDAppts]-[Prior PastDueOrders_Appts],
+			   [Prior PastDueOrders_Appts],0)
+			)
+		displayFolder: PastDueOrders_Appts
+		lineageTag: d69747cb-6412-4a70-ae7d-4e9015983c51
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PastDueOrders_Appts CP Vs PP Visual' =
+			
+			VAR a = ABS([PastDueOrders_Appts Change])
+			
+			VAR b = "(" & FORMAT(ROUND([Prior PastDueOrders_Appts],0),"#,##0")  & ")"
+			
+			RETURN IF(a = 0, BLANK(), "Prior: " & FORMAT(a,"0%") & " " & b)
+		displayFolder: PastDueOrders_Appts
+		lineageTag: 50cccbd3-c440-4ade-8c13-981c7beeb7c3
+
+	measure 'PastDueOrders_Appts Arrow' = ```
+			
+			VAR a = [PastDueOrders_Appts Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        UNICHAR(9650),
+			        UNICHAR(9660)   
+			    )
+			)
+			```
+		displayFolder: PastDueOrders_Appts
+		lineageTag: 41c95e11-5760-4ced-bb9d-399c3790c56f
+
+	measure 'PastDueOrders_Appts Arrow Colour' = ```
+			
+			VAR a = [PastDueOrders_Appts Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        "#7CC400",
+			        "#9D1C1D"
+			    ))
+			```
+		displayFolder: PastDueOrders_Appts
+		lineageTag: 7df64f8b-ade0-4b99-b3bb-bd1b60b584d9
+
+	measure 'Prior FutureOrders_NoAppts' =
+			
+			VAR Previous_StartDate=[Previous Start Date_Date]
+			VAR Previous_EndDate=[Previous End Date_Date]
+			VAR result = CALCULATE(
+			    [FutureORDNoAppt],
+			    'DimDateCal'[APPT_DATE]>=Previous_StartDate,
+			    'DimDateCal'[APPT_DATE]<=Previous_EndDate,REMOVEFILTERS('Date Periods'))
+			RETURN result
+		formatString: 0
+		displayFolder: FutureOrders_NoAppts
+		lineageTag: 03288745-0891-44e0-ab18-86eac5100d78
+
+	measure 'FutureOrders_NoAppts Change' =
+			
+			IF(
+			   [Prior FutureOrders_NoAppts]=0,"NA",
+			   DIVIDE([FutureORDNoAppt]-[Prior FutureOrders_NoAppts],
+			   [Prior FutureOrders_NoAppts],0)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: FutureOrders_NoAppts
+		lineageTag: 52e6e60d-b3c4-44d6-8f67-15944dad4597
+
+	measure 'FutureOrders_NoAppts CP Vs PP Visual' =
+			
+			VAR a = ABS([FutureOrders_NoAppts Change])
+			
+			VAR b = "(" & FORMAT(ROUND([Prior FutureOrders_NoAppts],0),"#,##0")  & ")"
+			
+			RETURN IF(a = 0, "NA", "Prior: " & FORMAT(a,"0%") & " " & b)
+		displayFolder: FutureOrders_NoAppts
+		lineageTag: 10e1ebfd-a1d4-4bc1-847e-33140f81e3b3
+
+	measure 'FutureOrders_NoAppts Arrow' = ```
+			
+			VAR a = [FutureOrders_NoAppts Change]
+			
+			RETURN IF
+			(
+			    a = 0, "NA", 
+			    IF
+			    (
+			        a > 0,
+			        UNICHAR(9650),
+			        UNICHAR(9660)   
+			    )
+			)
+			```
+		displayFolder: FutureOrders_NoAppts
+		lineageTag: c8f77761-d067-4628-95b3-0ae237f07398
+
+	measure 'FutureOrders_NoAppts Arrow Colour' = ```
+			
+			VAR a = [FutureOrders_NoAppts Change]
+			
+			RETURN IF
+			(
+			    a = 0, BLANK(), 
+			    IF
+			    (
+			        a > 0,
+			        "#7CC400",
+			        "#9D1C1D"
+			    ))
+			```
+		displayFolder: FutureOrders_NoAppts
+		lineageTag: 93187759-9ff3-4f6d-8b38-c5d7d46d8b13
+
+	measure 'Prior start and End Date' =
+			FORMAT([Previous Start Date],"M/D/YYYY"&"     "&UNICHAR(10231)
+			 &"     "&FORMAT([Previous End Date],"M/D/YYYY"))
+		lineageTag: 5a6786b3-4500-4584-8636-56495dcbb0f7
+
+	measure PriorText = ```
+			"Prior"
+			
+			
+			// Calendar Title = 
+			
+			// Var selectedChoice = SELECTEDVALUE('Date Periods'[Type])
+			
+			// Return selectedChoice
+			
+			
+			```
+		lineageTag: 56a1505d-0cb0-4d02-b9c9-7d2cbfba2de7
+
+	measure 'Previous total ToT' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN
+			    SWITCH (
+			        _PeriodType,
+			 
+			        "Day",
+			    VAR _MaxDate = MAX(DimDateCal[APPT_DATE])
+			    VAR _PrevDate =
+			        CALCULATE (
+			            MAX(DimDateCal[APPT_DATE]),
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] < _MaxDate
+			            )
+			        )
+			    RETURN
+			        CALCULATE (
+			            [TotalTOT],
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] = _PrevDate
+			            )
+			        ),
+			
+			       
+			        "Week",
+			            VAR _MaxWeek = MAX(DimDateCal[WeekSort] )
+			            VAR _PrevWeek =
+			                CALCULATE (
+			                    MAX(DimDateCal[WeekSort] ),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort]  < _MaxWeek
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                     [TotalTOT],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort] = _PrevWeek
+			                    )
+			                ),
+			
+			       
+			        "Month",
+			            VAR _MaxMonth = MAX(DimDateCal[MonthYearSort])
+			            VAR _PrevMonth =
+			                CALCULATE (
+			                    MAX(DimDateCal[MonthYearSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] < _MaxMonth
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                    [TotalTOT],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] = _PrevMonth
+			                    )
+			                ),
+			
+			    
+			        "Quarter",
+			            VAR _MaxQuarter = MAX(DimDateCal[QtrSort])
+			            VAR _PrevQuarter =
+			                CALCULATE (
+			                    MAX(DimDateCal[QtrSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] < _MaxQuarter
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                     [TotalTOT],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] = _PrevQuarter
+			                    )
+			                ),
+			
+			        BLANK()
+			    )
+			```
+		formatString: 0
+		lineageTag: af7e7f1b-2710-42d3-a79d-e2c7e5165466
+
+	measure 'Previous total Not ToT' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN
+			    SWITCH (
+			        _PeriodType,
+			 
+			        "Day",
+			    VAR _MaxDate = MAX(DimDateCal[APPT_DATE])
+			    VAR _PrevDate =
+			        CALCULATE (
+			            MAX(DimDateCal[APPT_DATE]),
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] < _MaxDate
+			            )
+			        )
+			    RETURN
+			        CALCULATE (
+			            [TotalNotTOT],
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] = _PrevDate
+			            )
+			        ),
+			
+			       
+			        "Week",
+			            VAR _MaxWeek = MAX(DimDateCal[WeekSort] )
+			            VAR _PrevWeek =
+			                CALCULATE (
+			                    MAX(DimDateCal[WeekSort] ),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort]  < _MaxWeek
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                     [TotalNotTOT],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort] = _PrevWeek
+			                    )
+			                ),
+			
+			       
+			        "Month",
+			            VAR _MaxMonth = MAX(DimDateCal[MonthYearSort])
+			            VAR _PrevMonth =
+			                CALCULATE (
+			                    MAX(DimDateCal[MonthYearSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] < _MaxMonth
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                    [TotalNotTOT],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] = _PrevMonth
+			                    )
+			                ),
+			
+			    
+			        "Quarter",
+			            VAR _MaxQuarter = MAX(DimDateCal[QtrSort])
+			            VAR _PrevQuarter =
+			                CALCULATE (
+			                    MAX(DimDateCal[QtrSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] < _MaxQuarter
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                     [TotalNotTOT],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] = _PrevQuarter
+			                    )
+			                ),
+			
+			        BLANK()
+			    )
+			```
+		formatString: 0
+		lineageTag: 0aba6006-0fcc-4d13-ba90-cd0e7be884cb
+
+	measure 'Previous total appts' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN
+			    SWITCH (
+			        _PeriodType,
+			 
+			        "Day",
+			    VAR _MaxDate = MAX(DimDateCal[APPT_DATE])
+			    VAR _PrevDate =
+			        CALCULATE (
+			            MAX(DimDateCal[APPT_DATE]),
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] < _MaxDate
+			            )
+			        )
+			    RETURN
+			        CALCULATE (
+			            [Total Appts],
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] = _PrevDate
+			            )
+			        ),
+			
+			       
+			        "Week",
+			            VAR _MaxWeek = MAX(DimDateCal[WeekSort] )
+			            VAR _PrevWeek =
+			                CALCULATE (
+			                    MAX(DimDateCal[WeekSort] ),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort]  < _MaxWeek
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                     [Total Appts],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort] = _PrevWeek
+			                    )
+			                ),
+			
+			       
+			        "Month",
+			            VAR _MaxMonth = MAX(DimDateCal[MonthYearSort])
+			            VAR _PrevMonth =
+			                CALCULATE (
+			                    MAX(DimDateCal[MonthYearSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] < _MaxMonth
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                    [Total Appts],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] = _PrevMonth
+			                    )
+			                ),
+			
+			    
+			        "Quarter",
+			            VAR _MaxQuarter = MAX(DimDateCal[QtrSort])
+			            VAR _PrevQuarter =
+			                CALCULATE (
+			                    MAX(DimDateCal[QtrSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] < _MaxQuarter
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                     [Total Appts],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] = _PrevQuarter
+			                    )
+			                ),
+			
+			        BLANK()
+			    )
+			
+			
+			// VAR _Selection = SELECTEDVALUE('Date Group Parameter'[Value4])
+			
+			// RETURN
+			// SWITCH (
+			//     _Selection,
+			//     "Day",
+			//         CALCULATE (
+			//             SUM(Fact_Cust_KPI[received_cases]),
+			//             DATEADD(DimDate[Date], -1, DAY)
+			//         ),
+			//    "Week",
+			//      VAR _CurrentWeekEnd = MAX(DimDate[Report Week End])
+			//       VAR _PreviousWeekEnd =
+			//         CALCULATE (
+			//             MAX(DimDate[Report Week End]),
+			//             FILTER (
+			//                 ALL(DimDate),
+			//                 DimDate[Report Week End] < _CurrentWeekEnd
+			//             )
+			//         )
+			//       VAR _PreviousWeekDates = FILTER (
+			//                 ALL(DimDate),
+			//                 DimDate[Report Week End] = _PreviousWeekEnd)
+			//     RETURN
+			//         CALCULATE (
+			//             SUM(Fact_Cust_KPI[received_cases]),
+			//              _PreviousWeekDates
+			//         ),
+			//     "Month",
+			//         CALCULATE (
+			//             SUM(Fact_Cust_KPI[received_cases]),
+			//             PARALLELPERIOD(DimDate[Date], -1, MONTH)
+			//         ),
+			//     "Quarter",
+			//         CALCULATE (
+			//             SUM(Fact_Cust_KPI[received_cases]),
+			//             PARALLELPERIOD(DimDate[Date], -1, QUARTER)
+			//         ),
+			//     BLANK()
+			// )
+			```
+		formatString: 0
+		lineageTag: 3f896be6-15c8-4e0d-946d-b55c97dbd2d0
+
+	measure 'Previous Resch appts' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN
+			    SWITCH (
+			        _PeriodType,
+			 
+			        "Day",
+			    VAR _MaxDate = MAX(DimDateCal[APPT_DATE])
+			    VAR _PrevDate =
+			        CALCULATE (
+			            MAX(DimDateCal[APPT_DATE]),
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] < _MaxDate
+			            )
+			        )
+			    RETURN
+			        CALCULATE (
+			            [Rescheduled Appointments],
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] = _PrevDate
+			            )
+			        ),
+			
+			       
+			        "Week",
+			            VAR _MaxWeek = MAX(DimDateCal[WeekSort] )
+			            VAR _PrevWeek =
+			                CALCULATE (
+			                    MAX(DimDateCal[WeekSort] ),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort]  < _MaxWeek
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                     [Rescheduled Appointments],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort] = _PrevWeek
+			                    )
+			                ),
+			
+			       
+			        "Month",
+			            VAR _MaxMonth = MAX(DimDateCal[MonthYearSort])
+			            VAR _PrevMonth =
+			                CALCULATE (
+			                    MAX(DimDateCal[MonthYearSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] < _MaxMonth
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                    [Rescheduled Appointments],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] = _PrevMonth
+			                    )
+			                ),
+			
+			    
+			        "Quarter",
+			            VAR _MaxQuarter = MAX(DimDateCal[QtrSort])
+			            VAR _PrevQuarter =
+			                CALCULATE (
+			                    MAX(DimDateCal[QtrSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] < _MaxQuarter
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                     [Rescheduled Appointments],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] = _PrevQuarter
+			                    )
+			                ),
+			
+			        BLANK()
+			    )
+			```
+		formatString: 0
+		lineageTag: 4f828495-2c68-4604-9eda-6af20aae85c8
+
+	measure 'Previous Outbound ToT' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN
+			    SWITCH (
+			        _PeriodType,
+			 
+			        "Day",
+			    VAR _MaxDate = MAX(DimDateCal[APPT_DATE])
+			    VAR _PrevDate =
+			        CALCULATE (
+			            MAX(DimDateCal[APPT_DATE]),
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] < _MaxDate
+			            )
+			        )
+			    RETURN
+			        CALCULATE (
+			            [OutboundTOT],
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] = _PrevDate
+			            )
+			        ),
+			
+			       
+			        "Week",
+			            VAR _MaxWeek = MAX(DimDateCal[WeekSort] )
+			            VAR _PrevWeek =
+			                CALCULATE (
+			                    MAX(DimDateCal[WeekSort] ),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort]  < _MaxWeek
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                    [OutboundTOT],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort]  = _PrevWeek
+			                    )
+			                ),
+			
+			       
+			        "Month",
+			            VAR _MaxMonth = MAX(DimDateCal[MonthYearSort])
+			            VAR _PrevMonth =
+			                CALCULATE (
+			                    MAX(DimDateCal[MonthYearSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] < _MaxMonth
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                   [OutboundTOT],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] = _PrevMonth
+			                    )
+			                ),
+			
+			    
+			        "Quarter",
+			            VAR _MaxQuarter = MAX(DimDateCal[QtrSort])
+			            VAR _PrevQuarter =
+			                CALCULATE (
+			                    MAX(DimDateCal[QtrSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] < _MaxQuarter
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                    [OutboundTOT],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] = _PrevQuarter
+			                    )
+			                ),
+			
+			        BLANK()
+			    )
+			```
+		formatString: 0
+		lineageTag: 6f2cba0c-56ee-458b-aa0f-d499971794bb
+
+	measure 'Previous Outbound Not ToT' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN
+			    SWITCH (
+			        _PeriodType,
+			 
+			        "Day",
+			    VAR _MaxDate = MAX(DimDateCal[APPT_DATE])
+			    VAR _PrevDate =
+			        CALCULATE (
+			            MAX(DimDateCal[APPT_DATE]),
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] < _MaxDate
+			            )
+			        )
+			    RETURN
+			        CALCULATE (
+			            [OutboundNotTOT],
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] = _PrevDate
+			            )
+			        ),
+			
+			       
+			        "Week",
+			            VAR _MaxWeek = MAX(DimDateCal[WeekSort] )
+			            VAR _PrevWeek =
+			                CALCULATE (
+			                    MAX(DimDateCal[WeekSort] ),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort]  < _MaxWeek
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                    [OutboundNotTOT],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort]  = _PrevWeek
+			                    )
+			                ),
+			
+			       
+			        "Month",
+			            VAR _MaxMonth = MAX(DimDateCal[MonthYearSort])
+			            VAR _PrevMonth =
+			                CALCULATE (
+			                    MAX(DimDateCal[MonthYearSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] < _MaxMonth
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                   [OutboundNotTOT],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] = _PrevMonth
+			                    )
+			                ),
+			
+			    
+			        "Quarter",
+			            VAR _MaxQuarter = MAX(DimDateCal[QtrSort])
+			            VAR _PrevQuarter =
+			                CALCULATE (
+			                    MAX(DimDateCal[QtrSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] < _MaxQuarter
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                    [OutboundNotTOT],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] = _PrevQuarter
+			                    )
+			                ),
+			
+			        BLANK()
+			    )
+			```
+		formatString: 0
+		lineageTag: c32b1f9f-6039-4742-a602-2ad346b0418d
+
+	measure 'Previous Inbound ToT' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN
+			    SWITCH (
+			        _PeriodType,
+			 
+			        "Day",
+			    VAR _MaxDate = MAX(DimDateCal[APPT_DATE])
+			    VAR _PrevDate =
+			        CALCULATE (
+			            MAX(DimDateCal[APPT_DATE]),
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] < _MaxDate
+			            )
+			        )
+			    RETURN
+			        CALCULATE (
+			            [InboundTOT],
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] = _PrevDate
+			            )
+			        ),
+			
+			       
+			        "Week",
+			            VAR _MaxWeek = MAX(DimDateCal[WeekSort] )
+			            VAR _PrevWeek =
+			                CALCULATE (
+			                    MAX(DimDateCal[WeekSort] ),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort]  < _MaxWeek
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                    [InboundTOT],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort]  = _PrevWeek
+			                    )
+			                ),
+			
+			       
+			        "Month",
+			            VAR _MaxMonth = MAX(DimDateCal[MonthYearSort])
+			            VAR _PrevMonth =
+			                CALCULATE (
+			                    MAX(DimDateCal[MonthYearSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] < _MaxMonth
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                   [InboundTOT],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] = _PrevMonth
+			                    )
+			                ),
+			
+			    
+			        "Quarter",
+			            VAR _MaxQuarter = MAX(DimDateCal[QtrSort])
+			            VAR _PrevQuarter =
+			                CALCULATE (
+			                    MAX(DimDateCal[QtrSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] < _MaxQuarter
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                    [InboundTOT],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] = _PrevQuarter
+			                    )
+			                ),
+			
+			        BLANK()
+			    )
+			```
+		formatString: 0
+		lineageTag: fed610bb-4872-4b04-8e0b-fba9ce5b110c
+
+	measure 'Previous Inbound Not ToT' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN
+			    SWITCH (
+			        _PeriodType,
+			 
+			        "Day",
+			    VAR _MaxDate = MAX(DimDateCal[APPT_DATE])
+			    VAR _PrevDate =
+			        CALCULATE (
+			            MAX(DimDateCal[APPT_DATE]),
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] < _MaxDate
+			            )
+			        )
+			    RETURN
+			        CALCULATE (
+			            [InboundNotTOT],
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] = _PrevDate
+			            )
+			        ),
+			
+			       
+			        "Week",
+			            VAR _MaxWeek = MAX(DimDateCal[WeekSort] )
+			            VAR _PrevWeek =
+			                CALCULATE (
+			                    MAX(DimDateCal[WeekSort] ),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort]  < _MaxWeek
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                    [InboundNotTOT],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort]  = _PrevWeek
+			                    )
+			                ),
+			
+			       
+			        "Month",
+			            VAR _MaxMonth = MAX(DimDateCal[MonthYearSort])
+			            VAR _PrevMonth =
+			                CALCULATE (
+			                    MAX(DimDateCal[MonthYearSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] < _MaxMonth
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                   [InboundNotTOT],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] = _PrevMonth
+			                    )
+			                ),
+			
+			    
+			        "Quarter",
+			            VAR _MaxQuarter = MAX(DimDateCal[QtrSort])
+			            VAR _PrevQuarter =
+			                CALCULATE (
+			                    MAX(DimDateCal[QtrSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] < _MaxQuarter
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                    [InboundNotTOT],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] = _PrevQuarter
+			                    )
+			                ),
+			
+			        BLANK()
+			    )
+			```
+		formatString: 0
+		lineageTag: 20d17370-41e2-4cd6-8ee2-38850bfc9283
+
+	measure 'KPI Current Period' = ```
+			
+			VAR SelectedView= SELECTEDVALUE('KPI Parameter'[Value4] )
+			RETURN 
+			SWITCH(SelectedView,
+			"Inbound Not Turned On Time",[Trend IB Not ToT],
+			"Outbound Not Turned On Time",[Trend OB Not ToT]
+			)
+			```
+		formatString: 0
+		lineageTag: 68c30582-50d5-4cbc-967f-8386e05d9fce
+
+	measure 'KPI Change %' = ```
+			
+			VAR SelectedView= SELECTEDVALUE('KPI Parameter'[Value4] )
+			RETURN 
+			SWITCH(SelectedView,
+			 "Inbound Not Turned On Time",DIVIDE([Current Inbound Not ToT]-[Previous Inbound Not ToT],
+			 [Previous Inbound Not ToT],BLANK()),
+			"Outbound Not Turned On Time",DIVIDE([Current Outbound Not ToT]-[Previous Outbound Not ToT],
+			[Previous Outbound Not ToT],BLANK())
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5c699e7e-0597-41b8-b010-7d89f6cd9938
+
+	measure 'Current Total ToT' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN SWITCH (
+			    _PeriodType,
+			    "Day",
+			        VAR _MaxDate = TRUNC(MAX(DimDateCal[APPT_DATE])) 
+			        RETURN CALCULATE( [TotalTOT], FILTER(ALL(DimDateCal), DimDateCal[APPT_DATE] = TRUNC(_MaxDate))),
+			    "Week",
+			        VAR _MaxWeek = MAX(DimDateCal[WeekSort]) 
+			        RETURN CALCULATE([TotalTOT], FILTER(ALL(DimDateCal), DimDateCal[WeekSort] = _MaxWeek)),
+			    "Month",
+			        VAR _MaxMonth = MAX(DimDateCal[MonthYearSort]) 
+			        RETURN CALCULATE([TotalTOT], FILTER(ALL(DimDateCal), DimDateCal[MonthYearSort] = _MaxMonth)),
+			    "Quarter",
+			        VAR _MaxQuarter = MAX(DimDateCal[QtrSort]) 
+			        RETURN CALCULATE([TotalTOT], FILTER(ALL(DimDateCal), DimDateCal[QtrSort] = _MaxQuarter)),
+			    BLANK()
+			)
+			```
+		formatString: 0
+		lineageTag: ddf3a6d3-f640-4ee2-b22f-7bd6451f8643
+
+	measure 'Current Total Not ToT' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN SWITCH (
+			    _PeriodType,
+			    "Day",
+			        VAR _MaxDate = TRUNC(MAX(DimDateCal[APPT_DATE])) 
+			        RETURN CALCULATE( [TotalNotTOT], FILTER(ALL(DimDateCal), DimDateCal[APPT_DATE] = TRUNC(_MaxDate))),
+			    "Week",
+			        VAR _MaxWeek = MAX(DimDateCal[WeekSort]) 
+			        RETURN CALCULATE([TotalNotTOT], FILTER(ALL(DimDateCal), DimDateCal[WeekSort] = _MaxWeek)),
+			    "Month",
+			        VAR _MaxMonth = MAX(DimDateCal[MonthYearSort]) 
+			        RETURN CALCULATE([TotalNotTOT], FILTER(ALL(DimDateCal), DimDateCal[MonthYearSort] = _MaxMonth)),
+			    "Quarter",
+			        VAR _MaxQuarter = MAX(DimDateCal[QtrSort]) 
+			        RETURN CALCULATE([TotalNotTOT], FILTER(ALL(DimDateCal), DimDateCal[QtrSort] = _MaxQuarter)),
+			    BLANK()
+			)
+			```
+		formatString: 0
+		lineageTag: 372f6d53-65a3-406a-873b-f81ec917d64c
+
+	measure 'Current Resch Appts' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN SWITCH (
+			    _PeriodType,
+			    "Day",
+			        VAR _MaxDate = TRUNC(MAX(DimDateCal[APPT_DATE])) 
+			        RETURN CALCULATE( [Rescheduled Appointments], FILTER(ALL(DimDateCal), DimDateCal[APPT_DATE] = TRUNC(_MaxDate))),
+			    "Week",
+			        VAR _MaxWeek = MAX(DimDateCal[WeekSort]) 
+			        RETURN CALCULATE([Rescheduled Appointments], FILTER(ALL(DimDateCal), DimDateCal[WeekSort] = _MaxWeek)),
+			    "Month",
+			        VAR _MaxMonth = MAX(DimDateCal[MonthYearSort]) 
+			        RETURN CALCULATE([Rescheduled Appointments], FILTER(ALL(DimDateCal), DimDateCal[MonthYearSort] = _MaxMonth)),
+			    "Quarter",
+			        VAR _MaxQuarter = MAX(DimDateCal[QtrSort]) 
+			        RETURN CALCULATE([Rescheduled Appointments], FILTER(ALL(DimDateCal), DimDateCal[QtrSort] = _MaxQuarter)),
+			    BLANK()
+			)
+			```
+		formatString: 0
+		lineageTag: 10373aaf-80b2-4630-a534-42b556bb9ba0
+
+	measure 'Current Period Appts' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN SWITCH (
+			    _PeriodType,
+			    "Day",
+			        VAR _MaxDate = TRUNC(MAX(DimDateCal[APPT_DATE])) 
+			        RETURN CALCULATE( [Total Appts], FILTER(ALL(DimDateCal), DimDateCal[APPT_DATE] = TRUNC(_MaxDate))),
+			    "Week",
+			        VAR _MaxWeek = MAX(DimDateCal[WeekSort]) 
+			        RETURN CALCULATE([Total Appts], FILTER(ALL(DimDateCal), DimDateCal[WeekSort] = _MaxWeek)),
+			    "Month",
+			        VAR _MaxMonth = MAX(DimDateCal[MonthYearSort]) 
+			        RETURN CALCULATE([Total Appts], FILTER(ALL(DimDateCal), DimDateCal[MonthYearSort] = _MaxMonth)),
+			    "Quarter",
+			        VAR _MaxQuarter = MAX(DimDateCal[QtrSort]) 
+			        RETURN CALCULATE([Total Appts], FILTER(ALL(DimDateCal), DimDateCal[QtrSort] = _MaxQuarter)),
+			    BLANK()
+			)
+			```
+		formatString: 0
+		lineageTag: 8fa9a6dc-53d9-44fb-b975-4ad7893669a0
+
+	measure 'Current Outbound ToT' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN SWITCH (
+			    _PeriodType,
+			    "Day",
+			        VAR _MaxDate = TRUNC(MAX(DimDateCal[APPT_DATE])) 
+			        RETURN CALCULATE( [OutboundTOT], FILTER(ALL(DimDateCal), DimDateCal[APPT_DATE] = TRUNC(_MaxDate))),
+			    "Week",
+			        VAR _MaxWeek = MAX(DimDateCal[WeekSort]) 
+			        RETURN CALCULATE([OutboundTOT], FILTER(ALL(DimDateCal), DimDateCal[WeekSort] = _MaxWeek)),
+			    "Month",
+			        VAR _MaxMonth = MAX(DimDateCal[MonthYearSort]) 
+			        RETURN CALCULATE([OutboundTOT], FILTER(ALL(DimDateCal), DimDateCal[MonthYearSort] = _MaxMonth)),
+			    "Quarter",
+			        VAR _MaxQuarter = MAX(DimDateCal[QtrSort]) 
+			        RETURN CALCULATE([OutboundTOT], FILTER(ALL(DimDateCal), DimDateCal[QtrSort] = _MaxQuarter)),
+			    BLANK()
+			)
+			```
+		formatString: 0
+		lineageTag: cce68f23-30b2-4511-bdab-d1a44fac66ae
+
+	measure 'Current Outbound Not ToT' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN SWITCH (
+			    _PeriodType,
+			    "Day",
+			        VAR _MaxDate = TRUNC(MAX(DimDateCal[APPT_DATE])) 
+			        RETURN CALCULATE( [OutboundNotTOT], FILTER(ALL(DimDateCal), DimDateCal[APPT_DATE] = TRUNC(_MaxDate))),
+			    "Week",
+			        VAR _MaxWeek = MAX(DimDateCal[WeekSort]) 
+			        RETURN CALCULATE([OutboundNotTOT], FILTER(ALL(DimDateCal), DimDateCal[WeekSort] = _MaxWeek)),
+			    "Month",
+			        VAR _MaxMonth = MAX(DimDateCal[MonthYearSort]) 
+			        RETURN CALCULATE([OutboundNotTOT], FILTER(ALL(DimDateCal), DimDateCal[MonthYearSort] = _MaxMonth)),
+			    "Quarter",
+			        VAR _MaxQuarter = MAX(DimDateCal[QtrSort]) 
+			        RETURN CALCULATE([OutboundNotTOT], FILTER(ALL(DimDateCal), DimDateCal[QtrSort] = _MaxQuarter)),
+			    BLANK()
+			)
+			```
+		formatString: 0
+		lineageTag: 62604e27-1a60-4026-bd52-0285373c069c
+
+	measure 'Current Inbound ToT' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN SWITCH (
+			    _PeriodType,
+			    "Day",
+			        VAR _MaxDate = TRUNC(MAX(DimDateCal[APPT_DATE])) 
+			        RETURN CALCULATE( [InboundTOT], FILTER(ALL(DimDateCal), DimDateCal[APPT_DATE] = TRUNC(_MaxDate))),
+			    "Week",
+			        VAR _MaxWeek = MAX(DimDateCal[WeekSort]) 
+			        RETURN CALCULATE([InboundTOT], FILTER(ALL(DimDateCal), DimDateCal[WeekSort] = _MaxWeek)),
+			    "Month",
+			        VAR _MaxMonth = MAX(DimDateCal[MonthYearSort]) 
+			        RETURN CALCULATE([InboundTOT], FILTER(ALL(DimDateCal), DimDateCal[MonthYearSort] = _MaxMonth)),
+			    "Quarter",
+			        VAR _MaxQuarter = MAX(DimDateCal[QtrSort]) 
+			        RETURN CALCULATE([InboundTOT], FILTER(ALL(DimDateCal), DimDateCal[QtrSort] = _MaxQuarter)),
+			    BLANK()
+			)
+			```
+		formatString: 0
+		lineageTag: 901c16fa-5710-421a-9c39-ebea7ece34f5
+
+	measure 'Current Inbound Not ToT' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN SWITCH (
+			    _PeriodType,
+			    "Day",
+			        VAR _MaxDate = TRUNC(MAX(DimDateCal[APPT_DATE])) 
+			        RETURN CALCULATE( [InboundNotTOT], FILTER(ALL(DimDateCal), DimDateCal[APPT_DATE] = TRUNC(_MaxDate))),
+			    "Week",
+			        VAR _MaxWeek = MAX(DimDateCal[WeekSort]) 
+			        RETURN CALCULATE([InboundNotTOT], FILTER(ALL(DimDateCal), DimDateCal[WeekSort] = _MaxWeek)),
+			    "Month",
+			        VAR _MaxMonth = MAX(DimDateCal[MonthYearSort]) 
+			        RETURN CALCULATE([InboundNotTOT], FILTER(ALL(DimDateCal), DimDateCal[MonthYearSort] = _MaxMonth)),
+			    "Quarter",
+			        VAR _MaxQuarter = MAX(DimDateCal[QtrSort]) 
+			        RETURN CALCULATE([InboundNotTOT], FILTER(ALL(DimDateCal), DimDateCal[QtrSort] = _MaxQuarter)),
+			    BLANK()
+			)
+			```
+		formatString: 0
+		lineageTag: 6b68f0bf-d2f1-490d-9443-7e33fa5076a6
+
+	measure 'Current Inbound Appts' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN SWITCH (
+			    _PeriodType,
+			    "Day",
+			        VAR _MaxDate = TRUNC(MAX(DimDateCal[APPT_DATE])) 
+			        RETURN CALCULATE( [Inbound Appts], FILTER(ALL(DimDateCal), DimDateCal[APPT_DATE] = TRUNC(_MaxDate))),
+			    "Week",
+			        VAR _MaxWeek = MAX(DimDateCal[WeekSort]) 
+			        RETURN CALCULATE([Inbound Appts], FILTER(ALL(DimDateCal), DimDateCal[WeekSort] = _MaxWeek)),
+			    "Month",
+			        VAR _MaxMonth = MAX(DimDateCal[MonthYearSort]) 
+			        RETURN CALCULATE([Inbound Appts], FILTER(ALL(DimDateCal), DimDateCal[MonthYearSort] = _MaxMonth)),
+			    "Quarter",
+			        VAR _MaxQuarter = MAX(DimDateCal[QtrSort]) 
+			        RETURN CALCULATE([Inbound Appts], FILTER(ALL(DimDateCal), DimDateCal[QtrSort] = _MaxQuarter)),
+			    BLANK()
+			)
+			```
+		formatString: 0
+		lineageTag: 14caffd5-939d-49b6-8c55-5922733575c0
+
+	measure 'Current Outbound Appts' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN SWITCH (
+			    _PeriodType,
+			    "Day",
+			        VAR _MaxDate = TRUNC(MAX(DimDateCal[APPT_DATE])) 
+			        RETURN CALCULATE( [Outbound Appts], FILTER(ALL(DimDateCal), DimDateCal[APPT_DATE] = TRUNC(_MaxDate))),
+			    "Week",
+			        VAR _MaxWeek = MAX(DimDateCal[WeekSort]) 
+			        RETURN CALCULATE([Outbound Appts], FILTER(ALL(DimDateCal), DimDateCal[WeekSort] = _MaxWeek)),
+			    "Month",
+			        VAR _MaxMonth = MAX(DimDateCal[MonthYearSort]) 
+			        RETURN CALCULATE([Outbound Appts], FILTER(ALL(DimDateCal), DimDateCal[MonthYearSort] = _MaxMonth)),
+			    "Quarter",
+			        VAR _MaxQuarter = MAX(DimDateCal[QtrSort]) 
+			        RETURN CALCULATE([Outbound Appts], FILTER(ALL(DimDateCal), DimDateCal[QtrSort] = _MaxQuarter)),
+			    BLANK()
+			)
+			```
+		formatString: 0
+		lineageTag: 0f15f84a-f0a1-4b19-9525-2f078e556a66
+
+	measure 'Previous Inbound Appts' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN
+			    SWITCH (
+			        _PeriodType,
+			 
+			        "Day",
+			    VAR _MaxDate = MAX(DimDateCal[APPT_DATE])
+			    VAR _PrevDate =
+			        CALCULATE (
+			            MAX(DimDateCal[APPT_DATE]),
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] < _MaxDate
+			            )
+			        )
+			    RETURN
+			        CALCULATE (
+			            [Inbound Appts],
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] = _PrevDate
+			            )
+			        ),
+			
+			       
+			        "Week",
+			            VAR _MaxWeek = MAX(DimDateCal[WeekSort] )
+			            VAR _PrevWeek =
+			                CALCULATE (
+			                    MAX(DimDateCal[WeekSort] ),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort]  < _MaxWeek
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                    [Inbound Appts],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort]  = _PrevWeek
+			                    )
+			                ),
+			
+			       
+			        "Month",
+			            VAR _MaxMonth = MAX(DimDateCal[MonthYearSort])
+			            VAR _PrevMonth =
+			                CALCULATE (
+			                    MAX(DimDateCal[MonthYearSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] < _MaxMonth
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                   [Inbound Appts],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] = _PrevMonth
+			                    )
+			                ),
+			
+			    
+			        "Quarter",
+			            VAR _MaxQuarter = MAX(DimDateCal[QtrSort])
+			            VAR _PrevQuarter =
+			                CALCULATE (
+			                    MAX(DimDateCal[QtrSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] < _MaxQuarter
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                    [Inbound Appts],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] = _PrevQuarter
+			                    )
+			                ),
+			
+			        BLANK()
+			    )
+			```
+		formatString: 0
+		lineageTag: fe4b634d-500b-4894-ad22-fa4b3dc49fac
+
+	measure 'Previous Outbound Appts' = ```
+			
+			VAR _PeriodType = SELECTEDVALUE('Period Parameter'[Value4])
+			RETURN
+			    SWITCH (
+			        _PeriodType,
+			 
+			        "Day",
+			    VAR _MaxDate = MAX(DimDateCal[APPT_DATE])
+			    VAR _PrevDate =
+			        CALCULATE (
+			            MAX(DimDateCal[APPT_DATE]),
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] < _MaxDate
+			            )
+			        )
+			    RETURN
+			        CALCULATE (
+			            [Outbound Appts],
+			            FILTER (
+			                ALL(DimDateCal),
+			                DimDateCal[APPT_DATE] = _PrevDate
+			            )
+			        ),
+			
+			       
+			        "Week",
+			            VAR _MaxWeek = MAX(DimDateCal[WeekSort] )
+			            VAR _PrevWeek =
+			                CALCULATE (
+			                    MAX(DimDateCal[WeekSort] ),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort]  < _MaxWeek
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                    [Outbound Appts],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[WeekSort]  = _PrevWeek
+			                    )
+			                ),
+			
+			       
+			        "Month",
+			            VAR _MaxMonth = MAX(DimDateCal[MonthYearSort])
+			            VAR _PrevMonth =
+			                CALCULATE (
+			                    MAX(DimDateCal[MonthYearSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] < _MaxMonth
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                   [Outbound Appts],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[MonthYearSort] = _PrevMonth
+			                    )
+			                ),
+			
+			    
+			        "Quarter",
+			            VAR _MaxQuarter = MAX(DimDateCal[QtrSort])
+			            VAR _PrevQuarter =
+			                CALCULATE (
+			                    MAX(DimDateCal[QtrSort]),
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] < _MaxQuarter
+			                    )
+			                )
+			            RETURN
+			                CALCULATE (
+			                    [Outbound Appts],
+			                    FILTER (
+			                        ALL(DimDateCal),
+			                        DimDateCal[QtrSort] = _PrevQuarter
+			                    )
+			                ),
+			
+			        BLANK()
+			    )
+			```
+		formatString: 0
+		lineageTag: 1b3d2262-350f-4090-a64a-e979b1124855
+
+	measure 'Current IB Not ToT Change' =
+			DIVIDE([Current Inbound Not ToT]-[Previous Inbound Not ToT],
+			 [Previous Inbound Not ToT],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2d1e2da1-ca6f-4a4e-8024-5d1f75534a52
+
+	measure 'Current OB Not ToT Change' =
+			DIVIDE([Current Outbound Not ToT]-[Previous Outbound Not ToT],
+			 [Previous Outbound Not ToT],BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d6787734-6afb-496e-8094-192a1c2157c9
+
+	column Column
+		formatString: 0
+		lineageTag: ffe6e80d-3f9a-4c86-a09e-d5cd605e2f2d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Comparison Calculations' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = e4b7ea88ec43454391e26acb691e1554
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

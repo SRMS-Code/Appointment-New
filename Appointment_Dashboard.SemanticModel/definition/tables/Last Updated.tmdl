@@ -1,0 +1,68 @@
+table 'Last Updated'
+	lineageTag: e9e0e922-41e0-41d8-a81a-ade232faa59b
+
+	measure Time = MAX('Last Updated'[Date Last Refreshed]) - TIME(5,0,0)
+		formatString: m/d/yy h:nn AM/PM
+		lineageTag: 004dd5eb-9dad-412c-b02f-8feb61aa9052
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Last Updated' = ```
+			
+			//"Last Updated:" =
+			VAR _CurrentKey = "Last Updated"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 9baf75ec-f88d-4413-9748-3a8da82d29a2
+
+	measure 'EST Literal' = ```
+			
+			//"(EST)"
+			VAR _CurrentKey = "(EST)"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 9f627f4b-d68c-41ca-9c1f-4415c94e94b9
+
+	measure 'Refresh Frequency Literal' = ```
+			
+			//"Refresh Frequency: Every 60 minutes"
+			VAR _CurrentKey = "Refresh Frequency"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 3431306c-90dd-4e55-be39-e35ed85a0c80
+
+	measure 'Last Updated new' = 'Last Updated'[Last Updated]& ": "&'Last Updated'[Time]
+		lineageTag: b9b74c66-2cb0-4ccb-8dca-5f4a35846a22
+
+	column 'Date Last Refreshed'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c4d7bba1-cd50-4e7b-916c-839eeb17ecd1
+		summarizeBy: none
+		sourceColumn: Date Last Refreshed
+
+		variation Variation
+			isDefault
+			relationship: a01bd944-a324-4886-88ee-7c6a0934f099
+			defaultHierarchy: LocalDateTable_b86f8913-d406-4f4e-8eef-4b3a36a6c6e9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Last Updated' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table[Date Last Refreshed=datetimezone], {{DateTimeZone.FixedLocalNow()}})
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

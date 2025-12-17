@@ -1,0 +1,541 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "reportVersionAtImport": {
+        "visual": "1.8.96",
+        "report": "2.0.96",
+        "page": "1.3.96"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5c5091e646beacea90b0",
+        "displayName": "AEID Flag",
+        "ordinal": 0,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactConsolidatedAppts"
+              }
+            },
+            "Property": "aeid_flag"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "709ec3b9f239fa50cd49",
+        "ordinal": 1,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimApptType"
+              }
+            },
+            "Property": "ApptType"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "3c57f03754e83c1079c0",
+        "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactConsolidatedAppts"
+              }
+            },
+            "Property": "Arrival Status"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "6b809091b4e8d5003033",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactConsolidatedAppts"
+              }
+            },
+            "Property": "Carrier"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "c7e530b4e2de428b98a6",
+        "displayName": "Customer ID",
+        "ordinal": 4,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactConsolidatedAppts"
+              }
+            },
+            "Property": "customer_id"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "96e97f8700b1528958ee",
+        "displayName": "Customer",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCustomer"
+              }
+            },
+            "Property": "customer_name"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "aa435d27b3e19c027edb",
+        "displayName": "District",
+        "ordinal": 6,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimSiteMaster"
+              }
+            },
+            "Property": "district"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "5e4cfd40227024ee3d83",
+        "displayName": "Facility",
+        "ordinal": 7,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimSiteMaster"
+              }
+            },
+            "Property": "facility_name"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "6c7e328116883a7003a4",
+        "displayName": "Load Type",
+        "ordinal": 8,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactConsolidatedAppts"
+              }
+            },
+            "Property": "load_type"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "8785bc845bd68a74b301",
+        "ordinal": 9,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactConsolidatedAppts"
+              }
+            },
+            "Property": "OLAS Booking Type"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "7de6f6d650a927e6debc",
+        "ordinal": 10,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactConsolidatedAppts"
+              }
+            },
+            "Property": "OLAS Facility?"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "9a829d7a800abb69a3b1",
+        "ordinal": 11,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactConsolidatedAppts"
+              }
+            },
+            "Property": "Scheduled Online (OAS)"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "9fbf0fc4db7c92acbc95",
+        "displayName": "Region",
+        "ordinal": 12,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimSiteMaster"
+              }
+            },
+            "Property": "region"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "6c47dca6089a57e22ae7",
+        "displayName": "Special Category",
+        "ordinal": 13,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactConsolidatedAppts"
+              }
+            },
+            "Property": "special_category"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "b8f9d1e8c8ceaed912d0",
+        "displayName": "Turned on Time",
+        "ordinal": 14,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactConsolidatedAppts"
+              }
+            },
+            "Property": "turned_on_time"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "159c4c637b03060e1c02",
+        "displayName": "WMS Acct Desc",
+        "ordinal": 15,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactConsolidatedAppts"
+              }
+            },
+            "Property": "wms_customer"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "4726e5577137a8d0b950",
+        "ordinal": 16,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "MapFilterKey"
+              }
+            },
+            "Property": "filter_key"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "m",
+              "Entity": "MapFilterKey",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "m"
+                              }
+                            },
+                            "Property": "filter_key"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isHiddenInViewMode": true,
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "filterSortOrder": "Custom"
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "publicCustomVisuals": [
+    "ChicletSlicer1448559807354",
+    "htmlContent443BE3AD55E043BF878BED274D3A6865"
+  ],
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "eye6795785079203506.png",
+          "path": "eye6795785079203506.png",
+          "type": "Image"
+        },
+        {
+          "name": "Total_Appointments8939409380739751.png",
+          "path": "Total_Appointments8939409380739751.png",
+          "type": "Image"
+        },
+        {
+          "name": "Inbound_Appointments6439033498266031.png",
+          "path": "Inbound_Appointments6439033498266031.png",
+          "type": "Image"
+        },
+        {
+          "name": "Outbound_Appointments4624144060415447.png",
+          "path": "Outbound_Appointments4624144060415447.png",
+          "type": "Image"
+        },
+        {
+          "name": "Appts_on_site8670086964095699.png",
+          "path": "Appts_on_site8670086964095699.png",
+          "type": "Image"
+        },
+        {
+          "name": "Load_Unload_started8776169237377811.png",
+          "path": "Load_Unload_started8776169237377811.png",
+          "type": "Image"
+        },
+        {
+          "name": "Load_Unload_Ended9929029374965644.png",
+          "path": "Load_Unload_Ended9929029374965644.png",
+          "type": "Image"
+        },
+        {
+          "name": "Dispatched632166895709546.png",
+          "path": "Dispatched632166895709546.png",
+          "type": "Image"
+        },
+        {
+          "name": "Total_ToT39691454951355765.png",
+          "path": "Total_ToT39691454951355765.png",
+          "type": "Image"
+        },
+        {
+          "name": "Total_Not_ToT6953647130384417.png",
+          "path": "Total_Not_ToT6953647130384417.png",
+          "type": "Image"
+        },
+        {
+          "name": "IB_ToT337836362640239.png",
+          "path": "IB_ToT337836362640239.png",
+          "type": "Image"
+        },
+        {
+          "name": "IB_Not_ToT013627144435576999.png",
+          "path": "IB_Not_ToT013627144435576999.png",
+          "type": "Image"
+        },
+        {
+          "name": "OB_ToT71620348082913.png",
+          "path": "OB_ToT71620348082913.png",
+          "type": "Image"
+        },
+        {
+          "name": "OB_Not_ToT6970413029431695.png",
+          "path": "OB_Not_ToT6970413029431695.png",
+          "type": "Image"
+        },
+        {
+          "name": "Outbound_Appointments3558756496008294.png",
+          "path": "Outbound_Appointments3558756496008294.png",
+          "type": "Image"
+        },
+        {
+          "name": "Inbound_Appointments2717687733974078.png",
+          "path": "Inbound_Appointments2717687733974078.png",
+          "type": "Image"
+        },
+        {
+          "name": "Total_Appointments3231489071731841.png",
+          "path": "Total_Appointments3231489071731841.png",
+          "type": "Image"
+        },
+        {
+          "name": "Original_appts7951774395027955.png",
+          "path": "Original_appts7951774395027955.png",
+          "type": "Image"
+        },
+        {
+          "name": "All_reschedule_KPIs9042525645618342.png",
+          "path": "All_reschedule_KPIs9042525645618342.png",
+          "type": "Image"
+        },
+        {
+          "name": "Receipt_Summary_other_KPI's5172177805621851.png",
+          "path": "Receipt_Summary_other_KPI's5172177805621851.png",
+          "type": "Image"
+        },
+        {
+          "name": "Total_Receipts6212445750602043.png",
+          "path": "Total_Receipts6212445750602043.png",
+          "type": "Image"
+        },
+        {
+          "name": "Order_summary_other_KPI's23516809649346038.png",
+          "path": "Order_summary_other_KPI's23516809649346038.png",
+          "type": "Image"
+        },
+        {
+          "name": "Total_Orders007701204546273321.png",
+          "path": "Total_Orders007701204546273321.png",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "slowDataSourceSettings": {
+    "isCrossHighlightingDisabled": false,
+    "isSlicerSelectionsButtonEnabled": false,
+    "isFilterSelectionsButtonEnabled": false,
+    "isFieldWellButtonEnabled": false,
+    "isApplyAllButtonEnabled": false
+  }
+}

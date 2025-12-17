@@ -1,0 +1,593 @@
+table 'Appt status'
+	lineageTag: 0f89791b-dc17-40c0-8089-11c2cded33a3
+
+	measure 'Late Appts' = VAR Result = CALCULATE( DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[late] = 1 ) RETURN IF(ISBLANK(Result), 0, Result)
+		formatString: #,0
+		lineageTag: c309e80d-b362-4e69-9566-42cce83e2930
+
+	measure 'No Show Appts' = VAR Result = CALCULATE( DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[no_show] = 1 ) RETURN IF(ISBLANK(Result), 0, Result)
+		formatString: #,0
+		lineageTag: c361f378-3e1a-40da-a99d-323062136a09
+
+	measure 'On Time Appts' = VAR Result = CALCULATE( DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[on_time] = 1 ) RETURN IF(ISBLANK(Result), 0, Result)
+		formatString: #,0
+		lineageTag: a5d2a968-368d-48b7-ab6f-460424c51da4
+
+	measure 'Total Appts' =
+			
+			VAR Result= DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id])
+			 RETURN IF(ISBLANK(Result), 0, Result)
+		formatString: #,0
+		lineageTag: 5482cdc1-7422-4388-b748-6f3526ee4fda
+
+	measure 'AwaitArrival Appts' = CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]),FactConsolidatedAppts[awaiting_arrival] = 1)
+		formatString: #,0
+		lineageTag: 700c2d08-e0ef-498f-94d2-cd8f3ea81680
+
+	measure 'Cancelled Appts' = CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]),FactConsolidatedAppts[cancelled] = 1)
+		formatString: #,0
+		lineageTag: 1f876f06-9c40-41a9-bb37-83e77cba30dc
+
+	measure 'Delayed Appts' = CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[delayed] = 1)
+		formatString: #,0
+		lineageTag: fbe0296e-9db9-49e2-935c-61fd05264ca7
+
+	measure 'Invalid Appts' = CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]),FactConsolidatedAppts[invalid] = 1)
+		formatString: #,0
+		lineageTag: 1082a4ae-499e-4a16-868d-c47e14fea63d
+
+	measure 'Other Appts' = CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]),FactConsolidatedAppts[other] = 1)
+		formatString: #,0
+		lineageTag: 0ce35255-c727-4452-bac5-c1905742fc11
+
+	measure 'Pending Appts' = CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]),FactConsolidatedAppts[pending] = 1)
+		formatString: #,0
+		lineageTag: 5369c4f7-135d-4b3b-a825-fcc3b0c0d35e
+
+	measure 'Percent Late' = DIVIDE([Late Appts],[Total Appts])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 8d84911a-a8a2-42b9-ab1d-205ee8e6a0f5
+
+	measure 'Percent Late or No Show' = DIVIDE(([Late Appts]+[No Show Appts]),[Total Appts])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c0f7d84f-343f-417a-bfc4-eed28e487011
+
+	measure 'Percent No Show' = DIVIDE([No Show Appts],[Total Appts])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: eeee7d74-cb52-4a4e-a330-a8782481ab5e
+
+	measure 'Percent On Time' = ```
+			DIVIDE([On Time Appts],[Total Appts]) 
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 54f8d33e-6c05-469b-8ed9-96878cc14397
+
+	measure 'Percent Other' = DIVIDE(([Total Appts] - [No Show Appts] - [Late Appts] - [On Time Appts] ),[Total Appts])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f3d37934-a377-4e4c-b5d8-83ee30010542
+
+	measure Carrier_Cust_Fac = ```
+			
+			    SWITCH(
+			        TRUE(),
+			        SELECTEDVALUE(Appt_Status_param[Appt_Status_param Fields]), [Total Appts]
+			    )
+			```
+		formatString: 0
+		lineageTag: c0aa7fc1-f07a-4936-a2fc-d50cd9b26aee
+
+	measure 'Appts On Site' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( FactConsolidatedAppts[INTERNAL_APPT_ID] ),
+			    KEEPFILTERS(FactConsolidatedAppts[APPT_DATE]),
+			    FILTER(FactConsolidatedAppts, (FactConsolidatedAppts[TRUCK_ARRIVE_DATE] <> BLANK() || FactConsolidatedAppts[TRAILER_ARRIVE_DATE] <> BLANK()) ),
+			    FactConsolidatedAppts[LOAD_START_DATE] = BLANK(),
+			    FactConsolidatedAppts[LOAD_END_DATE] = BLANK (),
+			    FactConsolidatedAppts[DISPATCHED_DATE] = BLANK (),
+			    NOT ( FactConsolidatedAppts[load_status] ) IN { "DISPATCHED", "CANCELLED", "PURGED" }
+			    -- it is essentially the same as Arrived/Not Dispatched
+			) + 0
+		formatString: #,0
+		lineageTag: c745baa2-c7b4-43d7-95bd-0845fb470434
+
+	measure 'Load/Unload Started' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( FactConsolidatedAppts[INTERNAL_APPT_ID] ),
+			    NOT ( FactConsolidatedAppts[load_status] ) IN { "DISPATCHED", "CANCELLED", "PURGED" },
+			    FactConsolidatedAppts[LOAD_START_DATE] <> BLANK (),
+			    FactConsolidatedAppts[LOAD_END_DATE] = BLANK (),
+			    FactConsolidatedAppts[DISPATCHED_DATE] = BLANK ()
+			) + 0
+		formatString: #,0
+		lineageTag: 2c69fb91-c5b6-43cc-81af-8eb6644af3e1
+
+	measure 'Load/Unload Ended' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( FactConsolidatedAppts[INTERNAL_APPT_ID] ),
+			    NOT ( FactConsolidatedAppts[load_status] ) IN { "DISPATCHED", "CANCELLED", "PURGED" },
+			    FactConsolidatedAppts[LOAD_END_DATE] <> BLANK (),
+			    FactConsolidatedAppts[DISPATCHED_DATE] = BLANK ()
+			) + 0
+		formatString: #,0
+		lineageTag: 94666ca2-e0c5-4d45-bef0-9035ef26be5f
+
+	measure DispatchPercent = ([DistinctDispatched]/[Total Appts])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c74c102c-4180-4d37-9d5b-cea79705ff81
+
+	measure 'Truck/Trailer Arrival' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( FactConsolidatedAppts[internal_appt_id] ),
+			    FILTER (
+			        FactConsolidatedAppts,
+			        FactConsolidatedAppts[truck_arrive_date] <> BLANK ()
+			            || FactConsolidatedAppts[trailer_arrive_date] <> BLANK ()
+			    )
+			)
+		formatString: 0
+		lineageTag: d0e8c906-7433-4b7e-95a8-84486dceb966
+
+	measure 'Original Appoinments' =
+			
+			VAR result=CALCULATE( COUNT(FactConsolidatedAppts[appt_id]), FactConsolidatedAppts[rescheduled.1] = "ORIGINAL")
+			RETURN IF(ISBLANK(result),0,result)
+		formatString: #,0
+		displayFolder: Rescheduled
+		lineageTag: 588be2e5-3287-4652-8b18-4afe38f11ad6
+
+	measure 'Rescheduled Appointments' = ```
+			
+			 VAR result=CALCULATE( DISTINCTCOUNT(FactConsolidatedAppts[appt_id]), FactConsolidatedAppts[rescheduled.1] = "RESCHEDULED")
+			 RETURN IF(ISBLANK(Result), 0, Result)
+			```
+		formatString: #,0
+		displayFolder: Rescheduled
+		lineageTag: b4c8582e-523c-43e9-b531-237ba7618616
+
+	measure 'Total Rescheduled Count' = ```
+			
+			 VAR result=SUMX(DISTINCT(FactConsolidatedAppts[internal_appt_id]),CALCULATE(AVERAGE(FactConsolidatedAppts[Rescheduled in Appt+]) + AVERAGE(FactConsolidatedAppts[Rescheduled in WMS])))
+			 RETURN IF(ISBLANK(Result), 0, Result)
+			```
+		formatString: #,0.00
+		displayFolder: Rescheduled
+		lineageTag: 2c73d5ff-6418-464b-958d-7c50f9eac28f
+
+	measure 'Total Rescheduled in OpenDock' =
+			
+			VAR result=SUMX(DISTINCT(FactConsolidatedAppts[internal_appt_id]),CALCULATE(AVERAGE(FactConsolidatedAppts[Rescheduled in Appt+])))
+			RETURN IF(ISBLANK(Result), 0, Result)
+		formatString: #,0.00
+		displayFolder: Rescheduled
+		lineageTag: a3e877c4-bd94-4d62-bbc6-ccd4e71359cb
+
+	measure 'Total Rescheduled in WMS' =
+			
+			VAR result=SUMX(DISTINCT(FactConsolidatedAppts[internal_appt_id]),CALCULATE(AVERAGE(FactConsolidatedAppts[Rescheduled in WMS])))
+			RETURN IF(ISBLANK(Result), 0, Result)
+		formatString: #,0.00
+		displayFolder: Rescheduled
+		lineageTag: 40ab4e23-0914-42dd-a2eb-cb612569806f
+
+	measure 'Trend Total Appointments' = DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id])
+		formatString: #,0
+		displayFolder: Rescheduled
+		lineageTag: 34c400de-249b-412f-b651-61710be7cf86
+
+	measure 'Prior Original APPTS' =
+			
+			VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			    [Original Appoinments],
+			    REMOVEFILTERS('Date Periods'),
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate)
+			RETURN result
+		formatString: 0
+		displayFolder: Rescheduled
+		lineageTag: acb8b3ac-f2a0-462f-99e6-ba26650d783d
+
+	measure 'Total Original appts Change' =
+			
+			IF(
+			   [Prior Original APPTS]=0,"N/A",
+			   DIVIDE([Original Appoinments]-[Prior Original APPTS],
+			   [Prior Original APPTS],0)
+			)
+		formatString: 0%;-0%;0%
+		displayFolder: Rescheduled
+		lineageTag: bd01a33c-c6f3-481f-ac15-cc92dbc8a1d0
+
+	measure 'avg appt' = CALCULATE(AVERAGE(FactConsolidatedAppts[Rescheduled in Appt+]) + AVERAGE(FactConsolidatedAppts[Rescheduled in WMS]))
+		displayFolder: Rescheduled
+		lineageTag: 5762bfaf-6f21-4c4c-a318-e687e1a536fb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prior Appts' =
+			
+			VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			    [Total Appts] ,
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate,
+			    REMOVEFILTERS('Date Periods'))
+			RETURN result
+		formatString: 0
+		lineageTag: fdf6a8a6-2246-468d-8a27-ac15502f8431
+
+	measure 'Prior Reschedule Appts' =
+			
+			VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			    [Rescheduled Appointments] ,
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate,
+			    REMOVEFILTERS('Date Periods'))
+			RETURN result
+		formatString: 0
+		lineageTag: 931ac965-36f3-4659-9992-25000e8a0daa
+
+	measure 'Inbound Appts' = ```
+			
+			 VAR result=CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"))
+			  RETURN IF(ISBLANK(Result), 0, Result)
+			```
+		formatString: #,0
+		lineageTag: 15277116-b9a0-4c8a-a17e-d2a6c32b513b
+
+	measure 'Outbound Appts' =
+			
+			var result=CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"))
+			  RETURN IF(ISBLANK(Result), 0, Result)
+		formatString: #,0
+		lineageTag: 7d550e44-58ef-4456-a019-b15e6e290884
+
+	measure 'IB Not TOT Percent on total' = DIVIDE([Current Inbound Not ToT],[Current Inbound Appts],0)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a19bcfb2-4e81-4c00-9caf-3e0c567c374d
+
+	measure 'OB Not TOT Percent on total' = DIVIDE([Current Outbound Not ToT],[Current Outbound Appts],0)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: ad6370d6-96c4-4870-bf5e-da3bdf818dab
+
+	measure 'Total Inbound Appts' =
+			
+			VAR result=CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]),DimApptType[ApptType]="Inbound")
+			 RETURN IF(ISBLANK(Result), 0, Result)
+		formatString: #,0
+		lineageTag: beb98069-95ec-403d-bd0b-509506eba725
+
+	measure 'Total Outbound Appts' =
+			
+			VAR result=CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]),FactConsolidatedAppts[appt_type]="Outbound")
+			 RETURN IF(ISBLANK(Result), 0, Result)
+		formatString: #,0
+		lineageTag: 75ebe469-a99d-442b-9b20-5b59546f8e37
+
+	measure 'Prior Inbound Appts' =
+			
+			VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			    [Total Inbound Appts] ,
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate,
+			    REMOVEFILTERS('Date Periods'))
+			RETURN result
+		lineageTag: 16e2b940-4a24-438c-9507-32de71459113
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prior Outbound Appts' =
+			
+			VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			    [Total Outbound Appts] ,
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate,
+			    REMOVEFILTERS('Date Periods'))
+			RETURN result
+		lineageTag: 954bcdad-2ccc-4e33-a3ca-921e86e97ac4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prior Ontime Appts' =
+			
+			VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			    [On Time Appts] ,
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate,
+			    REMOVEFILTERS('Date Periods'))
+			RETURN result
+		lineageTag: 711c2c76-e052-493d-a50d-8d74246c56d1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prior Late Appts' =
+			
+			VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			    [Late Appts] ,
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate,
+			    REMOVEFILTERS('Date Periods'))
+			RETURN result
+		lineageTag: fa5bd714-7171-42b2-a787-f7aaf6634e65
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prior No Show Appts' =
+			
+			VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			    [No Show Appts] ,
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate,
+			    REMOVEFILTERS('Date Periods'))
+			RETURN result
+		lineageTag: db621a61-b664-4012-ba10-4be2a47fb138
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prior total Reschedule' =
+			
+			VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			    [Total Rescheduled Count] ,
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate,
+			    REMOVEFILTERS('Date Periods'))
+			RETURN result
+		displayFolder: Rescheduled
+		lineageTag: 584fb689-52a9-40ad-a73a-22930f3e6ef1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prior Reschedule in appt+' =
+			
+			VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			    [Total Rescheduled in OpenDock] ,
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate,
+			    REMOVEFILTERS('Date Periods'))
+			RETURN result
+		displayFolder: Rescheduled
+		lineageTag: 136e7709-1cde-4299-8b89-fbc972fd7118
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Prior Reschedule in WMS' =
+			
+			VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			    [Total Rescheduled in WMS] ,
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate,
+			    REMOVEFILTERS('Date Periods'))
+			RETURN result
+		displayFolder: Rescheduled
+		lineageTag: 53222872-4127-402d-8e06-7ddf70a4f007
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Appts Change' =
+			
+			IF(
+			   [Prior Appts]=0,"NA",
+			   DIVIDE([Total Appts]-[Prior Appts],
+			   [Prior Appts],0)
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 20e63e18-ca52-4656-ad78-de9c992b9589
+
+	measure 'Total IB Appts Change' =
+			
+			IF(
+			   [Prior Inbound Appts]=0,"NA",
+			   DIVIDE([Inbound Appts]-[Prior Inbound Appts],
+			   [Prior Inbound Appts],0)
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 4183e82b-f7d1-4616-90c1-f7bd8e9cb6c5
+
+	measure 'Total OB Appts Change' =
+			
+			IF(
+			   [Prior Outbound Appts]=0,"NA",
+			   DIVIDE([Outbound Appts]-[Prior Outbound Appts],
+			   [Prior Outbound Appts],0)
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 7b395d3c-be58-4e48-ba41-daa6d404dc28
+
+	measure 'Original Appts Change' =
+			
+			IF(
+			   [Prior Original APPTS]=0,"NA",
+			   DIVIDE([Original Appoinments]-[Prior Original APPTS],
+			   [Prior Original APPTS],0)
+			)
+		displayFolder: Rescheduled
+		lineageTag: 248b0ee3-8d4d-4481-bd79-65b1c54e8ac5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Reschedule Appts Change' =
+			
+			IF(
+			   [Prior Reschedule Appts]=0,"NA",
+			   DIVIDE([Rescheduled Appointments]-[Prior Reschedule Appts],
+			   [Prior Reschedule Appts],0)
+			)
+		formatString: 0%;-0%;0%
+		displayFolder: Rescheduled
+		lineageTag: 9fea32fb-dea2-43a9-931b-deee11de5ce0
+
+	measure 'Total Reschedule Change' =
+			
+			IF(
+			   [Prior total Reschedule]=0,"NA",
+			   DIVIDE([Total Rescheduled Count]-[Prior total Reschedule],
+			   [Prior total Reschedule],0)
+			)
+		formatString: 0%;-0%;0%
+		displayFolder: Rescheduled
+		lineageTag: 31c5cb61-936e-454b-b789-2c7b1bd04ed7
+
+	measure 'Total Reschedule in Appt+ Change' =
+			
+			IF(
+			   [Prior Reschedule in appt+]=0,"NA",
+			   DIVIDE([Total Rescheduled in OpenDock]-[Prior Reschedule in appt+],
+			   [Prior Reschedule in appt+],0)
+			)
+		formatString: 0%;-0%;0%
+		displayFolder: Rescheduled
+		lineageTag: 5cc5e916-7b79-46dd-8181-7d807950db0a
+
+	measure 'Total Reschedule in WMS Change' =
+			
+			IF(
+			   [Prior Reschedule in WMS]=0,"NA",
+			   DIVIDE([Total Rescheduled in WMS]-[Prior Reschedule in WMS],
+			   [Prior Reschedule in WMS],0)
+			)
+		formatString: 0%;-0%;0%
+		displayFolder: Rescheduled
+		lineageTag: 5b2247ef-7c86-45f0-a5db-ba7ae199a5c3
+
+	measure 'Other Arrival Status' = [Total Appts] - [No Show Appts] - [Late Appts] - [On Time Appts]
+		formatString: #,0
+		lineageTag: 96ca83f6-4d44-4eba-8958-3fdd6e86fb7a
+
+	measure 'Late or No Show' = [Late Appts]+[No Show Appts]
+		formatString: #,0
+		lineageTag: 42372d9c-c5c2-4417-b6f7-ba735ddcc5ef
+
+	measure 'On Time Appts Change' =
+			
+			IF(
+			   [Prior Ontime Appts]=0,"NA",
+			   DIVIDE([On Time Appts]-[Prior Ontime Appts],
+			   [Prior Ontime Appts],0)
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 3fded27b-02ad-4947-9d28-c31d60c42fcd
+
+	measure 'late Appts Change' =
+			
+			IF(
+			   [Prior Late Appts]=0,"NA",
+			   DIVIDE([Late Appts]-[Prior Late Appts],
+			   [Prior Late Appts],0)
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 14bd711e-28f4-4a48-bb80-159e662810e6
+
+	measure 'No Show Appts Change' =
+			
+			IF(
+			   [Prior No Show Appts]=0,"NA",
+			   DIVIDE([No Show Appts]-[Prior No Show Appts],
+			   [Prior No Show Appts],0)
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 189f7543-4bca-49b4-9c59-5821cb88c7ec
+
+	measure 'Trend On Time' = CALCULATE( DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[on_time] = 1 )
+		formatString: #,0
+		lineageTag: 734d354b-07bc-4f09-a576-ab11c3976182
+
+	measure 'Trend Late appts' = ```
+			CALCULATE( DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[late] = 1 ) 
+			```
+		formatString: #,0
+		lineageTag: 4edb0d57-188f-4a41-a098-e3f6cc16ec1f
+
+	measure 'Trend No Show' = CALCULATE( DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[no_show] = 1 )
+		formatString: #,0
+		lineageTag: 95b15e9c-e90d-4958-8cc2-c9a638bff5f1
+
+	measure 'Trend Total Rescheduled in WMS' = SUMX(DISTINCT(FactConsolidatedAppts[internal_appt_id]),CALCULATE(AVERAGE(FactConsolidatedAppts[Rescheduled in WMS])))
+		formatString: #,0
+		displayFolder: Rescheduled
+		lineageTag: 5a51cafd-7f27-40bb-968a-fa9c910f87bd
+
+	measure 'Trend Total Rescheduled in OpenDock' = SUMX(DISTINCT(FactConsolidatedAppts[internal_appt_id]),CALCULATE(AVERAGE(FactConsolidatedAppts[Rescheduled in Appt+])))
+		formatString: #,0
+		displayFolder: Rescheduled
+		lineageTag: 3b20f5f5-4dd3-47e7-96ee-09f0006438a6
+
+	measure 'Trend Rescheduled Appointments' =
+			
+			CALCULATE( DISTINCTCOUNT(FactConsolidatedAppts[appt_id]), FactConsolidatedAppts[rescheduled.1] = "RESCHEDULED")
+		formatString: #,0
+		displayFolder: Rescheduled
+		lineageTag: 1def86fb-d6e8-40c6-a30f-3e368dd3c420
+
+	measure 'Trend Total Rescheduled Count' = SUMX(DISTINCT(FactConsolidatedAppts[internal_appt_id]),CALCULATE(AVERAGE(FactConsolidatedAppts[Rescheduled in Appt+]) + AVERAGE(FactConsolidatedAppts[Rescheduled in WMS])))
+		formatString: #,0.00
+		displayFolder: Rescheduled
+		lineageTag: ab2e1376-bb0d-4333-91e6-5e2067b3bf44
+
+	measure 'Trend Outbound Appts' = CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]),FactConsolidatedAppts[appt_type]="Outbound")
+		formatString: 0
+		lineageTag: 66dc8914-1510-44d5-84ac-23fc5665412c
+
+	measure 'Trend Inbound Appts' = CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]),FactConsolidatedAppts[appt_type]="Inbound")
+		formatString: 0
+		lineageTag: ef984e26-3487-4999-b968-0f6b824360df
+
+	column Value1
+		lineageTag: 1b199b18-066a-4d78-9ea8-d940feaaae93
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value1]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value2
+		lineageTag: 5df9600c-db7e-4dd1-bbd5-e9a7a4dc421c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value2]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value3
+		formatString: 0
+		lineageTag: 65e400b4-a7a2-4a0f-ad4d-be1f6f1e5955
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Appt status' = calculated
+		mode: import
+		source =
+				{
+				    ("Carrier", NAMEOF('FactConsolidatedAppts'[carrier_name]), 0),
+				    ("Customer", NAMEOF(FactConsolidatedAppts[customer]), 1),
+				    ("Facility", NAMEOF(FactConsolidatedAppts[facility_name]), 2)
+				}
+
+	annotation PBI_Id = fd8b9e7298bf4e45b123133befa0ea8f
+

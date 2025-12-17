@@ -1,0 +1,31 @@
+table MapFilterKey
+	lineageTag: b4c93862-4ea2-4f42-999c-e445442b3036
+
+	column filter_key
+		dataType: string
+		lineageTag: bba4450b-aac0-42e6-823a-33e4d94e7d9d
+		summarizeBy: none
+		sourceColumn: filter_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column sitecenter_key
+		dataType: string
+		lineageTag: 57f16f3e-779e-4509-9275-ebf563a8f96d
+		summarizeBy: none
+		sourceColumn: sitecenter_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MapFilterKey = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(AmazonRedshift.Database(Server,DB), "select DISTINCT upper(filterkey) as filter_key , upper(fc.sitecenter_key ) as sitecenter_key from  amc_semantic_layer.vw_userinfo fc ", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

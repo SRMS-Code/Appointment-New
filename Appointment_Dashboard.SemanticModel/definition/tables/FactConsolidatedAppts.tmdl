@@ -1,0 +1,935 @@
+table FactConsolidatedAppts
+	lineageTag: 76e0af6e-60bb-4016-9dde-b631d01fc3f0
+
+	measure TotalTOT = ```
+			SWITCH('Turn Time Hours'[Turn Time Hours Value], 
+			2, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turned_on_time] = 1, FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			3, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 180, FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			4, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 240, FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			5, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]),FactConsolidatedAppts[turn_time] <= 300, FactConsolidatedAppts[dispatched_date] <> BLANK())+0) 
+			```
+		formatString: #,0
+		displayFolder: Turned On Time
+		lineageTag: 1ebbfa6f-3ce4-4753-a308-6d08129f5c5e
+
+	measure InboundTOT = ```
+			SWITCH('Turn Time Hours'[Turn Time Hours Value], 
+			2, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turned_on_time] = 1, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			3, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 180, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			4, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 240, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			5, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 300, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK())+0)
+			
+			```
+		formatString: #,0
+		displayFolder: Turned On Time
+		lineageTag: 02d7d9cd-f4f2-4072-a526-b69cdd00eb60
+
+	measure OutboundTOT = ```
+			SWITCH('Turn Time Hours'[Turn Time Hours Value], 
+			2, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turned_on_time] = 1, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			3, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 180, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			4, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 240, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			5, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 300, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK())+0)
+			
+			```
+		formatString: #,0
+		displayFolder: Turned On Time
+		lineageTag: 4033a061-6300-4149-a173-bad1b906eda9
+
+	measure DistinctDispatched =
+			CALCULATE(
+			    DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]),
+			    FactConsolidatedAppts[dispatched_date] <> BLANK(),
+			    NOT (FactConsolidatedAppts[load_status] ) IN { "CANCELLED", "PURGED" }
+			    )+0
+		formatString: #,0
+		displayFolder: Turned On Time
+		lineageTag: b22720d3-df36-4652-854b-f0544e60b28b
+
+	measure TotalNotTOT = ```
+			SWITCH('Turn Time Hours'[Turn Time Hours Value], 
+			2, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0),FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			3, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] > 180, KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0),FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			4, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] > 240, KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0),FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			5, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] > 300, KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0),FactConsolidatedAppts[dispatched_date] <> BLANK())+0)
+			--KEEPFILTERS(Appts[ON_TIME] = 1)
+			```
+		formatString: #,0
+		displayFolder: Not Turned On Time
+		lineageTag: 4aff3d5f-2165-4f7d-b55b-f95600b68f56
+
+	measure InboundNotTOT = ```
+			SWITCH('Turn Time Hours'[Turn Time Hours Value], 
+			2, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			3, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), FactConsolidatedAppts[turn_time] > 180, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			4, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), FactConsolidatedAppts[turn_time] > 240, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			5, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), FactConsolidatedAppts[turn_time] > 300, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK())+0) 
+			
+			```
+		formatString: #,0
+		displayFolder: Not Turned On Time
+		lineageTag: d3c625aa-5dac-488a-9e48-6e59bfca601a
+
+	measure OutboundNotTOT = ```
+			SWITCH('Turn Time Hours'[Turn Time Hours Value], 
+			2, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), KEEPFILTERS (FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			3, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), FactConsolidatedAppts[turn_time] > 180, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), KEEPFILTERS (FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			4, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), FactConsolidatedAppts[turn_time] > 240, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), KEEPFILTERS (FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK())+0, 
+			5, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), FactConsolidatedAppts[turn_time] > 300, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), KEEPFILTERS (FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK())+0) 
+			```
+		formatString: #,0
+		displayFolder: Not Turned On Time
+		lineageTag: 1e97e8d8-4f7f-4bfe-8ec1-94b25686d7ab
+
+	measure InboundTotal = CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]),KEEPFILTERS (FactConsolidatedAppts[appt_type] = "INBOUND"),FactConsolidatedAppts[dispatched_date] <> BLANK())+0
+		formatString: #,0
+		lineageTag: fb053177-7200-4c10-948c-bf6dd9900f45
+
+	measure OutboundTotal = CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]),KEEPFILTERS (FactConsolidatedAppts[appt_type] = "OUTBOUND"),FactConsolidatedAppts[dispatched_date] <> BLANK())+0
+		formatString: #,0
+		lineageTag: 68aff47f-3593-40ea-8914-4aacf7391066
+
+	measure 'TotalTOT Percent' = if([DistinctDispatched]>0,[TotalTOT]/([TotalTOT] + [TotalNotTOT]),0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Turned On Time
+		lineageTag: fdc96367-52f9-4e2f-a0b2-220ae0ab9dac
+
+	measure 'InboundTOT Percent' = IF([InboundTotal] > 0, [InboundTOT]/([InboundTOT] + [InboundNotTOT]),0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Turned On Time
+		lineageTag: 93e6ef21-5007-4be1-913c-a5a29a226447
+
+	measure 'OutboundTOT Percent' = IF([OutboundTotal] > 0, [OutboundTOT]/([OutboundTOT] + [OutboundNotTOT]),0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Turned On Time
+		lineageTag: cc24fbbd-7f5d-4a69-8f45-7cd9f46e44e3
+
+	measure 'TotalNotTOT Percent' = if([DistinctDispatched]>0,[TotalNotTOT]/([TotalTOT] + [TotalNotTOT]),0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Not Turned On Time
+		lineageTag: ec2586dd-3eac-4c17-afce-2f37a6d4f842
+
+	measure 'InboundNotTOT Percent' = IF([InboundTotal] > 0, [InboundNotTOT]/([InboundTOT] + [InboundNotTOT]),0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Not Turned On Time
+		lineageTag: 10f9176e-af29-49c4-bd71-f591c4be111c
+
+	measure 'OutboundNotTOT Percent' = IF([OutboundTotal] > 0, [OutboundNotTOT]/([OutboundTOT] + [OutboundNotTOT]),0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Not Turned On Time
+		lineageTag: 20649eaf-2e12-43d9-a1d2-b2dcb3a3aaf0
+
+	measure 'What-If TOT' = ```
+			
+			VAR what_if =
+			    SELECTEDVALUE ( 'Turn Time Hours'[Value], 2 )
+			RETURN
+			    If(what_if <> 2, CALCULATE ( AVERAGE ( FactConsolidatedAppts[turn_time] ), FactConsolidatedAppts[turn_time] <= what_if * 60 ),
+			    CALCULATE ( AVERAGE ( FactConsolidatedAppts[turn_time] ), FactConsolidatedAppts[turn_time] <= what_if * 60, FactConsolidatedAppts[turned_on_time] = 1)
+			// will be used as filter for both inbound and outbound turned on time data 
+			)
+			```
+		formatString: 0
+		displayFolder: Turned On Time
+		lineageTag: b43c8891-c9a6-49d0-a8c8-c868c1c0d069
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Sample = CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 180, FactConsolidatedAppts[dispatched_date] <> BLANK())+0
+		formatString: 0
+		displayFolder: Turned On Time
+		lineageTag: 7b6add3e-5404-4b3c-bbbd-4264a6bf77ea
+
+	measure 'Total Appts1' = DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id])
+		formatString: #,0
+		lineageTag: ea936f5c-f6c3-44fd-9400-3708fb936779
+
+	measure 'What-If Not TOT' = ```
+			
+			VAR what_if =
+			    SELECTEDVALUE ( 'Turn Time Hours'[Value], 2 )
+			RETURN
+			    CALCULATE ( AVERAGE ( FactConsolidatedAppts[Turn_Time] ), FactConsolidatedAppts[turn_time] > what_if * 60 )
+			// will be used as filter for both inbound and outbound not turned on time data 
+			```
+		formatString: 0
+		displayFolder: Not Turned On Time
+		lineageTag: 7ecf64c5-2ab8-48ae-bd86-3d87cc5577d6
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Trend IB ToT' = ```
+			SWITCH('Turn Time Hours'[Turn Time Hours Value], 
+			2, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turned_on_time] = 1, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK()),
+			3, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 180, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK()),
+			4, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 240, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK()),
+			5, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 300, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK()))
+			
+			```
+		formatString: #,0
+		displayFolder: Turned On Time
+		lineageTag: 913131ed-055b-4754-bc04-d240491f1051
+
+	measure 'Trend Total ToT' = ```
+			SWITCH('Turn Time Hours'[Turn Time Hours Value], 
+			2, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turned_on_time] = 1, FactConsolidatedAppts[dispatched_date] <> BLANK()),
+			3, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 180, FactConsolidatedAppts[dispatched_date] <> BLANK()),
+			4, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 240, FactConsolidatedAppts[dispatched_date] <> BLANK()),
+			5, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]),FactConsolidatedAppts[turn_time] <= 300, FactConsolidatedAppts[dispatched_date] <> BLANK())) 
+			```
+		formatString: #,0
+		displayFolder: Turned On Time
+		lineageTag: 996e9247-fbfd-4f99-a446-53df1d6273ff
+
+	measure 'Trend OB ToT' = ```
+			SWITCH('Turn Time Hours'[Turn Time Hours Value], 
+			2, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turned_on_time] = 1, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK()),
+			3, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 180, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK())+0,
+			4, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 240, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK()),
+			5, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] <= 300, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), FactConsolidatedAppts[dispatched_date] <> BLANK()))
+			
+			```
+		formatString: #,0
+		displayFolder: Turned On Time
+		lineageTag: 2e8f7621-d450-4692-968b-e0f198ae80d4
+
+	measure 'Trend Total Not TOT' = ```
+			SWITCH('Turn Time Hours'[Turn Time Hours Value], 
+			2, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0),FactConsolidatedAppts[dispatched_date] <> BLANK()),
+			3, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] > 180, KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0),FactConsolidatedAppts[dispatched_date] <> BLANK()),
+			4, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] > 240, KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0),FactConsolidatedAppts[dispatched_date] <> BLANK()),
+			5, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turn_time] > 300, KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0),FactConsolidatedAppts[dispatched_date] <> BLANK()))
+			--KEEPFILTERS(Appts[ON_TIME] = 1)
+			```
+		formatString: #,0
+		displayFolder: Not Turned On Time
+		lineageTag: 616294a2-8f84-4983-a640-bb04f3e6c20a
+
+	measure 'Trend IB Not ToT' = ```
+			SWITCH('Turn Time Hours'[Turn Time Hours Value], 
+			2, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK()),
+			3, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), FactConsolidatedAppts[turn_time] > 180, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK()),
+			4, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), FactConsolidatedAppts[turn_time] > 240, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK()),
+			5, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), FactConsolidatedAppts[turn_time] > 300, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "INBOUND"), KEEPFILTERS(FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK())) 
+			
+			```
+		formatString: #,0
+		displayFolder: Not Turned On Time
+		lineageTag: b28a0649-0c19-41d0-af8a-f65725ea7749
+
+	measure 'Trend OB Not ToT' = ```
+			SWITCH('Turn Time Hours'[Turn Time Hours Value], 
+			2, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), KEEPFILTERS (FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK()),
+			3, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), FactConsolidatedAppts[turn_time] > 180, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), KEEPFILTERS (FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK()),
+			4, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), FactConsolidatedAppts[turn_time] > 240, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), KEEPFILTERS (FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK()), 
+			5, CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), KEEPFILTERS(FactConsolidatedAppts[late] <> 1), KEEPFILTERS(FactConsolidatedAppts[delayed] <> 1), KEEPFILTERS(FactConsolidatedAppts[cancelled] <> 1), FactConsolidatedAppts[turn_time] > 300, KEEPFILTERS(FactConsolidatedAppts[appt_type] = "OUTBOUND"), KEEPFILTERS (FactConsolidatedAppts[turned_on_time] = 0), FactConsolidatedAppts[dispatched_date] <> BLANK())) 
+			```
+		formatString: #,0
+		displayFolder: Not Turned On Time
+		lineageTag: f28c859e-0562-46c3-b659-fc030f1f1833
+
+	measure 'ToT Percent' = if([DistinctDispatched]>0,[Trend Total ToT]/[DistinctDispatched],0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Turned On Time
+		lineageTag: f5c4f771-f990-4fd3-9190-7761d1892d6f
+
+	measure 'Not ToT Percent' = if([DistinctDispatched]>0,[Trend Total Not TOT]/([Trend Total ToT] + [Trend Total Not TOT]),0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Turned On Time
+		lineageTag: 16028c90-de71-4436-8183-d41b10f62f41
+
+	column src
+		dataType: string
+		lineageTag: 5191c2b4-1a06-4703-b0a5-664c45de0faa
+		summarizeBy: none
+		sourceColumn: src
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_id
+		dataType: string
+		lineageTag: bc588766-1eca-44d2-908e-5f9b459474b4
+		summarizeBy: none
+		sourceColumn: facility_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 0b7d3813-fd1a-4d13-95bd-43bdfa715662
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer
+		dataType: string
+		lineageTag: 60694a92-995f-4794-82f9-5bbf63e65823
+		summarizeBy: none
+		sourceColumn: customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column wms_customer
+		dataType: string
+		lineageTag: 509e1708-b6df-4b1b-a791-a16220b685c0
+		summarizeBy: none
+		sourceColumn: wms_customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_name
+		dataType: string
+		lineageTag: 3b31462f-1721-4d27-a890-4956be6ce138
+		summarizeBy: none
+		sourceColumn: facility_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 09123c39-fd25-4b01-b489-5debe318ebf2
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column internal_appt_id
+		dataType: string
+		lineageTag: 2ae7b3b1-521a-4434-a4d6-8cb17b118d7d
+		summarizeBy: none
+		sourceColumn: internal_appt_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column appt_id
+		dataType: string
+		lineageTag: da12703b-cab4-41b7-829b-f09c893d7c11
+		summarizeBy: none
+		sourceColumn: appt_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column appt_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 24fa9a17-0f7f-45da-a2b3-b12134dd3e10
+		summarizeBy: none
+		sourceColumn: appt_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_arrive_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6e4cf7b9-50d4-4383-a323-86334077671b
+		summarizeBy: none
+		sourceColumn: truck_arrive_date
+
+		variation Variation
+			isDefault
+			relationship: 33699175-3768-4560-af2c-7c1046b6e45b
+			defaultHierarchy: LocalDateTable_e8d8397d-e87d-41a8-9464-ae9200848162.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column trailer_arrive_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2e8e283b-e9d7-48f8-980e-bc0b700cdcf3
+		summarizeBy: none
+		sourceColumn: trailer_arrive_date
+
+		variation Variation
+			isDefault
+			relationship: 2dcb1fd9-3046-4610-88d6-427133bc8d63
+			defaultHierarchy: LocalDateTable_b4ecd4fd-83c0-4061-94cb-eb49ecf856d3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column dispatched_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4d6495e6-e646-4624-b80a-5ec7ded3a9cb
+		summarizeBy: none
+		sourceColumn: dispatched_date
+
+		variation Variation
+			isDefault
+			relationship: a0adf084-03c3-4eb2-9948-d28b6bb5f1d1
+			defaultHierarchy: LocalDateTable_185f5063-b6e9-4346-bbc3-ef7b5a7013f9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_start_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: aec8e44d-411b-4225-b88a-ae095cf4bddd
+		summarizeBy: none
+		sourceColumn: load_start_date
+
+		variation Variation
+			isDefault
+			relationship: 4fbc8952-bb15-4d08-80a8-482508fdd6e4
+			defaultHierarchy: LocalDateTable_7b407762-a481-4969-9cfc-ed8b9a5065e6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_end_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4ebe68e9-b8cf-46af-909f-9b897383ef6f
+		summarizeBy: none
+		sourceColumn: load_end_date
+
+		variation Variation
+			isDefault
+			relationship: 8d35d7e1-32b1-408a-9355-777c3f064307
+			defaultHierarchy: LocalDateTable_012e069b-8a31-4f8d-a024-7d7f58819756.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column appt_type
+		dataType: string
+		lineageTag: f4b9652f-3607-4a60-8a8c-c54ee891e70d
+		summarizeBy: none
+		sourceColumn: appt_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_type
+		dataType: string
+		lineageTag: bca8867c-984a-47a8-8fe2-21db6207ba65
+		summarizeBy: none
+		sourceColumn: vehicle_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column rescheduled
+		dataType: string
+		lineageTag: 8c732273-74d6-4bcf-aa59-229877dfafe2
+		summarizeBy: none
+		sourceColumn: rescheduled
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_type
+		dataType: string
+		lineageTag: 07efb175-71ba-49df-9c23-38230aaf637d
+		summarizeBy: none
+		sourceColumn: load_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column appt_status
+		dataType: string
+		lineageTag: e08f7786-299a-4315-a2c5-1a73f14120f3
+		summarizeBy: none
+		sourceColumn: appt_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_status
+		dataType: string
+		lineageTag: e4dae416-b3c0-44d3-9ac8-55d9e1940766
+		summarizeBy: none
+		sourceColumn: load_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancelled
+		dataType: int64
+		lineageTag: b72e1ba9-cca8-4d33-89e3-f483600ee2a0
+		summarizeBy: sum
+		sourceColumn: cancelled
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column on_time
+		dataType: int64
+		formatString: 0
+		lineageTag: 44c57bfd-4fe7-426b-ab9e-c92871d32a80
+		summarizeBy: sum
+		sourceColumn: on_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column late
+		dataType: int64
+		lineageTag: ae7d16b5-0252-4448-afbd-66326b7d9d3b
+		summarizeBy: sum
+		sourceColumn: late
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delayed
+		dataType: int64
+		lineageTag: f8bb2e70-7f14-4376-9ab8-9bb75822bdfd
+		summarizeBy: sum
+		sourceColumn: delayed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column no_show
+		dataType: int64
+		lineageTag: d0e2c702-2db2-41ee-83c2-d200de97dd9b
+		summarizeBy: sum
+		sourceColumn: no_show
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pending
+		dataType: int64
+		lineageTag: 73f6fbed-072d-4364-80bd-96b6cc889e74
+		summarizeBy: sum
+		sourceColumn: pending
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column awaiting_arrival
+		dataType: int64
+		lineageTag: d70a724b-fd5f-40c0-b64f-a0b0f45ac271
+		summarizeBy: sum
+		sourceColumn: awaiting_arrival
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column invalid
+		dataType: int64
+		lineageTag: a5fb1476-c95e-4e3a-8e3a-87966e404d14
+		summarizeBy: sum
+		sourceColumn: invalid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column other
+		dataType: int64
+		lineageTag: e8199c07-1b68-4b3b-851d-3c48db0b11f5
+		summarizeBy: sum
+		sourceColumn: other
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column turn_time
+		dataType: int64
+		lineageTag: e616aba9-11f8-447a-9125-d1d9c2039771
+		summarizeBy: sum
+		sourceColumn: turn_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column turned_on_time
+		dataType: int64
+		lineageTag: d3fcdc8a-4f34-4e80-ab10-29192b71fae5
+		summarizeBy: sum
+		sourceColumn: turned_on_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dwell_time
+		dataType: double
+		lineageTag: 4219531b-d96a-412d-b2b3-e3fff31f9e39
+		summarizeBy: sum
+		sourceColumn: dwell_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column scac
+		dataType: string
+		lineageTag: c5edf9c0-9051-421b-bf5d-81cb662f9f70
+		summarizeBy: none
+		sourceColumn: scac
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_name
+		dataType: string
+		lineageTag: 0093d47b-9568-474d-be1e-6517feacfcbf
+		summarizeBy: none
+		sourceColumn: carrier_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column wms_load_num
+		dataType: string
+		lineageTag: dec40ba2-715d-40b4-abc1-772ad3367b89
+		summarizeBy: none
+		sourceColumn: wms_load_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column oas_flag
+		dataType: int64
+		lineageTag: 6a7323f7-e3a3-4767-986b-99f5d41800f3
+		summarizeBy: sum
+		sourceColumn: oas_flag
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column aeid_flag
+		dataType: int64
+		lineageTag: 720b9cc7-d1e1-4429-8dc8-d06204cafd1c
+		summarizeBy: sum
+		sourceColumn: aeid_flag
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column booked_by
+		dataType: string
+		lineageTag: f71264c5-3f75-4a7d-bb00-9f493f5f0e6e
+		summarizeBy: none
+		sourceColumn: booked_by
+
+		annotation SummarizationSetBy = Automatic
+
+	column special_category
+		dataType: string
+		lineageTag: 8987de97-fe3b-4d09-a1f7-dd6aa67684ab
+		summarizeBy: none
+		sourceColumn: special_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column district
+		dataType: string
+		lineageTag: 19163c82-c649-4f6f-88c0-6f75bb62b61e
+		summarizeBy: none
+		sourceColumn: district
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_deprioritized
+		dataType: int64
+		lineageTag: ee3656d4-68b9-497e-b56c-d5c1afb8fed8
+		summarizeBy: sum
+		sourceColumn: is_deprioritized
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deprioritization_type
+		dataType: string
+		lineageTag: 55e875ae-0058-49c1-8f42-3d09ceec308d
+		summarizeBy: none
+		sourceColumn: deprioritization_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Facility_Key = FactConsolidatedAppts[src] & "_" & FactConsolidatedAppts[facility_id]
+		lineageTag: 729c2b4b-299e-4f3d-9cfc-04e5ef4ef441
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week = YEAR(FactConsolidatedAppts[appt_date]) & " Week " & WEEKNUM(FactConsolidatedAppts[appt_date],2)
+		displayFolder: Date_Formats
+		lineageTag: 3aaa1eff-e1a9-42da-a782-a08bc28c572d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date = FORMAT(FactConsolidatedAppts[appt_date],"yyyy mm-dd")
+		displayFolder: Date_Formats
+		lineageTag: cb916bc8-3f6e-4227-9701-5cef2949d9c3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT( FactConsolidatedAppts[appt_date], "YYYY-MM")
+		displayFolder: Date_Formats
+		lineageTag: 29ad4b8a-6294-4b90-b5ab-6fa3ce81d5d7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Datelist = DISTINCT('FactConsolidatedAppts'[appt_date])
+		formatString: General Date
+		displayFolder: Date_Formats
+		lineageTag: f5c0ae28-f921-4796-b207-e27cccc56774
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: f80c0df6-edb2-4e59-8bf8-e8379141289f
+			defaultHierarchy: LocalDateTable_5894cf9f-7b88-46e8-97cd-c57df6fc6163.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OLAS Booking Type' =
+			if(
+				FactConsolidatedAppts[booked_by] = "booked_by_internal","Americold",
+					if(FactConsolidatedAppts[booked_by]="booked_by_carrier",
+							"Carrier",
+							"Other")
+					)
+		lineageTag: 7174b74a-7189-4327-9556-0abbf4b6e8d3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scheduled Online (OAS)' = IF(FactConsolidatedAppts[oas_flag]=1,"Yes",IF(FactConsolidatedAppts[oas_flag]=0,"No",BLANK()))
+		lineageTag: 4fd9cc69-090a-4c6d-9858-8c10a742b248
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Turned On Time' = IF(FactConsolidatedAppts[turned_on_time]=1,"Yes",IF(FactConsolidatedAppts[turned_on_time]=0,"No",BLANK()))
+		displayFolder: Turned On Time
+		lineageTag: 5947d574-4da5-454e-beb7-7bc449a9f1ac
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Carrier =
+			IF( AND(FactConsolidatedAppts[scac] = "AEID" ,HASONEVALUE('DimCustomer'[customer_id])) ,"Americold Shipping", FactConsolidatedAppts[scac] & " / " & FactConsolidatedAppts[carrier_name])
+			//*Customer ID should be taken from Userinfo,Since we have issue in UAT Userinfo i'm using dimcustomer custimer id//
+		lineageTag: 6cddc4ad-ce90-46ff-bc9f-9e222fe41408
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Appt Hour' = ```
+			FORMAT(FactConsolidatedAppts[appt_date],"hh") 
+			```
+		dataType: int64
+		formatString: 0
+		lineageTag: 87c15dcd-7424-463d-8e44-78164e78ea16
+		summarizeBy: sum
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Delayed (<30mins)' = IF(FactConsolidatedAppts[delayed] = 1, "Yes", "No")
+		lineageTag: 600ce1ce-05c1-4267-8b4b-aa782da6a386
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Late (>30 mins)' = IF(FactConsolidatedAppts[late] = 1, "Yes", "No")
+		lineageTag: 417613cb-64da-4b09-b223-1f8469422182
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Arrival Status'
+		dataType: string
+		lineageTag: 9eb91943-50f8-4518-aed0-4b581c5e214b
+		summarizeBy: none
+		sourceColumn: Arrival Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column appt_rcpt_ship_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0a0222d0-f26f-472b-959a-9679ba1d4f38
+		summarizeBy: none
+		sourceColumn: appt_rcpt_ship_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'rescheduled.1'
+		dataType: string
+		lineageTag: 235a9f31-1f82-48ca-94e4-7737594ac750
+		summarizeBy: none
+		sourceColumn: rescheduled.1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rescheduled in Appt+'
+		dataType: int64
+		formatString: 0
+		lineageTag: 65c0cf21-b58c-48ee-b8d5-296c23efc1aa
+		summarizeBy: sum
+		sourceColumn: Rescheduled in Appt+
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rescheduled in WMS'
+		dataType: int64
+		formatString: 0
+		lineageTag: 411b0a71-a67d-4966-9e70-e047fab911ed
+		summarizeBy: sum
+		sourceColumn: Rescheduled in WMS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Demo' = IF( FactConsolidatedAppts[customer_id] = "29244", "Demo Customer", "Customer")
+		lineageTag: 64e0d2eb-8e90-4a9c-96e4-ced907abffa0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column sitecenterkey
+		dataType: string
+		lineageTag: 353e050f-512e-4789-b60c-f6cc0d8a03ac
+		summarizeBy: none
+		sourceColumn: sitecenterkey
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_center
+		dataType: string
+		lineageTag: 083a0207-da65-4ff7-a207-0a9662fc1f83
+		summarizeBy: none
+		sourceColumn: site_center
+
+		annotation SummarizationSetBy = Automatic
+
+	column filterkey
+		dataType: string
+		lineageTag: 8678ff5f-ebbc-4583-8661-dd9af36a2540
+		summarizeBy: none
+		sourceColumn: filterkey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ApptProgress = ```
+			
+			SWITCH (
+			    TRUE (),
+			    FactConsolidatedAppts[LOAD_END_DATE] = BLANK ()
+			        && FactConsolidatedAppts[LOAD_START_DATE] = BLANK ()
+			        && FactConsolidatedAppts[DISPATCHED_DATE] = BLANK ()
+			        && ( FactConsolidatedAppts[TRUCK_ARRIVE_DATE] <> BLANK () || FactConsolidatedAppts[TRAILER_ARRIVE_DATE] <> BLANK () )
+			        && FactConsolidatedAppts[load_status] <> "DISPATCHED"
+			        && FactConsolidatedAppts[load_status] <> "CANCELLED"
+			        && FactConsolidatedAppts[load_status] <> "PURGED",
+			        " Appts On Site",
+			    FactConsolidatedAppts[LOAD_START_DATE] <> BLANK ()
+			        && FactConsolidatedAppts[LOAD_END_DATE] = BLANK ()
+			        && FactConsolidatedAppts[DISPATCHED_DATE] = BLANK ()
+			        && FactConsolidatedAppts[load_status] <> "DISPATCHED"
+			        && FactConsolidatedAppts[load_status] <> "CANCELLED"
+			        && FactConsolidatedAppts[load_status] <> "PURGED", 
+			        " Load/Unload  Started",
+			    FactConsolidatedAppts[LOAD_END_DATE] <> BLANK ()
+			        && FactConsolidatedAppts[DISPATCHED_DATE] = BLANK ()
+			        && FactConsolidatedAppts[load_status] <> "DISPATCHED"
+			        && FactConsolidatedAppts[load_status] <> "CANCELLED"
+			        && FactConsolidatedAppts[load_status] <> "PURGED", 
+			        " Load/Unload Ended",
+			    FactConsolidatedAppts[DISPATCHED_DATE] <> BLANK () 
+			        && FactConsolidatedAppts[load_status] <> "CANCELLED"
+			        && FactConsolidatedAppts[load_status] <> "PURGED", 
+			        "Dispatched"
+			)
+			```
+		lineageTag: eb856b91-807a-4b9b-8969-9069d0f77971
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Appt Hour_AM PM' = ```
+			FORMAT(FactConsolidatedAppts[appt_date],"h AM/PM") 
+			```
+		lineageTag: a6072c61-db62-4d59-a39a-d4b841174a4b
+		summarizeBy: none
+		sortByColumn: 'Appt Hour'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayName = ```
+			FORMAT(FactConsolidatedAppts[appt_date],"dddd")
+			
+			```
+		lineageTag: 299b17ff-1760-499c-9155-8db67cb6965c
+		summarizeBy: none
+		sortByColumn: DayNumber
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNumber = ```
+			WEEKDAY(FactConsolidatedAppts[appt_date],1)
+			
+			```
+		formatString: 0
+		lineageTag: cf8b3110-50a4-401c-b6c1-27d7e6069724
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OLAS Facility?' = if(FactConsolidatedAppts[oas_flag] = 1,"OLAS","Not OLAS")
+		lineageTag: 5841d1f0-df50-4289-bf4a-2ae06847b23b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Truck/Trailer arrival' =
+			IF(FactConsolidatedAppts[truck_arrive_date] <> BLANK ()
+			            || FactConsolidatedAppts[trailer_arrive_date] <> BLANK (),1,0)
+		formatString: 0
+		lineageTag: d39c436e-2d93-44d5-9ce4-d64eeb2ba399
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Live_Drop_Rail = FactConsolidatedAppts[vehicle_type]
+		lineageTag: c15f0d52-e16d-4db1-8c91-13f352963dd7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'appt_date Hierarchy'
+		lineageTag: 4b1b6622-78a3-430d-8545-3b8a999d950f
+
+		level appt_date
+			lineageTag: 23a83f71-a862-4a24-8198-eb3aeeeb50bd
+			column: appt_date
+
+	partition FactConsolidatedAppts = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(AmazonRedshift.Database(Server,DB), "select * from amc_semantic_layer.vw_pbi_appointment_dashboard_fact_consolidated_appts", null, [EnableFolding=true]),
+				    #"Duplicated Column" = Table.DuplicateColumn(Source, "appt_status", "appt_status - Copy"),
+				    #"Replaced Value" = Table.ReplaceValue(#"Duplicated Column","_"," ",Replacer.ReplaceText,{"appt_status - Copy"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Replaced Value",{{"appt_status - Copy", "Arrival Status"}}),
+				    #"Duplicated Column1" = Table.DuplicateColumn(#"Renamed Columns", "rescheduled", "rescheduled - Copy"),
+				    #"Split Column by Delimiter" = Table.SplitColumn(#"Duplicated Column1", "rescheduled - Copy", Splitter.SplitTextByDelimiter("|", QuoteStyle.Csv), {"rescheduled - Copy.1", "rescheduled - Copy.2", "rescheduled - Copy.3"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"rescheduled - Copy.1", type text}, {"rescheduled - Copy.2", Int64.Type}, {"rescheduled - Copy.3", Int64.Type}}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Changed Type",{{"rescheduled - Copy.1", "rescheduled.1"}, {"rescheduled - Copy.2", "Rescheduled in Appt+"}, {"rescheduled - Copy.3", "Rescheduled in WMS"}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Renamed Columns1",{{"appt_type", Text.Proper, type text}, {"Arrival Status", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

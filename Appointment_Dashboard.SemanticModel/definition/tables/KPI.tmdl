@@ -1,0 +1,81 @@
+table KPI
+	lineageTag: 4606d000-0cd4-4b98-9b95-4200c402c680
+
+	measure 'KPI Wise' =
+			
+			VAR selectedkpi= SELECTEDVALUE('KPI'[KPI Name])
+			RETURN
+			SWITCH(selectedkpi,
+			"Appointments",[Total Appts],
+			"Total ToT",[TotalTOT],
+			"Total Not ToT", [TotalNotTOT])
+		formatString: 0
+		lineageTag: ba844202-d966-4750-b152-45a64ec49752
+
+	measure 'Prior KPI Wise' =
+			
+			VAR selectedkpi= SELECTEDVALUE('KPI'[KPI Name])
+			RETURN
+			SWITCH(selectedkpi,
+			"Appointments",[Prev Appts],
+			"Total ToT",[Prev Appts],
+			"Total Not ToT",[Prev Appts])
+		formatString: 0
+		lineageTag: bf7bd409-481a-4889-b475-f99bdde2903f
+
+	measure 'Prev Appts' =
+			
+			VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			    [KPI Total Appts] ,
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate,
+			    REMOVEFILTERS('Date Periods'))
+			RETURN result
+		formatString: 0
+		lineageTag: 70a47667-b317-4473-bac8-da435f4fcc72
+
+	measure 'KPI Total Appts' = CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]),not(ISBLANK(factconsolidatedappts[internal_appt_id])))
+		formatString: 0
+		lineageTag: 0cf090c2-f311-42d2-b38a-ea39a8e24837
+
+	measure 'KPI Total ToT' = CALCULATE(DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turned_on_time] = 1, FactConsolidatedAppts[dispatched_date] <> BLANK())+0
+		formatString: 0
+		lineageTag: 6bffe1fd-7ea0-4512-a31a-5e090e4cc58e
+
+	measure 'Prev KPI Total ToT' = ```
+			
+			 VAR Previous_StartDate=[Previous Start Date]
+			VAR Previous_EndDate=[Previous End Date]
+			VAR result = CALCULATE(
+			DISTINCTCOUNT(FactConsolidatedAppts[internal_appt_id]), FactConsolidatedAppts[turned_on_time] = 1, FactConsolidatedAppts[dispatched_date] <> BLANK()+0,
+			    DimDateCal[APPT_DATE]>=Previous_StartDate,
+			    DimDateCal[APPT_DATE]<=Previous_EndDate,
+			    REMOVEFILTERS('Date Periods'))
+			RETURN IF(ISBLANK(result),0,result)
+			```
+		formatString: 0
+		lineageTag: 7aa4f8d9-45b8-4e00-a175-9702c45f0d30
+
+	column 'KPI Name'
+		dataType: string
+		lineageTag: c31fcf73-50fc-4644-8134-4c6e615711ab
+		summarizeBy: none
+		sourceColumn: KPI Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition KPI = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WciwoyM/MK8lNzSspVorViVYKyS9JzFEIyQ9B4vnll8BFPPOS8kvzUtD4JShq/EtLUBXBBVBUFaWkFkEsDUpNTs0sgLoA6KSSYoWg1OLkjNSU0pxUJIcgC8YCAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"KPI Name" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"KPI Name", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

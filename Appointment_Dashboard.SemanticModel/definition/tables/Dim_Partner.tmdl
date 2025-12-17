@@ -1,0 +1,135 @@
+table Dim_Partner
+	lineageTag: 91282776-49c8-47f5-a444-ebe72cd81486
+
+	column partner_internal_id
+		dataType: string
+		lineageTag: 386e9fa1-4998-4797-9a76-b7ab87128e15
+		summarizeBy: none
+		sourceColumn: partner_internal_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_system_code
+		dataType: string
+		lineageTag: 5637988e-19f8-4aca-836d-f155f3391478
+		summarizeBy: none
+		sourceColumn: source_system_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_id
+		dataType: string
+		lineageTag: db9bd70d-b589-4049-a074-4de2a63c166a
+		summarizeBy: none
+		sourceColumn: facility_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column partnerkey
+		dataType: string
+		lineageTag: 507e033c-b9d4-4a8c-8bd8-a312ba88e7d5
+		summarizeBy: none
+		sourceColumn: partnerkey
+
+		annotation SummarizationSetBy = Automatic
+
+	column consignee
+		dataType: string
+		lineageTag: 04a9707f-31b4-40fb-a6b5-8e12e012ba5d
+		summarizeBy: none
+		sourceColumn: consignee
+
+		annotation SummarizationSetBy = Automatic
+
+	column consignee_address
+		dataType: string
+		lineageTag: 8182f4fa-442e-40b3-bce9-e8c5168a320b
+		summarizeBy: none
+		sourceColumn: consignee_address
+
+		annotation SummarizationSetBy = Automatic
+
+	column consignee_city
+		dataType: string
+		lineageTag: 99df7662-a4d8-402a-8d9c-8827e3246b54
+		summarizeBy: none
+		sourceColumn: consignee_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column consignee_state
+		dataType: string
+		lineageTag: c314aca1-3aac-44fd-8316-1ad67df6dba6
+		summarizeBy: none
+		sourceColumn: consignee_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column consignee_country
+		dataType: string
+		lineageTag: dfec87e9-e24f-4481-a968-590648abce69
+		summarizeBy: none
+		sourceColumn: consignee_country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Partner = m
+		mode: import
+		source = ```
+				let
+				    Source = Value.NativeQuery(AmazonRedshift.Database(Server,DB), "select
+					distinct upper(mdp.partner_internal_id) as partner_internal_id,
+					upper(SOURCE_SYSTEM_CODE) SOURCE_SYSTEM_CODE,
+					upper(facility_id)  facility_id,
+					upper(source_system_code)|| '_' || upper(facility_id)|| '_' || upper(mdp.partner_internal_id) as partnerKey,
+					consign.consignee,
+					consign.consignee_address,
+					consign.consignee_city,
+					consign.consignee_state,
+					consign.consignee_country
+				from
+					amc_semantic_layer.vw_dim_partner mdp
+				inner join 
+				(
+					select
+						*
+					from
+						(
+						select
+							distinct upper(mdc.partner_internal_id) as partner_internal_id,
+							case
+								when name::text ~~ '*** Name not specified ****'::character varying::text
+								or name::text ~~ '***DO NOT USE%'::character varying::text
+								or name::text ~~ '%ADDED BY %'::character varying::text
+								or name is null
+								or btrim(name::text,
+								' '::character varying::text) = ''::character varying::text then 'CONSIGNEE UNDEFINED'::character varying
+								else name
+							end as consignee,
+							((((address_line_1::text || ' '::text) || coalesce(address_line_2,
+							''::character varying)::text) || ' '::text) || coalesce(address_line_3,
+							''::character varying)::text)::character varying as consignee_address,
+							city as consignee_city,
+							state as consignee_state,
+							country as consignee_country ,
+							rank() over( partition by UPPER(MDC.partner_internal_id)
+						order by
+							name,
+							consignee_address,
+							consignee_city,
+							consignee_state,
+							consignee_country desc ) as rnk
+						from
+							amc_semantic_layer.vw_dim_partner mdc )A
+					where
+						rnk = 1 )consign
+				on
+					upper(mdp.partner_internal_id) = upper(consign.partner_internal_id)", null, [EnableFolding=true])
+				in
+				    Source
+				```
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

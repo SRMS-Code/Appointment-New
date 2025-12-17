@@ -1,0 +1,21 @@
+expression Server = "americold-redshift-uat-compass.cdvmknvfkk6s.us-west-2.redshift.amazonaws.com" meta [IsParameterQuery=true, List={"amc-redshift-serverless-dev.646632670602.us-west-2.redshift-serverless.amazonaws.com", "americold-redshift-stg.cdvmknvfkk6s.us-west-2.redshift.amazonaws.com", "americold-redshift-dev-new.clqoikb1wgav.us-west-2.redshift.amazonaws.com", "americold-redshift-dev-compass.clqoikb1wgav.us-west-2.redshift.amazonaws.com", "americold-redshift-uat-compass.cdvmknvfkk6s.us-west-2.redshift.amazonaws.com"}, DefaultValue="americold-redshift-uat-compass.cdvmknvfkk6s.us-west-2.redshift.amazonaws.com", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9cd4331d-732e-4210-8628-ad407b594aa2
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression DB = "lvi3plp-stg" meta [IsParameterQuery=true, List={"lvi3pld", "lvi3plp-stg"}, DefaultValue="lvi3pld", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: df19b4a1-574c-44d9-90f0-0ea54427c495
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression Limit = "Limit 100" meta [IsParameterQuery=true, List={"Limit 100"}, DefaultValue="Limit 100", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 12a6c4ad-2802-4e84-b94d-4b91c131ac69
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

@@ -1,0 +1,941 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "c706e9b4dd2a40425097",
+  "position": {
+    "x": 320,
+    "y": 510,
+    "z": 11000,
+    "height": 570,
+    "width": 940,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSiteMaster"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "DimSiteMaster.region",
+              "nativeQueryRef": "Region",
+              "displayName": "Region"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSiteMaster"
+                    }
+                  },
+                  "Property": "site_center_description"
+                }
+              },
+              "queryRef": "DimSiteMaster.site_center_description",
+              "nativeQueryRef": "Site Center",
+              "displayName": "Site Center"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSiteMaster"
+                    }
+                  },
+                  "Property": "facility_name"
+                }
+              },
+              "queryRef": "DimSiteMaster.facility_name",
+              "nativeQueryRef": "Facility",
+              "displayName": "Facility"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCustomer"
+                    }
+                  },
+                  "Property": "customer_name"
+                }
+              },
+              "queryRef": "DimCustomer.customer_name",
+              "nativeQueryRef": "Customer",
+              "displayName": "Customer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "customer_id"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.customer_id",
+              "nativeQueryRef": "WMS Acct",
+              "displayName": "WMS Acct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "wms_customer"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.wms_customer",
+              "nativeQueryRef": "WMS Acct Desc",
+              "displayName": "WMS Acct Desc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "wms_load_num"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.wms_load_num",
+              "nativeQueryRef": "WMS load num",
+              "displayName": "WMS load num"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "appt_id"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.appt_id",
+              "nativeQueryRef": "Appt ID",
+              "displayName": "Appt ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "appt_type"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.appt_type",
+              "nativeQueryRef": "Appt Type",
+              "displayName": "Appt Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "vehicle_type"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.vehicle_type",
+              "nativeQueryRef": "Live/Drop/Rail",
+              "displayName": "Live/Drop/Rail"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "load_type"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.load_type",
+              "nativeQueryRef": "Load Type",
+              "displayName": "Load Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "OLAS Booking Type"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.OLAS Booking Type",
+              "nativeQueryRef": "OLAS Booking Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "special_category"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.special_category",
+              "nativeQueryRef": "Special Category",
+              "displayName": "Special Category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "Scheduled Online (OAS)"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.Scheduled Online (OAS)",
+              "nativeQueryRef": "Scheduled Online (OAS)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "scac"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.scac",
+              "nativeQueryRef": "SCAC",
+              "displayName": "SCAC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "load_status"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.load_status",
+              "nativeQueryRef": "Appt Status",
+              "displayName": "Appt Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "appt_date"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.appt_date",
+              "nativeQueryRef": "Appt Date",
+              "displayName": "Appt Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "truck_arrive_date"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.truck_arrive_date",
+              "nativeQueryRef": "Truck Arrival Date",
+              "displayName": "Truck Arrival Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "trailer_arrive_date"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.trailer_arrive_date",
+              "nativeQueryRef": "Trailer Arrival Date",
+              "displayName": "Trailer Arrival Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "load_start_date"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.load_start_date",
+              "nativeQueryRef": "Load Start Date",
+              "displayName": "Load Start Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "load_end_date"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.load_end_date",
+              "nativeQueryRef": "Load End Date",
+              "displayName": "Load End Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "dispatched_date"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.dispatched_date",
+              "nativeQueryRef": "Dispatched Date",
+              "displayName": "Dispatched Date"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "What-If Not TOT"
+                }
+              },
+              "queryRef": "FactConsolidatedAppts.What-If Not TOT",
+              "nativeQueryRef": "Turn Time(Minutes)",
+              "displayName": "Turn Time(Minutes)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "Turned On Time"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.Turned On Time",
+              "nativeQueryRef": "Turned On Time"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "aeid_flag"
+                }
+              },
+              "queryRef": "Sum(Appt_Dashboard_query.aeid_flag)",
+              "nativeQueryRef": "AEID Flag",
+              "displayName": "AEID Flag"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "is_deprioritized"
+                }
+              },
+              "queryRef": "Sum(Appt_Dashboard_query.is_deprioritized)",
+              "nativeQueryRef": "Is Deprioritized",
+              "displayName": "Is Deprioritized"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "deprioritization_type"
+                }
+              },
+              "queryRef": "Appt_Dashboard_query.deprioritization_type",
+              "nativeQueryRef": "Deprioritization Type",
+              "displayName": "Deprioritization Type"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimSiteMaster"
+                  }
+                },
+                "Property": "site_center_description"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2BADB9'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#005D65'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6E6E6'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1D2022'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Translation Measure"
+                    }
+                  },
+                  "Property": "Title-Total Not Turned on Time Details"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "519232c86944313c9bbb",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactConsolidatedAppts"
+              }
+            },
+            "Property": "dispatched_date"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "a",
+              "Entity": "FactConsolidatedAppts",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "Comparison": {
+                      "ComparisonKind": 0,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "a"
+                            }
+                          },
+                          "Property": "dispatched_date"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "null"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "76ccc8e090e3b9a45403",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactConsolidatedAppts"
+              }
+            },
+            "Property": "appt_type"
+          }
+        },
+        "type": "Categorical",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "3c0c24bb8400573c412d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactConsolidatedAppts"
+              }
+            },
+            "Property": "turned_on_time"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "FactConsolidatedAppts",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "turned_on_time"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "0L"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {}
+            }
+          ]
+        }
+      },
+      {
+        "name": "f67f9ea7a54b3be767c2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactConsolidatedAppts"
+              }
+            },
+            "Property": "on_time"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "FactConsolidatedAppts",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "on_time"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "1L"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  }
+}

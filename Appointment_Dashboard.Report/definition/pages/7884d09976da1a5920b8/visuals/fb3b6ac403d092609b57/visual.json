@@ -1,0 +1,780 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "fb3b6ac403d092609b57",
+  "position": {
+    "x": 320,
+    "y": 575.71428571428578,
+    "z": 13000,
+    "height": 505,
+    "width": 940.00000000000011,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "appt_date"
+                }
+              },
+              "queryRef": "FactReceipt.appt_date",
+              "nativeQueryRef": "Appt Date",
+              "displayName": "Appt Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSiteMaster"
+                    }
+                  },
+                  "Property": "site_center_description"
+                }
+              },
+              "queryRef": "DimSiteMaster.site_center_description",
+              "nativeQueryRef": "Site Center",
+              "displayName": "Site Center"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSiteMaster"
+                    }
+                  },
+                  "Property": "facility_name"
+                }
+              },
+              "queryRef": "DimSiteMaster.facility_name",
+              "nativeQueryRef": "Facility",
+              "displayName": "Facility"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCustomer"
+                    }
+                  },
+                  "Property": "customer_name"
+                }
+              },
+              "queryRef": "DimCustomer.customer_name",
+              "nativeQueryRef": "Customer",
+              "displayName": "Customer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Partner"
+                    }
+                  },
+                  "Property": "consignee"
+                }
+              },
+              "queryRef": "Dim_Partner.consignee",
+              "nativeQueryRef": "Consignee",
+              "displayName": "Consignee"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Partner"
+                    }
+                  },
+                  "Property": "consignee_city"
+                }
+              },
+              "queryRef": "Dim_Partner.consignee_city",
+              "nativeQueryRef": "Consignee City",
+              "displayName": "Consignee City"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Partner"
+                    }
+                  },
+                  "Property": "consignee_state"
+                }
+              },
+              "queryRef": "Dim_Partner.consignee_state",
+              "nativeQueryRef": "Consignee State",
+              "displayName": "Consignee State"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Partner"
+                    }
+                  },
+                  "Property": "consignee_country"
+                }
+              },
+              "queryRef": "Dim_Partner.consignee_country",
+              "nativeQueryRef": "Consignee Country",
+              "displayName": "Consignee Country"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "Appt ID + Template ID"
+                }
+              },
+              "queryRef": "FactReceipt.Appt ID + Template ID",
+              "nativeQueryRef": "Appt ID",
+              "displayName": "Appt ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "cust_ref_num"
+                }
+              },
+              "queryRef": "FactReceipt.cust_ref_num",
+              "nativeQueryRef": "Cust Rcpt num",
+              "displayName": "Cust Rcpt num"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "vendor_consig_refnum"
+                }
+              },
+              "queryRef": "FactReceipt.vendor_consig_refnum",
+              "nativeQueryRef": "Consig Ref No",
+              "displayName": "Consig Ref No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "shipment_id"
+                }
+              },
+              "queryRef": "FactReceipt.shipment_id",
+              "nativeQueryRef": "Delivery No",
+              "displayName": "Delivery No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "whse_ref_num"
+                }
+              },
+              "queryRef": "FactReceipt.whse_ref_num",
+              "nativeQueryRef": "AMC Rcpt No1",
+              "displayName": "AMC Rcpt No"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "expected_rcpt_ship_date"
+                }
+              },
+              "queryRef": "FactReceipt.expected_rcpt_ship_date",
+              "nativeQueryRef": "Expected Arrival Date1",
+              "displayName": "Expected Arrival Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "actual_rcpt_ship_date"
+                }
+              },
+              "queryRef": "FactReceipt.actual_rcpt_ship_date",
+              "nativeQueryRef": "Actual Arrival Date1",
+              "displayName": "Actual Arrival Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "Status PBI"
+                }
+              },
+              "queryRef": "FactReceipt.Status PBI",
+              "nativeQueryRef": "Appt Arrival Status",
+              "displayName": "Appt Arrival Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "document_status"
+                }
+              },
+              "queryRef": "FactReceipt.document_status",
+              "nativeQueryRef": "Receipt Status",
+              "displayName": "Receipt Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "PAST_DUE"
+                }
+              },
+              "queryRef": "FactReceipt.PAST_DUE",
+              "nativeQueryRef": "Past Due",
+              "displayName": "Past Due"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "appt_exist"
+                }
+              },
+              "queryRef": "FactReceipt.appt_exist",
+              "nativeQueryRef": "Appt Exist",
+              "displayName": "Appt Exist"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "WMS Status"
+                }
+              },
+              "queryRef": "FactReceipt.WMS Status",
+              "nativeQueryRef": "Appt in WMS?",
+              "displayName": "Appt in WMS?"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "scac"
+                }
+              },
+              "queryRef": "FactReceipt.scac",
+              "nativeQueryRef": "SCAC",
+              "displayName": "SCAC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "vehicle_code"
+                }
+              },
+              "queryRef": "FactReceipt.vehicle_code",
+              "nativeQueryRef": "Appt Type1",
+              "displayName": "Appt Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "truck_arrive_date"
+                }
+              },
+              "queryRef": "FactReceipt.truck_arrive_date",
+              "nativeQueryRef": "Truck Arrival Date1",
+              "displayName": "Truck Arrival Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "trailer_arrive_date"
+                }
+              },
+              "queryRef": "FactReceipt.trailer_arrive_date",
+              "nativeQueryRef": "Trailer Arrival Date1",
+              "displayName": "Trailer Arrival Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "load_start_date"
+                }
+              },
+              "queryRef": "FactReceipt.load_start_date",
+              "nativeQueryRef": "Unload Start Date1",
+              "displayName": "Unload Start Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactReceipt"
+                    }
+                  },
+                  "Property": "load_end_date"
+                }
+              },
+              "queryRef": "FactReceipt.load_end_date",
+              "nativeQueryRef": "Unload End Date1",
+              "displayName": "Unload End Date"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dim_Partner"
+                  }
+                },
+                "Property": "consignee_city"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2BADB9'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#005D65'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6E6E6'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Translation Measure"
+                    }
+                  },
+                  "Property": "Title-Receipt Data"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1D2022'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5a26c5b85934402115b8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactReceipt"
+              }
+            },
+            "Property": "vehicle_code"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "FactReceipt",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "vehicle_code"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'INBOUND'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "null"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

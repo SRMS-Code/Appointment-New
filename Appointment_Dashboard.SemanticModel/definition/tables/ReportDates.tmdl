@@ -1,0 +1,23 @@
+table ReportDates
+	lineageTag: a97acc49-bcad-4056-a984-c49c27d52f7d
+
+	column Date
+		formatString: General Date
+		lineageTag: 6f89bf66-1c3e-468c-a81c-46ac3931432c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 0d855677-eb37-4b77-b8a7-c1ccf7ad3c80
+			defaultHierarchy: LocalDateTable_e5bfcf75-8118-429a-95d8-7f70d8a3d3eb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ReportDates = calculated
+		mode: import
+		source = CALENDAR(min(FactConsolidatedAppts[appt_rcpt_ship_date]),max(FactConsolidatedAppts[appt_rcpt_ship_date]))
+
+	annotation PBI_Id = f25a7d7f587f4d29b7c5a9a2c461b9b5
+

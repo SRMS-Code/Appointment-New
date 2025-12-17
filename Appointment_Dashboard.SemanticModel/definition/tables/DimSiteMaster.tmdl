@@ -1,0 +1,146 @@
+table DimSiteMaster
+	lineageTag: de0b79b6-9615-4ab8-96e3-cb6e3f64a6a2
+
+	column source_system_code
+		dataType: string
+		lineageTag: cbaf9a86-3ab0-4b51-91ab-f68287255e20
+		summarizeBy: none
+		sourceColumn: source_system_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_id
+		dataType: string
+		lineageTag: cf81c0fe-33e7-4dc1-9c77-bf18e41081dc
+		summarizeBy: none
+		sourceColumn: facility_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_name
+		dataType: string
+		lineageTag: bfb725d4-d720-439b-97f5-1e337782f0bf
+		summarizeBy: none
+		sourceColumn: facility_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column address_line_1
+		dataType: string
+		lineageTag: 6d00eb22-dd59-4cf8-afb8-6030b4727a46
+		summarizeBy: none
+		sourceColumn: address_line_1
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 50746db5-8649-4595-9312-1824854fa157
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 3ce06274-be17-4a42-8620-cc688e7ab27f
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column postal_code
+		dataType: string
+		lineageTag: 20d00094-c82a-41ae-bf56-7d38af38e032
+		summarizeBy: none
+		sourceColumn: postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 38bfaed5-4e49-4df5-8a21-5db6c65def7c
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column wms_id
+		dataType: string
+		lineageTag: 06cdd0be-9e2e-4b1f-834d-8b416624adde
+		summarizeBy: none
+		sourceColumn: wms_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location = IF(DimSiteMaster[city]="Atlanta" || DimSiteMaster[city]="Fort Worth" || DimSiteMaster[city]="Rochelle" || DimSiteMaster[city]="Gloucester" || DimSiteMaster[city]="Massillion"||DimSiteMaster[city]="Russellville", DimSiteMaster[facility_name] & ", " & DimSiteMaster[city] & ", " & DimSiteMaster[state], DimSiteMaster[city] & ", " & DimSiteMaster[State] & " " & DimSiteMaster[Country])
+		lineageTag: f23d02f8-18bd-48a0-a822-d7c0766d5595
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column MapKey = DimSiteMaster[City] & " "  & DimSiteMaster[POSTAL_CODE] & " "  & DimSiteMaster[Country]
+		lineageTag: f0761202-6679-4bab-a0d4-c01d8f959c79
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column sitecenterkey
+		dataType: string
+		lineageTag: 2ced4635-9114-4764-870b-8ce40b6708f9
+		summarizeBy: none
+		sourceColumn: sitecenterkey
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_center
+		dataType: string
+		lineageTag: 9b180110-3a7e-4abb-8cfd-854639c1d8b7
+		summarizeBy: none
+		sourceColumn: site_center
+
+		annotation SummarizationSetBy = Automatic
+
+	column district
+		dataType: string
+		lineageTag: b6ec86b0-18e9-489b-9dc7-9ee7fd97c218
+		summarizeBy: none
+		sourceColumn: district
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 762dd222-01ca-428d-a543-1e749b288321
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_center_description
+		dataType: string
+		lineageTag: 43e79d9b-42c5-4fbe-91ec-6e36f4ce09e6
+		summarizeBy: none
+		sourceColumn: site_center_description
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Country Hierarchy'
+		lineageTag: 92280171-49e2-4f90-afa2-5bba9d134c0e
+
+		level Location
+			lineageTag: f8b95737-679a-48b9-bca3-7d44f2aa8acc
+			column: Location
+
+	partition DimSiteMaster = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(AmazonRedshift.Database(Server,DB), "select site_center,site_center_description,#(lf)UPPER(site_center)|| '_' ||UPPER(source_system_code)|| '_' || UPPER(facility_id) as SiteCenterKey,district, region,#(lf)source_system_code, #(lf)facility_id, #(lf)facility_name, #(lf)address_line_1, #(lf)city, #(lf)state, #(lf)postal_code, #(lf)country, #(lf)wms_id FROM amc_semantic_layer.vw_site_master#(lf)where source_facility_site_row_no =1 and site_center is not null", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

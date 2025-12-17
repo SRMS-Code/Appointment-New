@@ -1,0 +1,106 @@
+table 'Date Periods'
+	lineageTag: 9686668f-d18f-4049-bd4c-4d6315d8f149
+
+	column Date
+		formatString: General Date
+		lineageTag: eb31a979-965b-44ac-a84c-43a24e1854a6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: ReportDates[Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		lineageTag: a8a279e8-d7e6-453e-b477-f2bd0f37f651
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Type]
+		sortByColumn: Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sort
+		formatString: 0
+		lineageTag: 9de59ac4-3381-4221-b39c-e864b4e764d7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Date Periods' = calculated
+		mode: import
+		source =
+				
+				VAR _today = TODAY()
+				VAR _maxDate = CALCULATE(MAX('ReportDates'[Date]), ALL('ReportDates'))
+				VAR _anchorDate =
+				    CALCULATE(
+				        MAX('ReportDates'[Date]),
+				        FILTER(ALL('ReportDates'), 'ReportDates'[Date] <= _today)
+				    )
+				RETURN
+				UNION(
+				    ADDCOLUMNS (
+				    FILTER (
+				        'ReportDates',
+				        'ReportDates'[Date] <= _anchorDate &&
+				        'ReportDates'[Date] >= DATE ( YEAR ( _anchorDate ), MONTH ( _anchorDate ), 1 )
+				    ),
+				    "Type", "MTD",
+				    "Sort", 3
+				),
+				
+				    // ADDCOLUMNS(
+				    //     DATESMTD('ReportDates'[Date]),
+				    //     "Type", "MTD",
+				    //     "Sort", 3
+				    // ),
+				    ADDCOLUMNS(
+				        FILTER(
+				            DATESINPERIOD('ReportDates'[Date], _anchorDate, -3, MONTH),
+				            'ReportDates'[Date] <= _anchorDate
+				        ),
+				        "Type", "QTD",
+				        "Sort", 4
+				    ),
+				    ADDCOLUMNS (
+				    FILTER (
+				        'ReportDates',
+				        'ReportDates'[Date] <= TODAY() &&
+				        'ReportDates'[Date] >= DATE ( YEAR ( TODAY() ), 1, 1 )
+				    ),
+				    "Type", "YTD",
+				    "Sort", 5
+				),
+				    // ADDCOLUMNS(
+				    //     DATESYTD('ReportDates'[Date]),
+				    //     "Type", "YTD",
+				    //     "Sort", 5
+				    // ),
+				    ADDCOLUMNS(
+				        CALENDAR(MIN('ReportDates'[Date]), _maxDate), //  Full range including future
+				        "Type", "Custom",
+				        "Sort", 6
+				    ),
+				    ADDCOLUMNS(
+				        FILTER(
+				            'ReportDates',
+				            'ReportDates'[Date] <= _anchorDate &&
+				            'ReportDates'[Date] >= _anchorDate - WEEKDAY(_anchorDate, 1) + 1
+				        ),
+				        "Type", "WTD",
+				        "Sort", 2
+				    ),
+				    ADDCOLUMNS(
+				        FILTER(
+				            'ReportDates',
+				            'ReportDates'[Date] = _anchorDate
+				        ),
+				        "Type", "Today",
+				        "Sort", 1
+				    )
+				)
+
+	annotation PBI_Id = 3b4005e7ae964f539afe99e4c06f42e5
+

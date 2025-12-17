@@ -1,0 +1,73 @@
+table Appt_Status_param
+	lineageTag: 97f5e46d-76b9-4596-8f92-f66893121653
+
+	measure Rankmeasure =
+			
+			VAR Selectedmeasure=SELECTEDVALUE(Appt_Status_param[Appt_Status_param Fields])
+			Return
+			SWITCH(Selectedmeasure,
+			"Customer", RankX(ALLSELECTED(FactConsolidatedAppts[customer]), [Total Appts], 20 , DESC),
+			"Facility",  RankX(ALLSELECTED(FactConsolidatedAppts[facility_name]),[Total Appts], 20 , DESC),
+			"Carrier",  RankX(ALLSELECTED(FactConsolidatedAppts[carrier_name]), [Total Appts], 20 , DESC),
+			blank()
+			)
+		formatString: 0
+		lineageTag: 6c6f7170-03d2-49f4-9495-0a3bbdea3687
+
+	measure Rank =
+			
+			RANKX(
+			    ALLSELECTED(FactConsolidatedAppts),
+			    Appt_Status_param[Rankmeasure],
+			    ,
+			    DESC
+			)
+		formatString: 0
+		lineageTag: 803cf5be-1520-4e3d-a4de-9be2cec7fb44
+
+	column Appt_Status_param
+		lineageTag: ac5cac74-7c18-4fd5-a341-cb92f4d8be25
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Appt_Status_param Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Appt_Status_param Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Appt_Status_param Fields'
+		isHidden
+		lineageTag: fa29f44f-dc59-4a05-aa3f-7c870cda6c62
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Appt_Status_param Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Appt_Status_param Order'
+		isHidden
+		formatString: 0
+		lineageTag: 62c5fdae-8f80-42b2-a526-2678d8c9a0b8
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Appt_Status_param = calculated
+		mode: import
+		source =
+				{
+				    ("Carrier", NAMEOF('FactConsolidatedAppts'[Carrier]), 0),
+				    ("Customer", NAMEOF(DimCustomer[customer_name]), 1),
+				    ("Facility", NAMEOF(DimSiteMaster[facility_name]), 2)
+				}
+
+	annotation PBI_Id = 372467c7b82446be8c5747a5d2aea0e0
+

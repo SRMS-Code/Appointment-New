@@ -1,0 +1,48 @@
+table Parameter
+	lineageTag: 4d185c5f-693c-4056-a5f3-1a6839eb3930
+
+	column Parameter
+		lineageTag: 52c76033-2a33-4d2c-bc16-be235f6f9f3f
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: 20091eac-28d2-43e4-8d56-e17882a79347
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: f7331deb-2b02-4529-af25-5af621e9aaaf
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Parameter = calculated
+		mode: import
+		source =
+				{
+				    ("test Appt Count", NAMEOF('Appt status'[test Appt Count]), 0),
+				    ("Test Appt % of Bar", NAMEOF('Appt status'[Test Appt % of Bar]), 1)
+				}
+
+	annotation PBI_Id = c585f69f3656434db68a96cb6a95b6ad
+

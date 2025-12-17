@@ -1,0 +1,942 @@
+table 'Translation Measure'
+	lineageTag: 08b2eaf2-95e0-4e71-babd-eb562dbdf393
+
+	measure 'Selected Language' = IF(ISFILTERED('Language'[Description]), SELECTEDVALUE('Language'[LanguageCode]), "en-US")
+		lineageTag: bb310f02-9ef4-40f0-8ad4-82b79a5fac72
+
+	measure Custom = ```
+			
+			VAR _CurrentKey = "Custom"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 9101a74c-d07c-40ef-955b-b4ebcef00a61
+
+	measure 'Title-Turned on Time' = ```
+			
+			VAR _CurrentKey = "Turned on Time"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: ad92b179-c902-4c9d-8c7d-7b5e9e3c5d67
+
+	measure 'Title-NotTurned on Time' = ```
+			
+			VAR _CurrentKey = "Not Turned on Time"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: a4f6b3ac-95d3-4e7c-9895-d53af0681801
+
+	measure 'Title-Appointments by ArrivalStatus' = ```
+			
+			VAR _CurrentKey = "Appointments by Arrival Status"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: d9787f71-d664-4e02-b08d-439ecee227e0
+
+	measure Title-FacilityMap = ```
+			
+			VAR _CurrentKey = "Facility Map"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 9ddf71f0-986b-442b-bf67-e75351e812ac
+
+	measure 'Title-Appointment Arrival Status' = ```
+			
+			VAR _CurrentKey = "Appointment Arrival Status"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 27a07011-f132-4a2b-94ed-c7921a6dcc8f
+
+	measure Title-Planning = ```
+			
+			VAR _CurrentKey = "Planning"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: c9df35e2-2d51-4624-a7f3-cf8156789298
+
+	measure 'Title-Appointments Progress Details' = ```
+			
+			VAR _CurrentKey = "Appointments Progress Details"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 35a66661-d25c-4bc7-bdc9-1f12630b91e0
+
+	measure 'Title-Appointments by HourofDay' = ```
+			
+			VAR _CurrentKey = "Appointments by Hour of Day"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 7b1d3be7-9a7a-4630-ad71-6ae54e5c4e34
+
+	measure Title-Data = ```
+			
+			VAR _CurrentKey = "Data"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 0cd5fe0f-10bd-450d-930b-f680fc936d2d
+
+	measure Title-TotalTurnedontimedetails = ```
+			
+			VAR _CurrentKey = "Total Turned on time Details"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 27ea65b4-74a8-473c-b880-49cb97c2b9a0
+
+	measure Title-IBTurnedontimeDetails = ```
+			
+			VAR _CurrentKey = "Inbound Turned on time details"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 45db82ea-c1a0-4791-9909-79f0914f1f3a
+
+	measure Title-OBTurnedontimeDetails = ```
+			
+			VAR _CurrentKey = "Outbound Turned on time details"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 6eafeb3a-64ae-4109-a65c-31c3ea9f0841
+
+	measure Title-ToTalNotTurnedontimeDetails = ```
+			
+			VAR _CurrentKey = "Total Not Turned on time details"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: f1c66013-abaa-4cd0-93d6-9a1a6f701da9
+
+	measure Title-IBNotTurnedontimeDetails = ```
+			
+			VAR _CurrentKey = "Inbound Not Turned on Time Details"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 57b94e3c-6b47-4765-a0c3-9a6eae63d248
+
+	measure Title-OBNotTurnedontimedetails = ```
+			
+			VAR _CurrentKey = "Outbound Not Turned on Time Details"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 632ef585-0918-48fb-875f-e43b98f2b37b
+
+	measure Title-Appointmentarrivalstatusdata = ```
+			
+			VAR _CurrentKey = "Appointment arrival status Data"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 49f847cd-9a7d-4137-99ab-bbc81199c2d8
+
+	measure Title-Loadunloadstartdata = ```
+			
+			VAR _CurrentKey = "Load/Unload Started"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: d822a444-4b65-4a5c-b53f-3fd8e7d3b567
+
+	measure Title-Loadunloadenddata = ```
+			
+			VAR _CurrentKey = "Load/Unload Ended"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 18a4e024-acfb-4e52-aa3f-f4bb4a56f65c
+
+	measure Title-Planningdata = ```
+			
+			VAR _CurrentKey = "Planning Data"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 4448c23d-6dbe-4ee8-8a64-b1d7cdd96f28
+
+	measure Title-Total = ```
+			
+			VAR _CurrentKey = "Total"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 5f0bf65d-1f56-421a-a46e-c6ae26455c1c
+
+	measure 'Title-Inbound Appointments' = ```
+			
+			VAR _CurrentKey = "Inbound Appointments"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 7d1f0d83-23b3-4fb9-9e1a-d6b3cdd5e699
+
+	measure 'Title-Outbound Appointments' = ```
+			
+			VAR _CurrentKey = "Outbound Appointments"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 9ced3de8-3199-4557-96d5-954844cdf421
+
+	measure Title-TotalAppts = ```
+			
+			VAR _CurrentKey = "Total Appointments"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 82d2e3bd-8d93-4557-837d-6db422cc99eb
+
+	measure 'Filter-Appointment Date' = ```
+			
+			VAR _CurrentKey = "Appt Date"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: ad210f43-86f4-430c-af47-5f136f957589
+
+	measure Filter-Customer = ```
+			
+			VAR _CurrentKey = "Customer"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 2bb923b3-d54e-4533-bb55-f22f9f123915
+
+	measure Filter-Facility = ```
+			
+			VAR _CurrentKey = "Facility"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: c488f1bf-5154-4966-b877-0d11d5f4d76f
+
+	measure Filter-Turntimehours = ```
+			
+			VAR _CurrentKey = "Turn Time Hours"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 1f2eee91-ec05-43e6-a2c4-8e037d43df9c
+
+	measure Filter-Appttype = ```
+			
+			VAR _CurrentKey = "Appointment Type"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 136db223-a626-4481-9f5e-dae9e19afaf7
+
+	measure Filter-Live/Drop/Rail = ```
+			
+			VAR _CurrentKey = "Live/Drop/Rail"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: fb213ac6-ae8b-4aaa-856a-aaecaeddedca
+
+	measure 'Filter-Is Delayed' = ```
+			
+			VAR _CurrentKey = "Is Delayed"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 1c521335-144d-4155-8cfd-e429f0b179c8
+
+	measure 'Filter-Is Late' = ```
+			
+			VAR _CurrentKey = "Is Late"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 6e0187f3-bb8d-49d7-a563-d955a24423b2
+
+	measure Today = ```
+			
+			VAR _CurrentKey = "Today"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			
+			```
+		lineageTag: de48fe4b-d809-4594-916e-3420a364dd0c
+
+	measure 'Title-Receipt Summary' = ```
+			
+			VAR _CurrentKey = "Receipt Summary"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 0a4a8492-8ad3-4b7e-9995-e559946555cd
+
+	measure 'Title-Receipt Status' = ```
+			
+			VAR _CurrentKey = "Receipt Status"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 5c90b2a8-d5ec-4c02-9e74-0434dc6752dc
+
+	measure 'Title-Order Summary' = ```
+			
+			VAR _CurrentKey = "Order Summary"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 73c9e3fa-6f11-4a14-bd97-8d38d333bdaa
+
+	measure 'Title-Order Status' = ```
+			
+			VAR _CurrentKey = "Order Status"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 916fea6f-a9ff-4ce6-bdb8-555d42b29d1b
+
+	measure 'Title-Receipt Data' = ```
+			
+			VAR _CurrentKey = "Receipt Data"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 2cb49c42-dbd3-46ba-aa16-bdf4e8b95a2c
+
+	measure 'Title-Rescheduled Appointment' = ```
+			
+			VAR _CurrentKey = "Rescheduled Appointment"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: cd70eb52-fdf6-4922-a750-0d7c54f8e68f
+
+	measure 'Title-Original VS Rescheduled Appointment' = ```
+			
+			VAR _CurrentKey = "Original VS Rescheduled Appointment"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: c8071a93-9894-4b4e-a62a-3bdb51780aa2
+
+	measure 'Title-Appointment Reschedule' = ```
+			
+			VAR _CurrentKey = "Appointment Reschedule"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 878d12af-3279-411e-9145-d6e47b12c3be
+
+	measure 'Title-Total Reschedule' = ```
+			
+			VAR _CurrentKey = "Total Reschedule"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: c63c0fad-61de-426e-9f15-4773ec529077
+
+	measure 'Title-Customer Detail' = ```
+			
+			VAR _CurrentKey = "Customer Detail"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 5690dfa7-ab05-47dc-a420-ca18a76d7229
+
+	measure 'Title-Reschedule Data' = ```
+			
+			VAR _CurrentKey = "Reschedule Data"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: b8ecb144-3cf2-4b6b-819b-4d8067221900
+
+	measure 'Title-Total Turned on time Details' = ```
+			
+			VAR _CurrentKey = "Total Turned on time Details"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: adf878b2-d69a-4349-b4f4-0e75cc4969c8
+
+	measure 'Title-Turn Time Hours:' = ```
+			
+			VAR _CurrentKey = "Turn Time Hours:"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: e597341e-7e67-422a-9897-0cf93f068929
+
+	measure 'Title-Turned on Time Trend - Includes Late/Delayed' = ```
+			
+			VAR _CurrentKey = "Turned on Time Trend - Includes Late/Delayed"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: fb3226b3-3fe3-4391-96c8-15f51efec081
+
+	measure 'Title-Inbound Turned On Time Details' = ```
+			
+			VAR _CurrentKey = "Inbound Turned On Time Details"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 66e68220-51eb-41b3-b970-1a211915e5bd
+
+	measure 'Title-Outbound Turned on Time Details' = ```
+			
+			VAR _CurrentKey = "Outbound Turned on Time Details"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 4f58fb6e-67c9-437b-9451-5b7a39d6d78f
+
+	measure 'Title-Total Not Turned on Time Details' = ```
+			
+			VAR _CurrentKey = "Total Not Turned on Time Details"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 07966aca-3290-4ae4-afe6-027bf6916497
+
+	measure 'Title-Not Turned on Time Trend - Excludes Late/Delayed' = ```
+			
+			VAR _CurrentKey = "Not Turned on Time Trend - Excludes Late/Delayed"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 9eba5520-9bc4-4441-a3b7-ebdc0f64cc27
+
+	measure 'Title-Inbound Not Turned on Time Details' = ```
+			
+			VAR _CurrentKey = "Inbound Not Turned on Time Details"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 179d802d-a46b-42ef-a08d-bddcf42470ba
+
+	measure 'Title-Outbound Not Turned on Time Details' = ```
+			
+			VAR _CurrentKey = "Outbound Not Turned on Time Details"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: b38862bb-d9ed-425a-b2d1-8741963cec80
+
+	measure 'Title-Appointment Arrival Status Data' = ```
+			
+			VAR _CurrentKey = "Appointment Arrival Status Data"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 682ccb02-1a2d-4c64-9e3b-28010e837825
+
+	measure 'Title-Appointments on Site' = ```
+			
+			VAR _CurrentKey = "Appointments on Site"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: f636318b-34dc-43da-98ee-d15350ea3e63
+
+	measure 'Title-Load/Unload Started' = ```
+			
+			VAR _CurrentKey = "Load/Unload Started"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 7ca2c1a9-ffed-4bd5-844e-f0c0f40aecc7
+
+	measure 'Title-Load/Unload Ended' = ```
+			
+			VAR _CurrentKey = "Load/Unload Ended"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 75b31b24-dc6b-408a-80b7-71d8b2717c81
+
+	measure Title-Dispatched = ```
+			
+			VAR _CurrentKey = "Dispatched"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 53805333-bf12-46cb-85bd-dc650c7ed777
+
+	measure 'Title-Planning Data' = ```
+			
+			VAR _CurrentKey = "Planning Data"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 4f7b638e-6d7b-41eb-8dc3-0afde0a1f8ef
+
+	measure 'Filter-Site Center' = ```
+			
+			VAR _CurrentKey = "Site Center"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: fdb1fb7d-cb55-402c-8bcd-135d4383f287
+
+	measure 'Title-Dispatch Progress' = ```
+			
+			VAR _CurrentKey = "Dispatch Progress"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 0778a551-86b9-49c4-a9c4-b89f6871218d
+
+	measure Filter-District = ```
+			
+			VAR _CurrentKey = "District"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: ef76de14-dfa5-4f25-ac29-ec15901f3f8d
+
+	measure 'Title-Total Receipts' = ```
+			
+			VAR _CurrentKey = "Total Receipts"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: bc0f47ca-3a53-4c9d-a0ba-ffa96b58cf70
+
+	measure 'Title-Past Due Receipts' = ```
+			
+			VAR _CurrentKey = "Past Due Receipts "
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 923fa62b-a5e1-491c-ad01-d48107b0747d
+
+	measure 'Title-Future Receipts' = ```
+			
+			VAR _CurrentKey = "Future Receipts "
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 9362ef07-4d84-4779-af4b-cc4c127c7ef0
+
+	measure 'Title-Total Orders' = ```
+			
+			VAR _CurrentKey = "Total Orders"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: acfdc65a-de53-42a4-bd82-9bda87784e2a
+
+	measure 'Title-Past Due Orders' = ```
+			
+			VAR _CurrentKey = "Past Due Orders "
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 4638d001-1e19-4e11-9bd1-f67a9ff8699d
+
+	measure 'Title-Future Orders - Not Appointed' = ```
+			
+			VAR _CurrentKey = "Future Orders-Not Appointed"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 293d828b-f674-46c0-b1c9-8b1a1ff5e6a0
+
+	measure Filter-Region = ```
+			
+			VAR _CurrentKey = "Region"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: b352bb94-94bb-4cf5-b47c-8a7232ed05d8
+
+	measure 'Title-Arrival Status Data' = ```
+			
+			VAR _CurrentKey = "Arrival Status Data"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 5cc39977-2752-47a3-99bc-c518fe329bf7
+
+	measure Title-Carrier = ```
+			
+			VAR _CurrentKey = "Carrier"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 63636c2d-7df8-4fdc-934c-423779878240
+
+	measure 'Title-Site Center&Facility' = ```
+			
+			VAR _CurrentKey = "Site Center & Facility"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: be50f60d-307f-42ec-b17c-9189cea28938
+
+	measure Title-Prior = ```
+			
+			VAR _CurrentKey = "Prior"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 60974527-2bad-4ef3-8b95-56ae7cb9071e
+
+	measure Filter-Region&District = ```
+			
+			VAR _CurrentKey = "Region & District"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 7886caf9-ac87-463e-9b9d-634e4ee77eec
+
+	measure 'Title-Appointment Summary' = ```
+			
+			VAR _CurrentKey = "Appointment Summary"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 280e02fb-2079-4d52-9922-738d5be0a2f4
+
+	measure 'Title-Appointment Turned Time' = ```
+			
+			VAR _CurrentKey = "Appointment Turned Time"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 353fd4be-cf67-45c3-9aab-502fac6c7119
+
+	measure 'Title-IB Turned on Time' = ```
+			
+			VAR _CurrentKey = "IB Turned on Time"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 0509b4c9-5f5f-4f0e-ad05-dc2320dedcd2
+
+	measure 'Title-IB Not Turned on Time' = ```
+			
+			VAR _CurrentKey = "IB Not Turned on Time"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 5523f51e-cda4-4a72-be2d-2511014e924c
+
+	measure 'Title-OB Not Turned on Time' = ```
+			
+			VAR _CurrentKey = "OB Not Turned on Time"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 378199a1-aa28-473f-91f4-58491209fb1c
+
+	measure 'Title-OB Turned on Time' = ```
+			
+			VAR _CurrentKey = "OB Turned on Time"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 3ad315ba-b6b0-42ba-9cb3-7c5267e471d9
+
+	measure 'Title-Appointment Utilization' = ```
+			
+			VAR _CurrentKey = "Appointment Utilization"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 5798d675-ac24-4d9b-a3c3-2c7f4805c933
+
+	measure 'Title-On Time Appointments' = ```
+			
+			VAR _CurrentKey = "On Time Appointments"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 56a17d78-f8d7-481f-9c6c-560f4fe576ff
+
+	measure 'Title-Late Appointments' = ```
+			
+			VAR _CurrentKey = "Late Appointments"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 930758bf-45b0-49f8-ae09-b6398cc83be6
+
+	measure 'Title-No Show Appointments' = ```
+			
+			VAR _CurrentKey = "No Show Appointments"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 6fdf4a18-6331-407a-a27b-e4f98095b08f
+
+	measure 'Title-Rescheduled in WMS' = ```
+			
+			VAR _CurrentKey = "Rescheduled in WMS"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: eff64f61-f466-43f0-8a53-553efa63f668
+
+	measure 'Title-Rescheduled in OpenDock' = ```
+			
+			VAR _CurrentKey = "Rescheduled in OpenDock"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 89832799-8ac1-44e2-aa03-22e78d851c6f
+
+	measure 'Title-Original Appointments' = ```
+			
+			VAR _CurrentKey = "Original Appointments"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: d25f2521-d360-422f-9209-1b254bdb3f0c
+
+	measure 'Title-Reschedule Summary' = ```
+			
+			VAR _CurrentKey = "Reschedule Summary"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 4598342c-1ed3-4a48-8307-398963d84401
+
+	measure 'Title-Rescheduled in WMS Vs OpenDock' = ```
+			
+			VAR _CurrentKey = "Rescheduled in WMS Vs OpenDock"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 69763368-5c03-4529-8627-773f9cc238a5
+
+	measure 'Title-Past Due- Not Appointed' = ```
+			
+			VAR _CurrentKey = "Past Due- Not Appointed"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 9db78036-4b57-42ab-8f2f-ca6d8f0d09d9
+
+	measure 'Title-Past Due-Appointed' = ```
+			
+			VAR _CurrentKey = "Past Due- Appointed"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 49f3dc10-9d3d-4c82-baff-eeab40f495e5
+
+	measure 'Title-Future Receipts without Appts' = ```
+			
+			VAR _CurrentKey = "Future Receipts without Appts"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 002c21e6-5fbe-467c-a8c2-6564e94ece45
+
+	measure 'Title-Appts without Future Receipts' = ```
+			
+			VAR _CurrentKey = "Appts without Future Receipts"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 644ffec7-af5f-49d8-aed6-343ed2411522
+
+	measure 'Title-Total Receipts by status' = ```
+			
+			VAR _CurrentKey = "Total Receipts by status"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 82e35f8a-d40a-4384-9a13-8b484ebe4e8e
+
+	measure 'Title-Total Orders by status' = ```
+			
+			VAR _CurrentKey = "Total Orders by status"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 83edd38d-db64-4b2d-9795-de885c1330c3
+
+	measure 'Title-Orders Data' = ```
+			
+			VAR _CurrentKey = "Orders Data"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: a3feeae1-e8bc-4e97-bf9c-54739903674f
+
+	measure Title-Country = ```
+			
+			VAR _CurrentKey = "Country"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 40bbed9f-2aed-476a-86f6-f743ea3e0f5a
+
+	measure 'Title-Turned on Time Summary' = ```
+			
+			VAR _CurrentKey = "Turned on Time Summary"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: ea3037cc-dbf4-43e1-98e8-d7ddf0999a13
+
+	measure 'Title-Not Turned on Time Summary' = ```
+			
+			VAR _CurrentKey = "Not Turned on Time Summary"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 37835498-95f3-4252-90db-fa6ce8929354
+
+	measure 'Title-Appointment Utilization Data' = ```
+			
+			VAR _CurrentKey = "Appointment Utilization Data"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 62654490-138e-4ded-ab08-581461696b25
+
+	measure 'Title-Appointment by Customer' = ```
+			
+			VAR _CurrentKey = "Appointments by Customer"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 89d01ab7-478b-449f-b2d4-ef9a44e0065d
+
+	measure 'Title-OLAS Booking Type' = ```
+			
+			VAR _CurrentKey = "OLAS Booking Type"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue = LOOKUPVALUE('TranslationDetails'[Translation Value], 'TranslationDetails'[Translation Code], _CurrentKey, 'TranslationDetails'[Language Code], preferrredLanguage) 
+			RETURN _translatedvalue
+			```
+		lineageTag: 0cbb765f-7678-4d2f-a951-5d1d93b123a3
+
+	column Column
+		formatString: 0
+		lineageTag: 4eb47b93-4e68-4033-9d14-2b05c0309354
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Translation Measure' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = c7f76a6668bf4373b8898c40dc9fd255
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

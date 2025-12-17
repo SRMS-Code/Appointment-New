@@ -1,0 +1,69 @@
+table MetricSelector
+	lineageTag: 16918f15-ad1d-4d7c-afdf-e1856d3a715d
+
+	measure SelectedMetric_Late = ```
+			
+			SWITCH(
+			    SELECTEDVALUE(MetricSelector[Metric]),
+			    "Count", 
+			        [Late Appts],
+			    "Percentage", 
+			        FORMAT(divide([No Show Appts],([On Time Appts]+[Late Appts]+[Late Appts])),"0%")
+			        
+			)
+			```
+		lineageTag: 9053abf1-566e-49e4-a303-0b519ae5d120
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SelectedMetric_Noshow = ```
+			
+			SWITCH(
+			    SELECTEDVALUE(MetricSelector[Metric]),
+			    "Count", 
+			        [No Show Appts],
+			    "Percentage", 
+			        FORMAT(divide([No Show Appts],([On Time Appts]+[Late Appts]+[No Show Appts])),"0%")
+			        
+			)
+			```
+		lineageTag: 495de9c5-f2ae-4649-b70f-527b09fba110
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SelectedMetric_Ontime = ```
+			
+			SWITCH(
+			    SELECTEDVALUE(MetricSelector[Metric]),
+			    "Count", 
+			        [On Time Appts],
+			    "Percentage", 
+			        Format(DIVIDE([On Time Appts],([On Time Appts]+[Late Appts]+[No Show Appts])),"0%")
+			        
+			)
+			```
+		lineageTag: df74ab10-0136-4a97-8df4-87070fc36883
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Metric
+		lineageTag: a536e5ce-927a-4a7d-85cb-506b061dc3dd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metric]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MetricSelector = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Metric", STRING,
+				    {
+				        {"Count"},
+				        {"Percentage"}
+				    }
+				)
+
+	annotation PBI_Id = c94311d4fdac417ab3ba2637268ccc47
+

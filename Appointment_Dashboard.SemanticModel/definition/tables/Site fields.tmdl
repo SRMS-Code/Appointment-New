@@ -1,0 +1,50 @@
+table 'Site fields'
+	lineageTag: 0ddd365b-9745-4142-a872-4379f3b8ec4e
+
+	column 'Site fields'
+		lineageTag: 44405cff-6ba4-4f05-bb5f-dc6608bfa173
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Site fields Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Site fields Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site fields Fields'
+		isHidden
+		lineageTag: dab127f3-de8b-4261-ab20-fee8884d4ef2
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Site fields Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Site fields Order'
+		isHidden
+		formatString: 0
+		lineageTag: c7827340-b1e9-4a1c-b365-4acd3a6057e6
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Site fields' = calculated
+		mode: import
+		source =
+				{
+				    ("Region", NAMEOF('DimSiteMaster'[region]), 0),
+				    ("District", NAMEOF('DimSiteMaster'[district]), 1),
+				    ("Facility", NAMEOF('DimSiteMaster'[facility_name]), 2),
+				    ("Customer", NAMEOF('DimCustomer'[customer_name]), 3)
+				}
+
+	annotation PBI_Id = b39d65c4a73b4dbaa1db10276484c90f
+

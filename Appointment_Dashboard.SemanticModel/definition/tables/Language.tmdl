@@ -1,0 +1,38 @@
+table Language
+	lineageTag: 122896c9-2ade-4908-846e-8b7cfe7b2768
+
+	column LanguageCode
+		dataType: string
+		lineageTag: 24690ebf-9366-47db-81f0-0770b6a96b53
+		summarizeBy: none
+		sourceColumn: LanguageCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 1b013185-023d-4f22-94f3-d3e8d15cd892
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Language = m
+		mode: import
+		source =
+				let
+				    Source = AmazonRedshift.Database(Server,DB),
+				    amc_semantic_layer = Source{[Name="amc_semantic_layer"]}[Data],
+				    language = amc_semantic_layer{[Name="language"]}[Data],
+				    #"Filtered Rows1" = Table.SelectRows(language, each ([isactive] = 1)),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows1",{"id", "isactive"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"code", "LanguageCode"}, {"description", "Description"}}),
+				    #"Lowercased Text" = Table.TransformColumns(#"Renamed Columns",{{"LanguageCode", Text.Lower, type text}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Lowercased Text","_","-",Replacer.ReplaceText,{"LanguageCode"})
+				in
+				    #"Replaced Value"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

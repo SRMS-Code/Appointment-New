@@ -1,0 +1,50 @@
+table Region
+	lineageTag: 92ff25c1-b2e3-476e-8a7e-c45beaf02493
+
+	column 'Language Id'
+		dataType: string
+		lineageTag: 5f661364-8067-48a3-91ba-778641a171ba
+		summarizeBy: none
+		sourceColumn: Language Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Language Code'
+		dataType: string
+		lineageTag: b7e56967-411b-49d5-aa34-b38ff3810ee1
+		summarizeBy: none
+		sourceColumn: Language Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: f318dddf-b8b2-4cae-9f0b-779f82d38948
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Regions
+		dataType: string
+		lineageTag: f80eb131-bf14-4c68-8bec-a8bbcf080557
+		summarizeBy: none
+		sourceColumn: Regions
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Region = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(AmazonRedshift.Database(Server,DB), "Select * from amc_semantic_layer.translation_regions", null, [EnableFolding=true]),
+				    #"Unpivoted Other Columns" = Table.UnpivotOtherColumns(Source, {"language id", "translationcode"}, "Attribute", "Value"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Other Columns",{{"Value", "Regions"}, {"Attribute", "Language Code"}, {"translationcode", "Region"}, {"language id", "Language Id"}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns",{"Language Id", "Language Code", "Region", "Regions"})
+				in
+				    #"Reordered Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

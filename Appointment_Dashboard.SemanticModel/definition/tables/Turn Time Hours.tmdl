@@ -1,0 +1,22 @@
+table 'Turn Time Hours'
+	lineageTag: 5b67d93c-b6f9-49cd-8e04-dde9bb0d6939
+
+	measure 'Turn Time Hours Value' = SELECTEDVALUE('Turn Time Hours'[Value], 2)
+		formatString: 0
+		lineageTag: 656ed4eb-e718-4f9c-9208-55f554ba238c
+
+	column Value
+		formatString: 0
+		lineageTag: 73f5060b-4230-4535-8b18-96c1118a2252
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Turn Time Hours' = calculated
+		mode: import
+		source = GENERATESERIES(3, 5, 1)
+
+	annotation PBI_Id = 97f15eb95eac4461be589715d3cb0f73
+

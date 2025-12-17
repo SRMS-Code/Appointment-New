@@ -1,0 +1,7 @@
+role Customer
+	modelPermission: read
+
+	tablePermission UserInfo_RBAC = [User_Id] = username()
+
+	annotation PBI_Id = 6e4ce35e3bf744728ae512129c4e4132
+

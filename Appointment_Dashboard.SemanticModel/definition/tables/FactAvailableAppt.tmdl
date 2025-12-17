@@ -1,0 +1,194 @@
+table FactAvailableAppt
+	lineageTag: 89a26a51-96ae-4a67-b5e7-ef14a6be1a1c
+
+	measure 'Inbound Allocated' = ```
+			CALCULATE(SUM(FactAvailableAppt[Allocated]),DimApptType[ApptType]="Inbound") 
+			```
+		formatString: 0
+		lineageTag: c1ab37ce-0a9e-46d1-b302-0a5e224600d5
+
+	measure 'Outbound Allocated' = ```
+			CALCULATE(SUM(FactAvailableAppt[Allocated]),DimApptType[ApptType]="Outbound") 
+			```
+		formatString: 0
+		lineageTag: 0cf5dba1-b204-4e1b-9a8b-14dc7de4ae7f
+
+	measure '% Inbound Utilized' = DIVIDE([Total Inbound Appts],[Inbound Allocated])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 31e02930-1924-4f8c-94e4-be5bad445677
+
+	measure '% Outbound Utilized' = DIVIDE([Total Outbound Appts],[Outbound Allocated])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f838188e-c8c5-4d81-ad15-826bbfe22496
+
+	measure '% Utilized' = DIVIDE([Total Appts],SUM(FactAvailableAppt[Allocated]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4ae335fd-4f51-4388-844a-87696ebf6e1d
+
+	measure 'Inbound Utilized Color' =
+			
+			SWITCH(TRUE(),
+			[% Inbound Utilized]<=0.5,"#db0061",
+			[% Inbound Utilized]<=0.8,"#fce500",
+			[% Inbound Utilized]<=1,"#7CC400",
+			[% Inbound Utilized]>1,"#eb895f")
+		lineageTag: 498002b6-710f-4d2a-ba4b-45313e772129
+
+	measure 'Outbound Utilized Color' =
+			
+			SWITCH(TRUE(),
+			[% Outbound Utilized]<=0.5,"#db0061",
+			[% Outbound Utilized]<=0.8,"#fce500",
+			[% Outbound Utilized]<=1,"#7CC400",
+			[% Outbound Utilized]>1,"#eb895f")
+		lineageTag: 4f80e8a0-8a68-4a91-a351-da66c6d07a9c
+
+	measure 'Utilized Color' =
+			
+			SWITCH(TRUE(),
+			[% Utilized]<=0.5,"#DB0661",
+			[% Utilized]<=0.8,"#FCE500",
+			[% Utilized]<=1,"#7CC400",
+			[% Utilized]>1,"#eb895f")
+		lineageTag: b3108f6e-a7ba-42a1-8253-995add0ebbc4
+
+	column source_system_code
+		dataType: string
+		lineageTag: 0d2acc22-1efb-413a-82a1-c13f96698e93
+		summarizeBy: none
+		sourceColumn: source_system_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_id
+		dataType: string
+		lineageTag: dbb0dafe-2099-4044-a8cc-8163c28f07ee
+		summarizeBy: none
+		sourceColumn: facility_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility
+		dataType: string
+		lineageTag: 702f04cf-6a3c-4a62-b2ea-5a0a3fe4e075
+		summarizeBy: none
+		sourceColumn: facility
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 2567c316-5356-4c16-991e-a2a3e8a83707
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_center
+		dataType: string
+		lineageTag: ec7cc9cc-7272-4e81-b5a7-5c61b335028f
+		summarizeBy: none
+		sourceColumn: site_center
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_code
+		dataType: string
+		lineageTag: 3c4d0073-caee-454f-8359-4d34727dd491
+		summarizeBy: none
+		sourceColumn: vehicle_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column sitecenter_key
+		dataType: string
+		lineageTag: 6d2cf06d-54bc-4cc2-b47e-1576eae658e5
+		summarizeBy: none
+		sourceColumn: sitecenter_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column filter_key
+		dataType: string
+		lineageTag: 83f4fe0c-21b4-4bb7-9f67-c91c57db6561
+		summarizeBy: none
+		sourceColumn: filter_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column report_date
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		lineageTag: cb861493-f8ef-4331-888e-adfeec9e9f4b
+		summarizeBy: none
+		sourceColumn: report_date
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column start_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 95f14934-6a19-4a36-a8b5-d45b1ad6e695
+		summarizeBy: none
+		sourceColumn: start_date
+
+		variation Variation
+			isDefault
+			relationship: 7b39417c-d8a0-48e9-9b9a-07bf7f0ecc49
+			defaultHierarchy: LocalDateTable_a48e57ba-a9fe-4f1a-89a9-d8b8a9d802f4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 55d25a53-7126-4b95-a8eb-5f72fe73da6c
+		summarizeBy: none
+		sourceColumn: end_date
+
+		variation Variation
+			isDefault
+			relationship: 1e572e75-4aa6-4056-a051-d70312756bc5
+			defaultHierarchy: LocalDateTable_066266c4-4c29-48d2-b9ec-c2472a67e625.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 36d7e65b-9d1f-4141-aaaf-d60c6f956d78
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Allocated
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b4428a9-b912-4619-8532-74b6037983e3
+		summarizeBy: sum
+		sourceColumn: Allocated
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactAvailableAppt = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(AmazonRedshift.Database(Server,DB), "select * from amc_semantic_layer.vw_pbi_utilization
+				 ", null, [EnableFolding=true]),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"value", "Allocated"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"Allocated", Int64.Type}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Changed Type",{{"vehicle_code", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

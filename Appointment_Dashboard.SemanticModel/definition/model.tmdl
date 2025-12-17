@@ -1,0 +1,83 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["FactConsolidatedAppts","Language","Last Updated","DimSiteMaster","MapFilterKey","DimCustomer","FactReceipt","FactOrder","Dim_Partner","TranslationDetails","Server","DB","KPI","UserInfo_RBAC","FactAvailableAppt","Limit","Region","Period"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_fd200a2a-384e-48b7-b95b-d11a3ea2561a
+ref table 'Turn Time Hours'
+ref table FactConsolidatedAppts
+ref table LocalDateTable_e8d8397d-e87d-41a8-9464-ae9200848162
+ref table LocalDateTable_b4ecd4fd-83c0-4061-94cb-eb49ecf856d3
+ref table LocalDateTable_185f5063-b6e9-4346-bbc3-ef7b5a7013f9
+ref table LocalDateTable_7b407762-a481-4969-9cfc-ed8b9a5065e6
+ref table LocalDateTable_012e069b-8a31-4f8d-a024-7d7f58819756
+ref table 'Appt status'
+ref table Appt_Status_param
+ref table LocalDateTable_5894cf9f-7b88-46e8-97cd-c57df6fc6163
+ref table 'Comparison Calculations'
+ref table DimTimeCalendar
+ref table LocalDateTable_dbdfd491-23dc-4955-9096-0826e1290dec
+ref table LocalDateTable_3d4aa4dd-bbd0-4431-8b78-65758c80f662
+ref table Language
+ref table 'Last Updated'
+ref table LocalDateTable_b86f8913-d406-4f4e-8eef-4b3a36a6c6e9
+ref table DimSiteMaster
+ref table MapFilterKey
+ref table DimCustomer
+ref table 'Translation Measure'
+ref table FactReceipt
+ref table LocalDateTable_a7e8a148-c006-4d87-98ae-c793b8162af9
+ref table FactOrder
+ref table LocalDateTable_650c3ebf-365d-42fb-9e50-fe334b4359fd
+ref table LocalDateTable_4b353e39-5dbb-45f9-a35f-1376b7275b28
+ref table LocalDateTable_4303f394-920d-4b60-ad1c-b7dc4542402d
+ref table LocalDateTable_031e0272-f686-4641-a4c4-a0d43565bcea
+ref table LocalDateTable_c21ce4cc-2824-4ff7-a11f-242951f3423b
+ref table LocalDateTable_34135c47-6019-4e95-8871-38e0ba84916f
+ref table LocalDateTable_5b4889dd-9b41-4312-b945-59fa613888e2
+ref table LocalDateTable_fee5550f-106f-4fff-8cc6-933447d2533f
+ref table LocalDateTable_5baa2c57-492a-4f29-a6ec-c009b7a51df8
+ref table LocalDateTable_21bf719d-f943-426c-9b24-736140a72fbf
+ref table LocalDateTable_5ec9bb76-9942-4124-a03d-73f16c743ab9
+ref table LocalDateTable_01807967-cf30-4c99-a195-e01234ae9b11
+ref table LocalDateTable_6d5d7598-a7d8-4c9e-9938-34d6f67d9e8f
+ref table LocalDateTable_f83bd0fc-5cd0-4eb9-b1c0-0fb897b0bd47
+ref table RegionMap
+ref table Dim_Partner
+ref table TranslationDetails
+ref table ReportDates
+ref table 'Date Periods'
+ref table DimDateCal
+ref table LocalDateTable_e5bfcf75-8118-429a-95d8-7f70d8a3d3eb
+ref table MetricSelector
+ref table LocalDateTable_f8719883-6589-439b-815a-03a47eed139f
+ref table KPI
+ref table LocalDateTable_85438a3c-9e97-4403-ba2e-b5ee3e308d83
+ref table 'Period Parameter'
+ref table 'KPI Parameter'
+ref table 'Site fields'
+ref table 'Trend Parameter'
+ref table 'ReceiptOrder Status'
+ref table Parameter
+ref table UserInfo_RBAC
+ref table DimApptType
+ref table FactAvailableAppt
+ref table LocalDateTable_a48e57ba-a9fe-4f1a-89a9-d8b8a9d802f4
+ref table LocalDateTable_066266c4-4c29-48d2-b9ec-c2472a67e625
+ref table Region
+ref table Period
+
+ref role AMC
+ref role Customer
+
+ref cultureInfo en-US
+

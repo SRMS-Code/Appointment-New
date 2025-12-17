@@ -1,0 +1,58 @@
+table 'Period Parameter'
+	lineageTag: 4aa2b45d-fd27-42f2-9d56-0c0fae06f420
+
+	column 'Period Paramter'
+		lineageTag: 5cce0eaa-9860-4f6f-8c0a-d3325a65cc79
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: b46ca96e-728d-428d-9c55-58bfde45f01f
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 99fbb578-60e3-4406-b7a5-29a7dd72b669
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		lineageTag: 8d9c8ab0-1d04-4904-b08e-781ea8075e57
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Period Parameter' = calculated
+		mode: import
+		source =
+				{
+				    ("Date", NAMEOF('DimDateCal'[Day]), 0,"Day"),
+				    ("Week", NAMEOF('DimDateCal'[Format Week]), 1,"Week"),
+				    ("Month", NAMEOF('DimDateCal'[Month Year]), 2,"Month"),
+				    ("Quarter", NAMEOF('DimDateCal'[Quarter]), 3,"Quarter")
+				}
+
+	annotation PBI_Id = 4ce2af5acfa041cd96682fe7800e7607
+

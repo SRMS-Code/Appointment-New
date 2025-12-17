@@ -1,0 +1,168 @@
+table DimDateCal
+	lineageTag: e8888ccb-4caa-40c8-964f-1607208554af
+
+	column APPT_DATE
+		formatString: mm/dd/yyyy
+		lineageTag: 68ee0d2b-730e-4a74-9388-2da880cecf46
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 34873cfb-050c-4945-b450-72798545c9aa
+			defaultHierarchy: LocalDateTable_85438a3c-9e97-4403-ba2e-b5ee3e308d83.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Year
+		formatString: 0
+		lineageTag: 2c388977-3f5e-48ba-859a-abbe7c5042a8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: d3ed4b6e-1d60-4a31-931c-5dc63ff72d17
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: e471865f-8a08-46b9-a34c-1e9582d37fa7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		lineageTag: 07a7a862-3896-4ebb-80b8-85e9af51bb3c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday Number'
+		formatString: 0
+		lineageTag: fa171885-31f7-4b36-b07d-b64ab4ac862c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Weekday Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		lineageTag: 48415402-ae90-4e52-b3b4-72d1e9902eab
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+		sortByColumn: QtrSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year'
+		lineageTag: a0367639-34e3-47fe-b2cb-a961c1c152a5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Year]
+		sortByColumn: MonthYearSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter Number'
+		lineageTag: aadc5575-00f4-42cb-8502-a4696aaed853
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYearSort
+		formatString: 0
+		lineageTag: abf5cea1-3e82-4382-b18a-51b2e0f1b204
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MonthYearSort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week of Year'
+		formatString: 0
+		lineageTag: a17992cb-6a10-4180-aa12-d7f783ad8ad2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Week of Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Format Week' = "Wk "& WEEKNUM(DimDateCal[APPT_DATE])&" ("& RIGHT( FORMAT( [APPT_DATE], "YYYY" ),4)&")"
+		lineageTag: c7767c4b-c2c4-4453-88e6-2af6def6f38b
+		summarizeBy: none
+		sortByColumn: WeekSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekSort = (DimDateCal[Year]*100)+DimDateCal[Week of Year]
+		dataType: int64
+		formatString: 0
+		lineageTag: c3abe0cb-0391-4fe6-b766-930d52d179a0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column QtrSort = (DimDateCal[Year]*100)+DimDateCal[Quarter Number]
+		lineageTag: f061e1e7-0d7a-46d8-9e44-19b245adb92c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Day = FORMAT(DimDateCal[APPT_DATE],"MM-DD-YY")
+		lineageTag: d35b4b72-a5f9-49f3-9b4c-e25d6d142a91
+		summarizeBy: none
+		sortByColumn: APPT_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDateCal = calculated
+		mode: import
+		source = ```
+				
+				VAR FOrderMin = MINX( FactOrder, FactOrder[appt_rcpt_ship_date] )
+				VAR FReceiptMin = MINX( FactReceipt, FactReceipt[appt_rcpt_ship_date] )
+				VAR FOrderMax = MAXX( FactOrder, FactOrder[appt_rcpt_ship_date] )
+				VAR FReceiptMax = MAXX( FactReceipt, FactReceipt[appt_rcpt_ship_date] )
+				VAR FApptMin = MINX( FactConsolidatedAppts, FactConsolidatedAppts[appt_rcpt_ship_date] )
+				VAR FApptMax = MAXX( FactConsolidatedAppts, FactConsolidatedAppts[appt_rcpt_ship_date] )
+				
+				VAR FinalMinDate = MINX( { FOrderMin, FReceiptMin, FApptMin }, [Value] )
+				VAR FinalMaxDate = MAXX( { FOrderMax, FReceiptMax, FApptMax }, [Value] )
+				RETURN 
+				    ADDCOLUMNS(
+				        CALENDAR( FinalMinDate, FinalMaxDate ),
+				        "Year", YEAR( [Date] ),
+				        "Month", FORMAT( [Date], "MMMM" ),
+				        "Month Number", MONTH( [Date] ),
+				        "Weekday", FORMAT( [Date], "dddd" ),
+				        "Weekday Number", WEEKDAY( [Date], 2 ), -- Ensuring Monday = 1
+				        "Quarter", "Q" & FORMAT( [Date], "Q -" )&RIGHT( FORMAT( [Date], "YYYY" ),2),
+				        "Month Year", UPPER( LEFT( FORMAT( [Date], "MMM" ), 3 ) ) & " " & RIGHT( FORMAT( [Date], "YYYY" ), 2 ),
+				        "Quarter Number", FORMAT( [Date], "Q" ),
+				        "MonthYearSort", YEAR( [Date] ) * 100 + MONTH( [Date] ),
+				        "Week of Year", WEEKNUM( [Date] )
+				    )
+				```
+
+	annotation PBI_Id = 796a5fa3a8d546eaae9cedffbf6d2e2a
+

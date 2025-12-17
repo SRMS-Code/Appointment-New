@@ -1,0 +1,42 @@
+table TranslationDetails
+	lineageTag: cc67ce88-5af8-4ee0-8210-f45bde201c07
+
+	column 'Translation Code'
+		dataType: string
+		lineageTag: e662ec55-5f7e-4e1c-9d7f-f307355f03d4
+		summarizeBy: none
+		sourceColumn: Translation Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Language Code'
+		dataType: string
+		lineageTag: 5d623d93-d449-4004-b644-3228f0d87450
+		summarizeBy: none
+		sourceColumn: Language Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Translation Value'
+		dataType: string
+		lineageTag: b99b2686-cf05-41fb-aedc-fadba0bc15d4
+		summarizeBy: none
+		sourceColumn: Translation Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TranslationDetails = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(AmazonRedshift.Database(Server,DB), "SELECT#(lf)    ""translation code"",#(lf)    COALESCE(NULLIF(""en-us"", ''), ""translation code"") AS ""en-US"",#(lf)    COALESCE(NULLIF(""es-es"", ''), ""translation code"") AS ""es-ES"",#(lf)    COALESCE(NULLIF(""fr-ca"", ''), ""translation code"") AS ""fr-CA"",#(lf)    COALESCE(NULLIF(""de-at"", ''), ""translation code"") AS ""de-AT"",#(lf)    COALESCE(NULLIF(""pl-pl"", ''), ""translation code"") AS ""pl-PL"",#(lf)    COALESCE(NULLIF(""nl-nl"", ''), ""translation code"") AS ""nl-NL"",#(lf)    COALESCE(NULLIF(""pt-pt"", ''), ""translation code"") AS ""pt-PT"",#(lf)    COALESCE(NULLIF(""es-419"", ''), ""translation code"") AS ""es-419"",#(lf)    COALESCE(NULLIF(""pt-br"", ''), ""translation code"") AS ""pt-BR""#(lf)FROM#(lf)    amc_semantic_layer.translation_details where dashboard_name='Appointment Dashboard'", null, [EnableFolding=true]),
+				    #"Unpivoted Other Columns" = Table.UnpivotOtherColumns(Source, {"translation code"}, "Attribute", "Value"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Other Columns",{{"translation code", "Translation Code"}, {"Attribute", "Language Code"}, {"Value", "Translation Value"}}),
+				    #"Lowercased Text" = Table.TransformColumns(#"Renamed Columns",{{"Language Code", Text.Lower, type text}})
+				in
+				    #"Lowercased Text"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,24 @@
+table DimApptType
+	lineageTag: 1e9e801e-46ba-4ac1-9d1c-9b5ab68eb990
+
+	column ApptType
+		lineageTag: a37e6d7d-eed5-412e-9381-e40f19855b30
+		summarizeBy: none
+		sourceColumn: [Appt Type]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimApptType = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Appt Type", STRING,
+				    {
+				        {"Inbound"},
+				        {"Outbound"}
+				    }
+				)
+
+	annotation PBI_Id = c1ae09d3d1e94f16b4e37ef0d185a8e8
+

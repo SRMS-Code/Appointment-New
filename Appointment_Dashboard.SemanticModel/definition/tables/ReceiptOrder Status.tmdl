@@ -1,0 +1,44 @@
+table 'ReceiptOrder Status'
+	lineageTag: 1c813e01-d701-4e06-8309-7f3e6078ec76
+
+	column Status
+		lineageTag: f6ea47e8-0b16-4164-9bba-8a271f1e19ad
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Status]
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		formatString: 0
+		lineageTag: 86a1c554-b27c-4bf7-97e0-4d4ce818d6fb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'ReceiptOrder Status' = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE(
+				    "Status", STRING,
+				    "Sort Order", INTEGER,
+				    {
+				        {"OPEN", 1},
+				        {"NEW", 2},
+				        {"CHANGED", 3},
+				        {"ARRIVED", 4},
+				        {"ALLOCATED", 5},
+				        {"DISPATCHED", 6},
+				        {"CANCELLED", 7},
+				        {"PURGED", 8}
+				    }
+				)
+				
+				```
+
+	annotation PBI_Id = 898d363cad044197b8cd66c0002d006f
+

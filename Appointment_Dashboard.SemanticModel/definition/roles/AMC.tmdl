@@ -1,0 +1,5 @@
+role AMC
+	modelPermission: read
+
+	annotation PBI_Id = f0fcd6d6eabb472e9e80b435ce059c09
+

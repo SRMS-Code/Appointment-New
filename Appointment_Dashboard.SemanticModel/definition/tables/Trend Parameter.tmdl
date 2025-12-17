@@ -1,0 +1,73 @@
+table 'Trend Parameter'
+	lineageTag: 4da5fada-23aa-4072-b2d5-2ed48c45d442
+
+	measure Total =
+			
+			SWITCH(SELECTEDVALUE('Trend Parameter'[Value4]),
+			"Turned On Time", [Trend Total ToT],
+			"Not Turned On Time",[Trend Total Not TOT])
+		formatString: 0
+		lineageTag: cc91fa90-3b34-4c5b-894a-5a51128d20a4
+
+	measure 'Legend total' =
+			
+			SWITCH(SELECTEDVALUE('Trend Parameter'[Value4]),
+			"ToT", "Total ToT",
+			"Not ToT","Total Not ToT")
+		lineageTag: 58407b09-a2fb-4238-afe6-0750a21f289d
+
+	column 'Trend Parameter'
+		lineageTag: 6e10737c-4ebc-4c3a-8e9a-c7282cdc2576
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Trend Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Trend Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trend Parameter Fields'
+		isHidden
+		lineageTag: c830de16-f236-4e24-a3f5-fb1801e7f11f
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Trend Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trend Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 9e46be6a-cf9b-4c92-adbc-19167099f489
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value4
+		lineageTag: 15332385-c6d9-49db-be85-54196277b8c7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value4]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Trend Parameter' = calculated
+		mode: import
+		source =
+				{
+				    ("IB Turned On Time", NAMEOF('FactConsolidatedAppts'[Trend IB ToT]), 0,"Turned On Time"),
+				    ("OB Turned On Time", NAMEOF('FactConsolidatedAppts'[Trend OB ToT]), 1,"Turned On Time"),
+				    ("IB Not Turned On Time", NAMEOF('FactConsolidatedAppts'[Trend IB Not ToT]), 4, "Not Turned On Time"),
+				    ("OB Not Turned On Time", NAMEOF('FactConsolidatedAppts'[Trend OB Not ToT]), 5,"Not Turned On Time")
+				}
+
+	annotation PBI_Id = 6550002068ba430c8618913252bcca95
+

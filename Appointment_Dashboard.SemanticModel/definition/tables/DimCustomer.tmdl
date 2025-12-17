@@ -1,0 +1,118 @@
+table DimCustomer
+	lineageTag: ad7d1546-d42d-4bc7-b110-aa8c19c56748
+
+	column customer_name
+		dataType: string
+		lineageTag: e1a281ef-115c-4dfd-8a4f-aef39ea62394
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column wms_customer_name
+		dataType: string
+		lineageTag: 6609b2a5-175a-4b08-acde-4fb050aa1817
+		summarizeBy: none
+		sourceColumn: wms_customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column filterkey
+		dataType: string
+		lineageTag: 37284202-5ca0-481b-b2d8-83e7483fbcae
+		summarizeBy: none
+		sourceColumn: filterkey
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 6ff8a751-bba6-4b9a-96e7-af90b31f70cf
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_center
+		dataType: string
+		lineageTag: 813b3046-4c5f-4824-8da6-026997d30cb9
+		summarizeBy: none
+		sourceColumn: site_center
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_system_code
+		dataType: string
+		lineageTag: fe900198-d37d-49ef-a956-1695998f119c
+		summarizeBy: none
+		sourceColumn: source_system_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_id
+		dataType: string
+		lineageTag: 7dd1b81d-58e6-44f7-a8bf-a90bf96393fd
+		summarizeBy: none
+		sourceColumn: facility_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column mvc
+		dataType: string
+		lineageTag: 85bac26e-3a0e-4e42-8b2d-3e9274b88b36
+		summarizeBy: none
+		sourceColumn: mvc
+
+		annotation SummarizationSetBy = Automatic
+
+	column sitecenter_key
+		dataType: string
+		lineageTag: 760d402a-4ae7-422a-8849-67364da7f0a2
+		summarizeBy: none
+		sourceColumn: sitecenter_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(AmazonRedshift.Database(Server,DB), "SELECT
+				    site_center,
+				    source_system_code,
+				    facility_id,
+				    Customer_id,
+				    Customer_name,
+				    wms_customer_name,
+				    filterkey,
+				    mvc,
+				    sitecenter_key
+				FROM (
+				    SELECT
+				        vdc.site_center,
+				        UPPER(vdc.source_system_code) AS source_system_code,
+				        UPPER(vdc.facility_id) AS facility_id,
+				        UPPER(vdc.partner_id) AS Customer_id,
+				        vdc.name AS Customer_name,
+				        vdc.wms_customer_name,
+				        UPPER(vdc.filter_key) AS filterkey,
+				        vdc.mvc,
+				        UPPER(vdc.sitecenter_key) AS sitecenter_key,
+				        ROW_NUMBER() OVER (
+				            PARTITION BY UPPER(vdc.filter_key)
+				            ORDER BY
+				                -- prefer non-'added by appt' rows (they get sort rank 1)
+				                CASE WHEN LOWER(vdc.name) LIKE '%added by appt%' THEN 2 ELSE 1 END
+				                -- , you can add tie-breakers here, e.g. a timestamp DESC:
+				                -- , COALESCE(vdc.last_modified, '1900-01-01') DESC
+				        ) AS rn
+				    FROM amc_semantic_layer.vw_dim_customer vdc
+				) t
+				WHERE rn = 1", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "3cf07d021bebdc65c331",
+  "displayName": "Summary",
+  "displayOption": "ActualSize",
+  "height": 1160,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7985cc8b5877045b2288",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactConsolidatedAppts"
+              }
+            },
+            "Property": "vehicle_type"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "FactConsolidatedAppts",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "vehicle_type"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'DROP'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'LIVE'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EBEBEB'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "2a5667d6311dd0c06350",
+      "target": "0df4d1ec0eab5c605583",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f9e711cfe2b864e518c9",
+      "target": "5fab811b825078082a09",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5fab811b825078082a09",
+      "target": "f9e711cfe2b864e518c9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5fab811b825078082a09",
+      "target": "9ea78bac4ebb0d55e600",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5fab811b825078082a09",
+      "target": "45fa20f117390a77e690",
+      "type": "DataFilter"
+    }
+  ]
+}

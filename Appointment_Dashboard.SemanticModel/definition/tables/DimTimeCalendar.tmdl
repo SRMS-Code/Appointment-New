@@ -1,0 +1,66 @@
+table DimTimeCalendar
+	lineageTag: 886e59ba-8e63-40a6-a721-69e84e23b568
+
+	column APPT_Date
+		formatString: Long Date
+		lineageTag: 1ed2fab1-6097-46c6-8bfd-1ff829e2ded8
+		summarizeBy: none
+		sourceColumn: FactConsolidatedAppts[appt_date]
+
+		variation Variation
+			isDefault
+			relationship: 0ed7490f-a58f-46e6-afdc-13af4bf6be0b
+			defaultHierarchy: LocalDateTable_dbdfd491-23dc-4955-9096-0826e1290dec.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Dates =
+			
+			FORMAT ( DimTimeCalendar[APPT_DATE], "mm-dd-yyyy" )
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6621195d-5d31-4c48-9b19-f6aef0b1226e
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: f0bc8e59-7b30-4e33-9058-646678ac5a82
+			defaultHierarchy: LocalDateTable_3d4aa4dd-bbd0-4431-8b78-65758c80f662.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TodayOrCustom = ```
+			
+			VAR _CurrentKey_today = "Today"
+			var preferrredLanguage = [Selected Language]
+			var _translatedvalue_today = LOOKUPVALUE(TranslationDetails[Translation Value], TranslationDetails[Translation Code], _CurrentKey_today, TranslationDetails[Language Code], preferrredLanguage) 
+			
+			VAR _CurrentKey_Custom = "Custom"
+			var _translatedvalue_Custom = LOOKUPVALUE(TranslationDetails[Translation Value], TranslationDetails[Translation Code], _CurrentKey_Custom, TranslationDetails[Language Code], preferrredLanguage) 
+			
+			RETURN
+			IF (
+			    FORMAT ( DimTimeCalendar[APPT_Date], "dd-mmm-yyyy" )
+			        = 
+			        --"16-AUG-2020"
+			        FORMAT ( TODAY (), "dd-mmm-yyyy" )
+			        , "Today", "Custom"
+			// FORMAT(_translatedvalue_today, "TEXT"),
+			// FORMAT(_translatedvalue_Custom, "TEXT")
+			)
+			```
+		lineageTag: 58729404-7f8a-4d3c-a651-21e3cb3eb592
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTimeCalendar = calculated
+		mode: import
+		source = DISTINCT(FactConsolidatedAppts[appt_date])
+
+	annotation PBI_Id = f46db0f40e014d9c8f3e968c67d6912c
+

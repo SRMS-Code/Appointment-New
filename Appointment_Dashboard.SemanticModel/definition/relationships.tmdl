@@ -1,0 +1,248 @@
+relationship 33699175-3768-4560-af2c-7c1046b6e45b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactConsolidatedAppts.truck_arrive_date
+	toColumn: LocalDateTable_e8d8397d-e87d-41a8-9464-ae9200848162.Date
+
+relationship 2dcb1fd9-3046-4610-88d6-427133bc8d63
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactConsolidatedAppts.trailer_arrive_date
+	toColumn: LocalDateTable_b4ecd4fd-83c0-4061-94cb-eb49ecf856d3.Date
+
+relationship a0adf084-03c3-4eb2-9948-d28b6bb5f1d1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactConsolidatedAppts.dispatched_date
+	toColumn: LocalDateTable_185f5063-b6e9-4346-bbc3-ef7b5a7013f9.Date
+
+relationship 4fbc8952-bb15-4d08-80a8-482508fdd6e4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactConsolidatedAppts.load_start_date
+	toColumn: LocalDateTable_7b407762-a481-4969-9cfc-ed8b9a5065e6.Date
+
+relationship 8d35d7e1-32b1-408a-9355-777c3f064307
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactConsolidatedAppts.load_end_date
+	toColumn: LocalDateTable_012e069b-8a31-4f8d-a024-7d7f58819756.Date
+
+relationship f80c0df6-edb2-4e59-8bf8-e8379141289f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactConsolidatedAppts.Datelist
+	toColumn: LocalDateTable_5894cf9f-7b88-46e8-97cd-c57df6fc6163.Date
+
+relationship 0ed7490f-a58f-46e6-afdc-13af4bf6be0b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimTimeCalendar.APPT_Date
+	toColumn: LocalDateTable_dbdfd491-23dc-4955-9096-0826e1290dec.Date
+
+relationship f0bc8e59-7b30-4e33-9058-646678ac5a82
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimTimeCalendar.Dates
+	toColumn: LocalDateTable_3d4aa4dd-bbd0-4431-8b78-65758c80f662.Date
+
+relationship c063e17e-45c8-48fe-d52d-74ef4ab7fb93
+	fromColumn: FactConsolidatedAppts.appt_date
+	toColumn: DimTimeCalendar.APPT_Date
+
+relationship a01bd944-a324-4886-88ee-7c6a0934f099
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Last Updated'.'Date Last Refreshed'
+	toColumn: LocalDateTable_b86f8913-d406-4f4e-8eef-4b3a36a6c6e9.Date
+
+relationship af9b8ea7-ff2a-487a-a66e-9854f5c280b0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactReceipt.'Expected Ship Date'
+	toColumn: LocalDateTable_a7e8a148-c006-4d87-98ae-c793b8162af9.Date
+
+relationship cb482c65-b50e-4670-80d8-f9dd155c63c3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactOrder.load_start_date
+	toColumn: LocalDateTable_650c3ebf-365d-42fb-9e50-fe334b4359fd.Date
+
+relationship c8637893-c58a-41d3-93ba-edfd7803b6e4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactOrder.load_end_date
+	toColumn: LocalDateTable_4b353e39-5dbb-45f9-a35f-1376b7275b28.Date
+
+relationship c8698255-ab9c-4640-a4c2-5e1909b0c75a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactOrder.truck_arrive_date
+	toColumn: LocalDateTable_4303f394-920d-4b60-ad1c-b7dc4542402d.Date
+
+relationship 3c8c7d3e-dddb-408a-acf0-b79af2a52bdf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactOrder.trailer_arrive_date
+	toColumn: LocalDateTable_031e0272-f686-4641-a4c4-a0d43565bcea.Date
+
+relationship a368f6aa-645b-4c60-86df-2906fc9f69be
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactOrder.appt_date
+	toColumn: LocalDateTable_c21ce4cc-2824-4ff7-a11f-242951f3423b.Date
+
+relationship 989ef3b3-9d1e-4b8f-9ad4-84c369f2771d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactOrder.actual_rcpt_ship_date
+	toColumn: LocalDateTable_34135c47-6019-4e95-8871-38e0ba84916f.Date
+
+relationship 808451d4-da68-4760-9ced-62903c8566fd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactOrder.expected_rcpt_ship_date
+	toColumn: LocalDateTable_5b4889dd-9b41-4312-b945-59fa613888e2.Date
+
+relationship 834a0b3a-588d-4b19-a941-cd6028274e12
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactReceipt.load_start_date
+	toColumn: LocalDateTable_fee5550f-106f-4fff-8cc6-933447d2533f.Date
+
+relationship 6c43bd0c-5526-42bb-be55-dc77ee24b1e3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactReceipt.load_end_date
+	toColumn: LocalDateTable_5baa2c57-492a-4f29-a6ec-c009b7a51df8.Date
+
+relationship 2c51d4db-58c2-434c-a551-847b32ddfb70
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactReceipt.truck_arrive_date
+	toColumn: LocalDateTable_21bf719d-f943-426c-9b24-736140a72fbf.Date
+
+relationship 482795cf-bf7c-4dbf-b96b-f16993f54200
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactReceipt.trailer_arrive_date
+	toColumn: LocalDateTable_5ec9bb76-9942-4124-a03d-73f16c743ab9.Date
+
+relationship 7d335880-91cb-4168-8727-84fc78505769
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactReceipt.appt_date
+	toColumn: LocalDateTable_01807967-cf30-4c99-a195-e01234ae9b11.Date
+
+relationship 7ef28508-abe5-452a-bb16-52e5567a204d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactReceipt.actual_rcpt_ship_date
+	toColumn: LocalDateTable_6d5d7598-a7d8-4c9e-9938-34d6f67d9e8f.Date
+
+relationship 89ba88cb-d54c-4373-9da9-0c55c5403eeb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactReceipt.expected_rcpt_ship_date
+	toColumn: LocalDateTable_f83bd0fc-5cd0-4eb9-b1c0-0fb897b0bd47.Date
+
+relationship a72fc692-e98a-f191-81cf-b226635cf86e
+	fromColumn: FactConsolidatedAppts.region
+	toColumn: RegionMap.Region
+
+relationship bde2c8a2-aa62-f039-c3b0-47d650d65fa1
+	fromColumn: FactOrder.partnerkey
+	toColumn: Dim_Partner.partnerkey
+
+relationship f05d5f6e-b940-f827-9ed3-5d255c86a7a0
+	fromColumn: FactReceipt.partnerkey
+	toColumn: Dim_Partner.partnerkey
+
+relationship 0d855677-eb37-4b77-b8a7-c1ccf7ad3c80
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ReportDates.Date
+	toColumn: LocalDateTable_e5bfcf75-8118-429a-95d8-7f70d8a3d3eb.Date
+
+relationship 98fcb7e3-c92d-442b-8f53-2be8157ea62b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactOrder.'Date Slicer'
+	toColumn: LocalDateTable_f8719883-6589-439b-815a-03a47eed139f.Date
+
+relationship 34873cfb-050c-4945-b450-72798545c9aa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDateCal.APPT_DATE
+	toColumn: LocalDateTable_85438a3c-9e97-4403-ba2e-b5ee3e308d83.Date
+
+relationship 630cbbe1-a4fd-a95a-080d-9f8aa9943845
+	fromColumn: FactReceipt.appt_rcpt_ship_date
+	toColumn: DimDateCal.APPT_DATE
+
+relationship ec5320fc-7f6b-40d7-4133-18debd938ca4
+	fromColumn: FactOrder.appt_rcpt_ship_date
+	toColumn: DimDateCal.APPT_DATE
+
+relationship d936a4b9-34aa-5655-351e-7e3eec007a48
+	fromColumn: FactConsolidatedAppts.appt_rcpt_ship_date
+	toColumn: DimDateCal.APPT_DATE
+
+relationship 3dfaed3b-3318-480f-4c10-a775103154d9
+	fromColumn: FactOrder.document_status
+	toColumn: 'ReceiptOrder Status'.Status
+
+relationship caa9cbbd-4827-cb27-8c2c-0bc186ffcc1a
+	fromColumn: FactReceipt.document_status
+	toColumn: 'ReceiptOrder Status'.Status
+
+relationship c2ebf352-1fdf-f287-e3c2-bc2e2d71c00c
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: DimCustomer.filterkey
+	toColumn: MapFilterKey.filter_key
+
+relationship 2f6123a5-e174-6e93-f272-4671735b0a77
+	crossFilteringBehavior: bothDirections
+	securityFilteringBehavior: bothDirections
+	fromColumn: UserInfo_RBAC.filter_key
+	toColumn: MapFilterKey.filter_key
+
+relationship 76f6ebf1-e648-7493-aea6-acf720821197
+	fromColumn: FactConsolidatedAppts.filterkey
+	toColumn: MapFilterKey.filter_key
+
+relationship 20cb2106-7276-8f1f-b62a-f8a37f7a0709
+	fromColumn: FactReceipt.filterkey
+	toColumn: MapFilterKey.filter_key
+
+relationship 77ac25bb-956a-e5ad-3fdf-b2833bcff904
+	fromColumn: FactOrder.filterkey
+	toColumn: MapFilterKey.filter_key
+
+relationship 101eaa0c-94cc-d6cf-3c27-70a3bc2899d9
+	crossFilteringBehavior: bothDirections
+	securityFilteringBehavior: bothDirections
+	fromColumn: MapFilterKey.sitecenter_key
+	toColumn: DimSiteMaster.sitecenterkey
+
+relationship c4a57abb-e003-9b56-0330-a0133e71c073
+	fromColumn: FactConsolidatedAppts.appt_type
+	toColumn: DimApptType.ApptType
+
+relationship 7b39417c-d8a0-48e9-9b9a-07bf7f0ecc49
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactAvailableAppt.start_date
+	toColumn: LocalDateTable_a48e57ba-a9fe-4f1a-89a9-d8b8a9d802f4.Date
+
+relationship 1e572e75-4aa6-4056-a051-d70312756bc5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactAvailableAppt.end_date
+	toColumn: LocalDateTable_066266c4-4c29-48d2-b9ec-c2472a67e625.Date
+
+relationship bfe1b00a-4be7-4157-ef70-2540308e9071
+	fromColumn: FactAvailableAppt.filter_key
+	toColumn: MapFilterKey.filter_key
+
+relationship 4a7eec53-2d3d-ebdf-39ba-bfafb221d46b
+	fromColumn: FactAvailableAppt.report_date
+	toColumn: DimDateCal.APPT_DATE
+
+relationship 437596b1-7a23-af5d-b9bf-70dcae7fc18e
+	fromColumn: FactAvailableAppt.vehicle_code
+	toColumn: DimApptType.ApptType
+
+relationship 9d224f09-6362-2f20-0619-f6e017b3545a
+	fromColumn: TranslationDetails.'Language Code'
+	toColumn: Language.LanguageCode
+
+relationship 305e2139-4871-7a2a-48a5-3f9d2b98b702
+	fromColumn: Region.'Language Code'
+	toColumn: Language.LanguageCode
+
+relationship 15705b73-3eb8-b0af-1559-fbaff5d9e063
+	fromColumn: Region.Region
+	toColumn: RegionMap.Region
+
+relationship 99822015-ef14-7842-2a13-96e4fcd2a1f5
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Date Periods'.Date
+	toColumn: DimDateCal.APPT_DATE
+
+relationship 2fcb5a0f-088b-601e-76db-f30414cd6357
+	fromColumn: 'Date Periods'.Type
+	toColumn: Period.Period
+

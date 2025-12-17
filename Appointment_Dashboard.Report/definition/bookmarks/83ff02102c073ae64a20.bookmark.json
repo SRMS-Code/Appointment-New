@@ -1,0 +1,2043 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+  "displayName": "Resc YTD",
+  "name": "83ff02102c073ae64a20",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "c5f56091809ea1920790",
+      "c9904ebb99317a918572"
+    ]
+  },
+  "explorationState": {
+    "version": "1.11",
+    "activeSection": "fb66cd9678800d78db00",
+    "filters": {
+      "byName": {
+        "4726e5577137a8d0b950": {
+          "name": "4726e5577137a8d0b950",
+          "type": "Categorical",
+          "filter": {
+            "Version": 2,
+            "From": [
+              {
+                "Name": "m",
+                "Entity": "MapFilterKey",
+                "Type": 0
+              }
+            ],
+            "Where": [
+              {
+                "Condition": {
+                  "Not": {
+                    "Expression": {
+                      "In": {
+                        "Expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "m"
+                                }
+                              },
+                              "Property": "filter_key"
+                            }
+                          }
+                        ],
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "null"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "MapFilterKey"
+                }
+              },
+              "Property": "filter_key"
+            }
+          },
+          "howCreated": 1
+        }
+      },
+      "byExpr": [
+        {
+          "name": "5c5091e646beacea90b0",
+          "type": "Advanced",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactConsolidatedAppts"
+                }
+              },
+              "Property": "aeid_flag"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "5265c29aa8c91d58adb2",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactConsolidatedAppts"
+                }
+              },
+              "Property": "appt_type"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "3c57f03754e83c1079c0",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactConsolidatedAppts"
+                }
+              },
+              "Property": "Arrival Status"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "6b809091b4e8d5003033",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactConsolidatedAppts"
+                }
+              },
+              "Property": "Carrier"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "c7e530b4e2de428b98a6",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactConsolidatedAppts"
+                }
+              },
+              "Property": "customer_id"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "96e97f8700b1528958ee",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "DimCustomer"
+                }
+              },
+              "Property": "customer_name"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "aa435d27b3e19c027edb",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "DimSiteMaster"
+                }
+              },
+              "Property": "district"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "5e4cfd40227024ee3d83",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "DimSiteMaster"
+                }
+              },
+              "Property": "facility_name"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "6c7e328116883a7003a4",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactConsolidatedAppts"
+                }
+              },
+              "Property": "load_type"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "8785bc845bd68a74b301",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactConsolidatedAppts"
+                }
+              },
+              "Property": "OLAS Booking Type"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "7de6f6d650a927e6debc",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactConsolidatedAppts"
+                }
+              },
+              "Property": "OLAS Facility?"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "9a829d7a800abb69a3b1",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactConsolidatedAppts"
+                }
+              },
+              "Property": "Scheduled Online (OAS)"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "9fbf0fc4db7c92acbc95",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "DimSiteMaster"
+                }
+              },
+              "Property": "region"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "6c47dca6089a57e22ae7",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactConsolidatedAppts"
+                }
+              },
+              "Property": "special_category"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "b8f9d1e8c8ceaed912d0",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactConsolidatedAppts"
+                }
+              },
+              "Property": "turned_on_time"
+            }
+          },
+          "howCreated": 1
+        },
+        {
+          "name": "159c4c637b03060e1c02",
+          "type": "Categorical",
+          "expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "FactConsolidatedAppts"
+                }
+              },
+              "Property": "wms_customer"
+            }
+          },
+          "howCreated": 1
+        }
+      ]
+    },
+    "sections": {
+      "fb66cd9678800d78db00": {
+        "filters": {
+          "byExpr": [
+            {
+              "name": "6f7025de440d7aa38d85",
+              "type": "Categorical",
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "f",
+                    "Entity": "FactConsolidatedAppts",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "In": {
+                        "Expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "f"
+                                }
+                              },
+                              "Property": "vehicle_type"
+                            }
+                          }
+                        ],
+                        "Values": [
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'DROP'"
+                              }
+                            }
+                          ],
+                          [
+                            {
+                              "Literal": {
+                                "Value": "'LIVE'"
+                              }
+                            }
+                          ]
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactConsolidatedAppts"
+                    }
+                  },
+                  "Property": "vehicle_type"
+                }
+              },
+              "howCreated": 1
+            }
+          ]
+        },
+        "visualContainers": {
+          "7c994b55abb1d7edca0a": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "c9904ebb99317a918572": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "5c25d9e6c3d6bd59d789",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDateCal"
+                        }
+                      },
+                      "Property": "APPT_DATE"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Between'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDateCal"
+                        }
+                      },
+                      "Property": "APPT_DATE"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDateCal"
+                        }
+                      },
+                      "Property": "APPT_DATE"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "06cd8e452a0a6c5d98ec": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "5a5443242985e4eabc2a": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "ed23e9426bad890cbd8c": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "c397af6aa802667542dd",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Rescheduled in OpenDock"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Rescheduled in OpenDock"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "1df2e33217dd45e45c71": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "7567ca02bde7159b9a95": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "546f3dadcb1950501a4d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Reschedule in Appt+ Change"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Reschedule in Appt+ Change"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "fb8137370e94403615d0": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "42ebbf9506966975d480": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "36cac873e743dccc8434",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Rescheduled Appointments"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Rescheduled Appointments"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "eaff2be4e5a521417ca5": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "07b7df9c3cbe7bbd8bd5",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Reschedule Appts Change"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Reschedule Appts Change"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "23b26ef2b0d9d9a1da8a": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "1e548e04a00ac07690e7": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "31cfba5c6d833c90da27": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "f334a2b6300042de9c71",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Appts Change"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Appts Change"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "25777ee98d5927aa0470": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "3b744bf0370d638e3943",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Appts"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Appts"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "ced73abde7d0ab0c9cc0": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "17ddff90a6ba116b0e76": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "535c25651c16d392204d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "04804d68c604b013c704",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Original appts Change"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Original appts Change"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "dd6bea300929c7a5e597": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "48ecaca55415d3b2dc43",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Original Appoinments"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Original Appoinments"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "db1c899d4319300b3d95": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "d1a36d419a28b2944c92": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "578cb81d096a301d319a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a359419c3c1a820305c3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Reschedule Change"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Reschedule Change"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "89760d62c72da5dccbc3": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "03e9850142a0ae2b063d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Rescheduled Count"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Rescheduled Count"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "151bc9e82cc829056007": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "207a2c35409c0e7e06ed": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "cd870ba33d8152802e0e": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "debf8895a560c61edbb7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Reschedule in WMS Change"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Reschedule in WMS Change"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "ada47797492ae44cee59": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "1d6908c890715b74ed97",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Rescheduled in WMS"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Rescheduled in WMS"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "59381dc0be9066c7a030": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "0d75f33b540e6305d42a": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "8001b0a12176d019b445": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "75ef1cf828bc43460021",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Rescheduled Count"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3681d231b90bc128c04e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Trend Rescheduled Appointments"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2e7927a0d0e82d11e1da",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactConsolidatedAppts"
+                        }
+                      },
+                      "Property": "Carrier"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "clusteredColumnChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Trend Rescheduled Appointments"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactConsolidatedAppts"
+                        }
+                      },
+                      "Property": "Carrier"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactConsolidatedAppts"
+                        }
+                      },
+                      "Property": "Carrier"
+                    }
+                  }
+                ],
+                "Tooltips": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Rescheduled Count"
+                    }
+                  }
+                ],
+                "Y": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Trend Rescheduled Appointments"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Category": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Appt_Status_param"
+                          }
+                        },
+                        "Property": "Appt_Status_param"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ]
+              }
+            }
+          },
+          "4bc88fdcd806772e0ebc": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "fc56ed0dea112c5a0a0c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Trend Total Rescheduled in OpenDock"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3ab3d98ddde2c9a24706",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Trend Total Rescheduled in WMS"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8a56ad22e584ca205d80",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Trend Total Rescheduled Count"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "fbb373c48691a6a65ac2",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactConsolidatedAppts"
+                        }
+                      },
+                      "Property": "Carrier"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "clusteredColumnChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Trend Total Rescheduled Count"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactConsolidatedAppts"
+                        }
+                      },
+                      "Property": "Carrier"
+                    }
+                  }
+                ]
+              },
+              "projections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactConsolidatedAppts"
+                        }
+                      },
+                      "Property": "Carrier"
+                    }
+                  }
+                ],
+                "Y": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Trend Total Rescheduled in OpenDock"
+                    }
+                  },
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Trend Total Rescheduled in WMS"
+                    }
+                  }
+                ],
+                "Tooltips": [
+                  {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Trend Total Rescheduled Count"
+                    }
+                  }
+                ]
+              },
+              "parameters": {
+                "Category": [
+                  {
+                    "expr": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Appt_Status_param"
+                          }
+                        },
+                        "Property": "Appt_Status_param"
+                      }
+                    },
+                    "index": 0,
+                    "length": 1
+                  }
+                ]
+              }
+            }
+          },
+          "7ec130b4323a0793aeb7": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "0ed75633ad47e8bb6e03": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "532209285279a502eba4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt_Status_param"
+                        }
+                      },
+                      "Property": "Appt_Status_param"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "advancedSlicerVisual",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "a",
+                                "Entity": "Appt_Status_param",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "a"
+                                            }
+                                          },
+                                          "Property": "Appt_Status_param Fields"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'''FactConsolidatedAppts''[Carrier]'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "cachedFilterDisplayItems": [
+                {
+                  "id": {
+                    "scopeId": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Appt_Status_param"
+                              }
+                            },
+                            "Property": "Appt_Status_param Fields"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'''FactConsolidatedAppts''[Carrier]'"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "displayName": "Carrier"
+                }
+              ]
+            }
+          },
+          "9ee6c6800173055e0b4d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "3f6266e02532e323a783",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Original Appoinments"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d30ded6c6c30d4d79908",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Rescheduled Appointments"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "donutChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Original Appoinments"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "1eb44ae4ba1a100a9c8e": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "d345e525b4833a6c838e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Rescheduled in OpenDock"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "23d1198c6995eb42dade",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Rescheduled in WMS"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "donutChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Appt status"
+                        }
+                      },
+                      "Property": "Total Rescheduled in OpenDock"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "15320aad3e05631057ea": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "d1fccba66d135d34483d": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "56353054032036a46b44": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "e6b2e1c9d40a5a7aca10": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "4b116cc8733915231877",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimSiteMaster"
+                        }
+                      },
+                      "Property": "site_center_description"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ab7ceae20e64b8830b3c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimSiteMaster"
+                        }
+                      },
+                      "Property": "facility_name"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimSiteMaster"
+                        }
+                      },
+                      "Property": "site_center_description"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "e3673cb9ba08b07ead0b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "d8289752d4a0a4d4d008",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimCustomer"
+                        }
+                      },
+                      "Property": "customer_name"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimCustomer"
+                        }
+                      },
+                      "Property": "customer_name"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "1d0998f8b2c990e70e1e": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "b2c4c8ba5281ec01e140",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactConsolidatedAppts"
+                        }
+                      },
+                      "Property": "Carrier"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactConsolidatedAppts"
+                        }
+                      },
+                      "Property": "Carrier"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "82750f3e70c14a31b48b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "26e7ccb9c8219583600a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimSiteMaster"
+                        }
+                      },
+                      "Property": "region"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6bb4ed75c160eb83a805",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactConsolidatedAppts"
+                        }
+                      },
+                      "Property": "district"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimSiteMaster"
+                        }
+                      },
+                      "Property": "region"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "089714d3d0c7809c936d": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "a62fa88fee2e03c6ed2c": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "c1ea8f7eb3607306a778",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Comparison Calculations"
+                        }
+                      },
+                      "Property": "Prior start and End Date"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {}
+            }
+          },
+          "c5f56091809ea1920790": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "b3dbe538a983a4c411c6",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Period"
+                        }
+                      },
+                      "Property": "Period"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "advancedSlicerVisual",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "p",
+                                "Entity": "Period",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "p"
+                                            }
+                                          },
+                                          "Property": "Period"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'YTD'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "3d89cef88cad1833478a": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "c2ffb7ec430618303942": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "303edb0709b214a69d52": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "9cbb388a2767bddae4e3": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "37935548017701bc4167": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "72018c8e26b0acbdbb17": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "ef163f07d4e29b630335": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "6e1ae9f049be164d9438": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "c62a01b26ee02428b029": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "b2dff2541b568a7459a7": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "75bc60fb26d967b1858d": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "80c7e1452ca02086d28a": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

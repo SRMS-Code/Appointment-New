@@ -1,0 +1,383 @@
+table FactOrder
+	lineageTag: 45c5167d-bad4-4703-84e5-0bd714e96ba9
+
+	measure FutureORDNoAppt = CALCULATE([Total Orders],FactOrder[APPT_EXIST]<> "YES",FactOrder[IsFuture]=TRUE())
+		formatString: #,0
+		lineageTag: fc6f301a-4821-4a03-9a5e-62419440f4d3
+
+	measure 'Total Orders' = CALCULATE(IF(ISBLANK(DISTINCTCOUNT(FactOrder[WHSE_REF_NUM])), 0, DISTINCTCOUNT(FactOrder[WHSE_REF_NUM])))
+		formatString: #,0
+		lineageTag: 0acb2a3c-5130-465e-8f85-554623118356
+
+	measure PastDueORDNoAppts = CALCULATE([Total Orders],FactOrder[APPT_EXIST]= "NO",FactOrder[PAST_DUE]="Yes")
+		formatString: #,0
+		lineageTag: 1781743d-58ec-4ae9-a46c-0a86c09c4110
+
+	measure PastDueORDAppts = CALCULATE([Total Orders],FactOrder[APPT_EXIST]= "YES",FactOrder[PAST_DUE]="Yes",FactOrder[WMS Status]="Not in WMS")
+		formatString: #,0
+		lineageTag: fe2f2074-05cf-4e46-91d2-a07a76ad7fec
+
+	column source_system_code
+		dataType: string
+		lineageTag: f349eb24-5dd5-431e-b371-9cbfe67b893c
+		summarizeBy: none
+		sourceColumn: source_system_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_id
+		dataType: string
+		lineageTag: f1cb081d-9365-4b1d-bc87-d7fc885073ea
+		summarizeBy: none
+		sourceColumn: facility_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column doc_internal_id
+		dataType: string
+		lineageTag: 63bfb3c4-0902-481c-b891-72f04ea65e7f
+		summarizeBy: none
+		sourceColumn: doc_internal_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sitecenterkey
+		dataType: string
+		lineageTag: 946fbc2c-91bd-4794-9112-70fb5d894818
+		summarizeBy: none
+		sourceColumn: sitecenterkey
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_key
+		dataType: string
+		lineageTag: c967a482-93db-470d-95f6-c98f715058c7
+		summarizeBy: none
+		sourceColumn: facility_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column appt_rcpt_ship_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ee2b36db-7211-498f-8e9a-aa1eb1840e47
+		summarizeBy: none
+		sourceColumn: appt_rcpt_ship_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cust_ref_num
+		dataType: string
+		lineageTag: 7e772159-065d-488c-a6d8-d334250f8ec0
+		summarizeBy: none
+		sourceColumn: cust_ref_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_consig_refnum
+		dataType: string
+		lineageTag: bcdae71f-3e91-4ec6-a615-bf30ca733643
+		summarizeBy: none
+		sourceColumn: vendor_consig_refnum
+
+		annotation SummarizationSetBy = Automatic
+
+	column internal_appt_id
+		dataType: string
+		lineageTag: 869f7da5-779c-4b57-b763-3abb31e73a1c
+		summarizeBy: none
+		sourceColumn: internal_appt_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column template_appt_id
+		dataType: string
+		lineageTag: 759a8105-e98f-4387-9943-3bebcb9ff748
+		summarizeBy: none
+		sourceColumn: template_appt_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column appt_id
+		dataType: string
+		lineageTag: 272aed05-67b8-4983-a508-43d8f5135a60
+		summarizeBy: none
+		sourceColumn: appt_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ord_appt_stat
+		dataType: string
+		lineageTag: cdb685df-3e5f-4615-a5af-8f40742d12a2
+		summarizeBy: none
+		sourceColumn: ord_appt_stat
+
+		annotation SummarizationSetBy = Automatic
+
+	column appt_exist
+		dataType: string
+		lineageTag: 5e884b42-09f8-4515-bc51-4c34fe4713dc
+		summarizeBy: none
+		sourceColumn: appt_exist
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: be6ebfb5-e45e-48ca-a21b-ea31489d484a
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer
+		dataType: string
+		lineageTag: e4697ce7-a223-4ca2-8ad6-c0683dcfe5f8
+		summarizeBy: none
+		sourceColumn: customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_start_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ba290001-27a5-4028-bdbb-5ae4368f0ff7
+		summarizeBy: none
+		sourceColumn: load_start_date
+
+		variation Variation
+			isDefault
+			relationship: cb482c65-b50e-4670-80d8-f9dd155c63c3
+			defaultHierarchy: LocalDateTable_650c3ebf-365d-42fb-9e50-fe334b4359fd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_end_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 07a23e17-4c32-4bed-bcc4-5f1e0b556208
+		summarizeBy: none
+		sourceColumn: load_end_date
+
+		variation Variation
+			isDefault
+			relationship: c8637893-c58a-41d3-93ba-edfd7803b6e4
+			defaultHierarchy: LocalDateTable_4b353e39-5dbb-45f9-a35f-1376b7275b28.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column truck_arrive_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0955d560-5c50-404f-9a5a-7b4feb9e2296
+		summarizeBy: none
+		sourceColumn: truck_arrive_date
+
+		variation Variation
+			isDefault
+			relationship: c8698255-ab9c-4640-a4c2-5e1909b0c75a
+			defaultHierarchy: LocalDateTable_4303f394-920d-4b60-ad1c-b7dc4542402d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column trailer_arrive_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a70d65d0-672e-4cc5-85fb-44a8c2ab212c
+		summarizeBy: none
+		sourceColumn: trailer_arrive_date
+
+		variation Variation
+			isDefault
+			relationship: 3c8c7d3e-dddb-408a-acf0-b79af2a52bdf
+			defaultHierarchy: LocalDateTable_031e0272-f686-4641-a4c4-a0d43565bcea.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_code
+		dataType: string
+		lineageTag: 8e39475a-3762-4179-8c3a-d0ee4da17539
+		summarizeBy: none
+		sourceColumn: vehicle_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column master_link
+		dataType: string
+		lineageTag: 15251d4b-d6ea-4917-beda-7ec27dfe733a
+		summarizeBy: none
+		sourceColumn: master_link
+
+		annotation SummarizationSetBy = Automatic
+
+	column appt_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b238c8a8-d02a-45c6-bb75-e209c4edd979
+		summarizeBy: none
+		sourceColumn: appt_date
+
+		variation Variation
+			isDefault
+			relationship: a368f6aa-645b-4c60-86df-2906fc9f69be
+			defaultHierarchy: LocalDateTable_c21ce4cc-2824-4ff7-a11f-242951f3423b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_rcpt_ship_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: aa32e9a7-bfc0-4334-8a9a-f74621d246e0
+		summarizeBy: none
+		sourceColumn: actual_rcpt_ship_date
+
+		variation Variation
+			isDefault
+			relationship: 989ef3b3-9d1e-4b8f-9ad4-84c369f2771d
+			defaultHierarchy: LocalDateTable_34135c47-6019-4e95-8871-38e0ba84916f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_rcpt_ship_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ab6c1d6d-80ba-4223-890b-d368fd1edc48
+		summarizeBy: none
+		sourceColumn: expected_rcpt_ship_date
+
+		variation Variation
+			isDefault
+			relationship: 808451d4-da68-4760-9ced-62903c8566fd
+			defaultHierarchy: LocalDateTable_5b4889dd-9b41-4312-b945-59fa613888e2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column whse_ref_num
+		dataType: string
+		lineageTag: 9bb9d862-9537-40e9-bcb4-fa3f6c7fb779
+		summarizeBy: none
+		sourceColumn: whse_ref_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column scac
+		dataType: string
+		lineageTag: 36f12092-8d2e-49a1-9958-5252948df621
+		summarizeBy: none
+		sourceColumn: scac
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: a3e58246-cc92-4f1a-8e6d-1d7026e37793
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_id
+		dataType: string
+		lineageTag: 40584b8c-bb33-48b7-8802-582aee632f63
+		summarizeBy: none
+		sourceColumn: shipment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_status
+		dataType: string
+		lineageTag: 3c8f1600-88ea-45fe-b963-56ffd7c80af9
+		summarizeBy: none
+		sourceColumn: document_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_type
+		dataType: string
+		lineageTag: a09d2786-74a5-4b48-93f6-1de8e6634692
+		summarizeBy: none
+		sourceColumn: document_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WMS Status' = IF(FactOrder[APPT_ID] = "0" , "Not in WMS", IF(ISBLANK(FactOrder[APPT_ID]), "Not Applicable","In WMS"))
+		lineageTag: 285effd2-96ce-43ce-bb33-106afa386e1e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Status PBI' = IF(FactOrder[STATUS] = "on_time", "On Time", IF(FactOrder[STATUS] = "awaiting_arrival", "Awaiting Arrival", IF(FactOrder[STATUS] = "Pending", "Pending", IF(FactOrder[STATUS] = "late", "Late", IF(FactOrder[STATUS] = "delayed", "Delayed", IF(FactOrder[STATUS] = "no_show", "No Show", IF(FactOrder[STATUS] = "cancelled", "Cancelled", FactOrder[STATUS])))))))
+		lineageTag: af42f348-0ed0-4aa0-8f0e-54cfe20b713d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsFuture = IF(FactOrder[EXPECTED_RCPT_SHIP_DATE] > TODAY(), TRUE(), FALSE())
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 92b87821-3ce2-4866-af77-ece6761d9a39
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAST_DUE = IF(ISBLANK(FactOrder[EXPECTED_RCPT_SHIP_DATE]), "Missing expected ship date.", IF(FactOrder[EXPECTED_RCPT_SHIP_DATE] < TODAY() && FactOrder[Status PBI] <> "Dispatched" && ISBLANK(FactOrder[ACTUAL_RCPT_SHIP_DATE]), "Yes", "No") )
+		lineageTag: b046e47b-7fd6-44a9-b356-f87c0270dda7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Appt ID + Template ID' = IF(FactOrder[APPT_ID] = "0", FactOrder[TEMPLATE_APPT_ID], FactOrder[APPT_ID])
+		lineageTag: 4a8fb3db-761e-422e-bbcb-c27f0c30ff23
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_center
+		dataType: string
+		lineageTag: 1edb53a8-0e45-49f7-af75-d424339edce9
+		summarizeBy: none
+		sourceColumn: site_center
+
+		annotation SummarizationSetBy = Automatic
+
+	column filterkey
+		dataType: string
+		lineageTag: 7226bedd-331c-499a-b21b-d005fb4d41e9
+		summarizeBy: none
+		sourceColumn: filterkey
+
+		annotation SummarizationSetBy = Automatic
+
+	column partnerkey
+		dataType: string
+		lineageTag: 980e786e-a331-46c2-b9a6-e769817de681
+		summarizeBy: none
+		sourceColumn: partnerkey
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Slicer' = IF(ISBLANK(FactOrder[APPT_DATE]), FactOrder[EXPECTED_RCPT_SHIP_DATE], IF(FactOrder[APPT_DATE] > DATE(YEAR(TODAY()), MONTH(TODAY()), DAY(TODAY())) - 40, FactOrder[APPT_DATE], BLANK()))
+		formatString: Short Date
+		lineageTag: 1ea3f79c-6fd6-41f5-8ba0-44d2e9d15488
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 98fcb7e3-c92d-442b-8f53-2be8157ea62b
+			defaultHierarchy: LocalDateTable_f8719883-6589-439b-815a-03a47eed139f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactOrder = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(AmazonRedshift.Database(Server,DB), "select site_center, source_system_code, facility_id, doc_internal_id,#(lf)upper(source_system_code)||'_'||upper(facility_id)||'_'||upper(customer_id) as Filterkey,#(lf)UPPER(site_center)|| '_' ||UPPER(source_system_code)|| '_' || UPPER(facility_id) as SiteCenterKey,#(lf)UPPER(source_system_code)|| '_' ||UPPER(facility_id)|| '_' || UPPER(vendor_consig_id) as PartnerKey,#(lf)UPPER(source_system_code)|| '_' || UPPER(facility_id) as Facility_Key,#(lf)case #(lf)#(tab)when appt_date is null then trunc(expected_rcpt_ship_date)#(lf)#(tab)when appt_date > current_date - 40 then trunc(appt_date)#(lf)#(tab)else null#(lf)end as appt_rcpt_ship_date,#(lf)cust_ref_num,#(lf)vendor_consig_refnum,#(lf)internal_appt_id, template_appt_id, appt_id , ord_appt_stat,appt_exist, customer_id,#(lf)customer, load_start_date, load_end_date, truck_arrive_date, trailer_arrive_date, vehicle_code,#(lf)master_link, appt_date, actual_rcpt_ship_date, expected_rcpt_ship_date, whse_ref_num, #(lf)scac, status, shipment_id, document_status , 'ORDER' as document_type#(lf)from amc_semantic_layer.vw_order_hdr", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

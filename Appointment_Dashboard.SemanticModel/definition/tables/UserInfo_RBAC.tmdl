@@ -1,0 +1,95 @@
+table UserInfo_RBAC
+	lineageTag: 242806ce-baaf-4e7a-8122-25502bde3112
+
+	measure USERNAME = ```
+			USERNAME() 
+			```
+		lineageTag: 1c33e2a4-732d-46e6-85a5-a9315fa26ae2
+
+	measure Userprin = USERPRINCIPALNAME()
+		lineageTag: 36a5ef0e-41e7-41c3-9916-d5b17fb64238
+
+	column user_id
+		dataType: string
+		lineageTag: 1c71a5be-86a5-4935-80b3-bf590ded062b
+		summarizeBy: none
+		sourceColumn: user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_system_code
+		dataType: string
+		lineageTag: 3d51c447-de65-4795-bbac-d85b26bca1c8
+		summarizeBy: none
+		sourceColumn: source_system_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column facility_id
+		dataType: string
+		lineageTag: 00288edd-97e0-4ec8-8f79-766c815ee2db
+		summarizeBy: none
+		sourceColumn: facility_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column accounttype
+		dataType: string
+		lineageTag: 75dd9d2a-fcf7-42f6-9182-bbef5457491e
+		summarizeBy: none
+		sourceColumn: accounttype
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: e7201932-2e84-4d43-800b-9d079214843d
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column filter_key
+		dataType: string
+		lineageTag: dc16f6b4-bd02-40c3-bb42-80f756b361c7
+		summarizeBy: none
+		sourceColumn: filter_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column gm
+		dataType: string
+		lineageTag: 4c865f4f-fc2e-4cf5-b35f-09dca0fa814e
+		summarizeBy: none
+		sourceColumn: gm
+
+		annotation SummarizationSetBy = Automatic
+
+	column rvp
+		dataType: string
+		lineageTag: 418e068f-580a-4d8f-9e6c-b2f12c198f82
+		summarizeBy: none
+		sourceColumn: rvp
+
+		annotation SummarizationSetBy = Automatic
+
+	column dir
+		dataType: string
+		lineageTag: 87bca580-99f5-4351-be72-834d2ac436cb
+		summarizeBy: none
+		sourceColumn: dir
+
+		annotation SummarizationSetBy = Automatic
+
+	partition UserInfo_RBAC = m
+		mode: import
+		source =
+				let
+				    Source = Value.NativeQuery(AmazonRedshift.Database(Server,DB), "with sitemaster as (#(lf)select#(lf)#(tab)*#(lf)from#(lf)#(tab)amc_semantic_layer.vw_site_master fc#(lf)where#(lf)#(tab)source_facility_row_no = 1)#(lf)    select#(lf)#(tab)distinct mtb.user_id,#(lf)#(tab)upper(mtb.source_system_code) as source_system_code ,#(lf)#(tab)upper(mtb.facility_id) as facility_id ,#(lf)#(tab)accounttype,#(lf)#(tab)upper(customer_id) as customer_id,#(lf)#(tab)upper(filter_key) as filter_key#(lf),#(lf)#(tab)fc.gm,#(lf)#(tab)fc.rvp,#(lf)#(tab)fc.dir#(lf)from#(lf)#(tab)amc_semantic_layer.vw_userinfo as mtb#(lf)left join sitemaster fc#(lf)    on#(lf)#(tab)mtb.sitecenter_key = fc.sitecenter_key", null, [EnableFolding=true])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
